@@ -1,0 +1,6 @@
+{
+  "name": "Around Global — حول العالم للاستيراد والتصدير",
+  "description": "مكتب مشترياتك الخاص في قوانغجو، الصين منذ 2022. التحقق من المصانع، الفحص الميداني قبل الشحن، شهادات سابر والمطابقة، تجميع الحاويات، والشحن الآمن بسرية تامة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
