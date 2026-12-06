@@ -1,0 +1,232 @@
+# Around Global — Google AI Studio Prompts (14-Chapter 3D Isometric Storytelling & SEO Edition)
+
+## Overview of the 14-Chapter Storytelling Landing Page
+We now have a complete, scroll-driven **14-Chapter Storytelling Landing Page** backed by **8 custom 3D isometric renders** in your exact brand palette (`#0B2D61` Deep Navy, `#0E7C86` Teal, `#8ED1CE` Mint, `#F4F6F9` Sunlit Off-White, `Cairo` + `Poppins`).
+
+Instead of a short, static corporate brochure, the visitor walks through the **Anatomy of a Protected Deal (`رحلة صفقة محمية من قوانغجو إلى مستودعك`)** from top to bottom:
+- **Chapter 01:** The 3D Guangzhou Inspection & Container Hub Hero (`isometric_hero_clean.jpg`) + Floating Pill Navbar + Interactive Pill Deal-Starter Bar + 3-Column Stats.
+- **Chapter 02:** The Reality Check — *Three Losses Before the Ship Sails* (`isometric_comparison_split.jpg`) with an interactive **"With Around Global vs. Importing Alone"** toggle.
+- **Chapter 03:** The 3D Winding S-Curve Partner Journey (`isometric_journey_path.jpg`) with dotted teal leader lines, glowing nodes, and `تستلم:` deliverable badges at each station.
+- **Chapter 04:** Inside the Field Inspection Portal (`isometric_inspection_lab.jpg`) paired with an interactive **Live Pre-Shipment Inspection Report Widget (`#QC-2048`)** with animated conformity bars (`99.4% مطابق للعيّنة`).
+- **Chapter 05:** Flagship Experience — *"Build & Furnish Your Home in One Container"* (`isometric_home_container.jpg`) with **clickable numbered hotspot pins (`1`–`4`)** on the 3D villa cutaway and room category chips.
+- **Chapter 06:** Four Tailored Tracks (`لمن نعمل؟`) — interactive persona cards for Wholesale Traders, Contractors/Villa Owners, Private-Label (OEM) Brands, and Government Tenders.
+- **Chapter 07:** Central Guangzhou Consolidation Warehouse (`isometric_warehouse_hub.jpg`) — *Buy from 10 factories, ship in 1 container* + full service links.
+- **Chapter 08:** Customs, Ports & Certificates Engine (`isometric_sea_air_routes.jpg`) — interactive country selector (`السعودية` · `الإمارات` · `اليمن` · `المغرب والجزائر`) showing exact destination ports, mandatory certificates (`SABER`, `SASO`, `G-Mark`, `ECAS`, `COC`), and shipping modes (`FCL`, `LCL`, Air, `DDP`).
+- **Chapter 09:** The Confidentiality & Financial Safety Vault (`isometric_security_vault.jpg` — Signature Deep-Navy Chapter) with animated **scroll-triggered redaction bars (`████████`)** hiding client name, factory name, and unit price, plus our 3 ironclad pillars (Default NDA, Official Company Bank Account Only, Live Video Verification).
+- **Chapter 10 & 11:** Open Shipping Dossiers (`#AG-114` Riyadh 3-Villa Compound, `#AG-209` Dubai 6-Factory Consolidation) + On-the-Ground Canton Fair Accompaniment.
+- **Chapter 12 & 13:** Field Intelligence Guides (SEO Content Hub) + Objection-Crushing Interactive FAQ Accordion (`FAQPage` JSON-LD).
+- **Chapter 14:** The Interactive Deal Desk Configurator (1-click project chip selector → pre-filled WhatsApp brief to `+86 189 8894 9887`) + Midnight Footer.
+
+---
+
+## Files to Attach in Google AI Studio (Build Mode)
+
+When you paste **Prompt 1** into [aistudio.google.com/apps](https://aistudio.google.com/apps), attach:
+1. **Rendered UI Master Screenshots (in `design-reference/`):**
+   - [design-reference/home_hero.png](/Users/amgedalmogahed/Documents/LUBB/Products/Around%20Global/design-reference/home_hero.png) (Desktop Chapter 01 Hero)
+   - [design-reference/home_act1_2.png](/Users/amgedalmogahed/Documents/LUBB/Products/Around%20Global/design-reference/home_act1_2.png) (Desktop Chapters 02–04)
+   - [design-reference/home_act3_4.png](/Users/amgedalmogahed/Documents/LUBB/Products/Around%20Global/design-reference/home_act3_4.png) (Desktop Chapters 05–14)
+   - [design-reference/home_mobile_hero.png](/Users/amgedalmogahed/Documents/LUBB/Products/Around%20Global/design-reference/home_mobile_hero.png) (Mobile `390px` Hero & Ch. 02)
+   - [design-reference/home_mobile_sheet.png](/Users/amgedalmogahed/Documents/LUBB/Products/Around%20Global/design-reference/home_mobile_sheet.png) (Mobile `390px` Full 14-Chapter Sheet)
+2. **All 8 Custom 3D Isometric Renders (in `design-reference/assets/`):**
+   - [isometric_hero_clean.jpg](/Users/amgedalmogahed/Documents/LUBB/Products/Around%20Global/design-reference/assets/isometric_hero_clean.jpg)
+   - [isometric_comparison_split.jpg](/Users/amgedalmogahed/Documents/LUBB/Products/Around%20Global/design-reference/assets/isometric_comparison_split.jpg)
+   - [isometric_journey_path.jpg](/Users/amgedalmogahed/Documents/LUBB/Products/Around%20Global/design-reference/assets/isometric_journey_path.jpg)
+   - [isometric_inspection_lab.jpg](/Users/amgedalmogahed/Documents/LUBB/Products/Around%20Global/design-reference/assets/isometric_inspection_lab.jpg)
+   - [isometric_home_container.jpg](/Users/amgedalmogahed/Documents/LUBB/Products/Around%20Global/design-reference/assets/isometric_home_container.jpg)
+   - [isometric_warehouse_hub.jpg](/Users/amgedalmogahed/Documents/LUBB/Products/Around%20Global/design-reference/assets/isometric_warehouse_hub.jpg)
+   - [isometric_sea_air_routes.jpg](/Users/amgedalmogahed/Documents/LUBB/Products/Around%20Global/design-reference/assets/isometric_sea_air_routes.jpg)
+   - [isometric_security_vault.jpg](/Users/amgedalmogahed/Documents/LUBB/Products/Around%20Global/design-reference/assets/isometric_security_vault.jpg)
+3. **Extracted Brand Logos (in `design-reference/assets/`):**
+   - `mark-navy.png`, `wordmark-navy.png`, `mark-white.png`, `wordmark-white.png`, `mark-mint.png`
+
+---
+
+## PROMPT 1 — Master 14-Chapter Storytelling Landing Page, 3D Isometric System, Animations & SEO
+
+> Copy everything between the horizontal lines below and paste into Google AI Studio Build mode with the images attached.
+
+---
+
+You are a Principal UI/UX Designer, Creative Director, and Lead Full-Stack/SEO Architect. Build a complete, production-ready, bilingual (`ar` RTL default at `/` and `en` LTR at `/en`) website for **Around Global Import & Export** (Arabic: **حول العالم للاستيراد والتصدير**), a private purchasing and China-sourcing office based in Guangzhou, China, founded in 2022.
+
+**CRITICAL VISUAL & STORYTELLING SPECIFICATION:**
+I have attached the complete visual reference screenshots (`home_hero.png`, `home_act1_2.png`, `home_act3_4.png`), all **8 custom 3D isometric renders** (`isometric_hero_clean.jpg`, `isometric_comparison_split.jpg`, `isometric_journey_path.jpg`, `isometric_inspection_lab.jpg`, `isometric_home_container.jpg`, `isometric_warehouse_hub.jpg`, `isometric_sea_air_routes.jpg`, `isometric_security_vault.jpg`), and our official brand logos (`mark-navy.png`, `wordmark-navy.png`, `mark-white.png`, `wordmark-white.png`, `mark-mint.png`).
+
+Match the **14-Chapter Storytelling layout, floating pill navbar, tactile 3D isometric scenes, two-tone typography, interactive widgets, and scroll animations** shown in the attached reference screenshots.
+
+### 1. Business truth & copywriting rules
+
+Around Global is **a private purchasing office in China for serious Arab traders and projects**. One partner on the ground in Guangzhou handles the entire deal from A to Z: finding and verifying real factories, comparing prices, ordering samples, official contracting, production follow-up, piece-by-piece pre-shipment inspection, issuing conformity certificates (`SABER`, `SASO`, `G-Mark`, `ECAS`, `CE`, `COC`), paying suppliers through our official company account, multi-factory warehouse consolidation, and shipping/clearance to the client's warehouse.
+
+- **Founded:** 2022, Guangzhou, China (steps from the Canton Fair)
+- **CEO:** Abdullah Alsharhi (عبدالله الشريحي)
+- **Proof numbers:** `+1,000` clients & traders · `+370` containers shipped & inspected · `100%` confidentiality for suppliers & deals · team speaks `3` languages (Arabic, Chinese, English)
+- **Markets (priority order):** Saudi Arabia, UAE, Yemen, North Africa (Morocco, Algeria)
+- **Audiences:** Wholesale traders (primary), contractors & villa owners/interior designers, private-label (OEM) brands, government entities & tender contractors
+- **Tagline:** "Global Reach. Local Impact." / «انتشار عالمي، وأثر محلي»
+- **Positioning promise:** «مكتب مشترياتك الخاص في الصين — صفقتك ومورّدوك سرّ بيننا» / "Your private purchasing office in China — your deal and your suppliers stay between us."
+- **Contact:** WhatsApp / Phone / WeChat `+86 189 8894 9887` · `abdullahalsharhi@aroundglobal.co` · `www.aroundglobal.co` · Guangzhou, China
+
+**Strict copywriting rules:**
+1. **Never** publish prices, fees, commission percentages, or minimum order numbers. Always say «للصفقات والمشاريع الجادة» / "For serious deals and projects."
+2. **Never** show client names or logos. Confidentiality is our #1 competitive edge.
+3. Write in natural, authoritative, Gulf-friendly Arabic and crisp English.
+
+---
+
+### 2. Design System Tokens
+
+| Token | Hex | Role |
+|---|---|---|
+| `--navy` | `#0B2D61` | Primary brand color: main headlines, primary nav pill CTA, stats, dark Confidentiality Vault chapter (`Ch. 09`) & Deal Desk (`Ch. 14`) |
+| `--midnight` | `#061938` | Gradient bottom of dark chapters & footer |
+| `--teal` | `#0E7C86` | **Accent & interactive action color:** second line of hero H1 (`بأمان تام.`), highlighted words in H2s, active pill tabs, circular submit button, progress bars, node dots |
+| `--teal-deep` | `#0A5C6B` | Button hover state |
+| `--mint` | `#8ED1CE` | Soft accent on navy, redaction bar gradient start, active node halo, watermark mark |
+| `--ink` | `#3D4654` | Body copy |
+| `--muted` | `#7A8699` | Field labels, captions, meta |
+| `--line` | `#C9D1DB` | Dashed borders, dividers |
+| `--hair` | `#E3E8EE` | Hairline borders on cards and sections |
+| `--fog` | `#F4F6F9` | Alternating section background (`Ch. 03`, `Ch. 05`, `Ch. 08`, `Ch. 12–13`) |
+| `--mint-tint` | `#E3F3F2` | Chapter pill background (`.ch-pill`), icon wells, step tags |
+| `--paper` | `#FFFFFF` | Main background, cards, floating pills |
+
+**Typography:**
+- Arabic: `Cairo` (400, 600, 700, 800, 900). Never apply letter-spacing to Arabic.
+- English & all numbers/codes: `Poppins` (400, 500, 600, 700) with `dir="ltr"`.
+- Shadows:
+  - `--pill-shadow: 0 22px 55px -16px rgb(11 45 97 / 0.18), 0 4px 14px -2px rgb(11 45 97 / 0.06)`
+  - `--card-shadow: 0 28px 65px -24px rgb(11 45 97 / 0.22)`
+
+---
+
+### 3. The 14-Chapter Storytelling Landing Page (Build Every Chapter with Its Interactive Animation)
+
+#### Chapter 01 — The 3D Isometric Hero Stage (`isometric_hero_clean.jpg`, height `860px`)
+- **Floating Pill Navbar (`.pill-nav`, `max-width: 1260px`, `height: 78px`, `border-radius: 999px`):**
+  - Right: Official logo lockup (`mark-navy.png` + `wordmark-navy.png`) linking to `/` (or `/en`).
+  - Center links (proper site-wide page navigation — **never** landing-page `#section` scroll anchors): `الخدمات ▾` (2-column mega-dropdown to `/services` + 9 service pages) · `كيف نعمل` (`/how-we-work`) · `الأسواق ▾` (dropdown to Saudi Arabia, UAE, Yemen, North Africa) · `السرية والأمان` (`/confidentiality`) · `أعمالنا` (`/case-studies`) · `الأدلة` (`/guides`).
+  - Left: Live Guangzhou time pill (`EN · Guangzhou 14:30` with pulsing teal dot, calculated live for `UTC+8`) + deep-navy pill CTA `ابدأ صفقتك الآن ←`.
+- **Right-Side Copy + Interactive Deal-Starter Pill Bar + 3 Stats (`width: 610px`):**
+  - Eyebrow: `الفصل 01 · مكتب مشترياتك الخاص في قوانغجو منذ 2022`
+  - Two-tone stacked H1 (`74px`, weight `900`): `استورد أي منتج.` (`--navy`) / `بأمان تام.` (`--teal`).
+  - Subheadline: `شريك واحد على أرض المصنع في الصين: نتحقق من المورّد، ونفحص البضاعة قطعةً بقطعة قبل الشحن، ونوصلها إلى مستودعك — وصفقتك ومورّدوك سرّ بيننا.`
+  - **Interactive Floating Deal-Starter Pill Bar (`620px × 78px`, `border-radius: 999px`):**
+    - Field 1 (with 3D cube icon): `نوع البضاعة أو المشروع` → interactive dropdown/selector (`مواد بناء وتأثيث · بضاعة جملة` / `تصنيع بعلامة خاصة OEM` / `توريد مناقصة حكومية`).
+    - Field 2: `ميناء أو مدينة الوصول` → interactive selector (`السعودية · الإمارات · اليمن` / `المغرب والجزائر`).
+    - Circular Teal Submit Button (`58px`): opens the WhatsApp Qualification Modal pre-filled with their selection.
+  - **3-Column Bottom Stats:** `+1,000` (`عميل وتاجر منذ التأسيس`) | `+370` (`حاوية مشحونة ومفحوصة`) | `100%` (`سرية تامة للموردين والصفقات`) — animate numbers rolling up on load.
+- **Left-Side Floating Glass Telemetry Badges over the 3D Scene:**
+  - Badge 1 (over the glowing teal inspection portal): `بوابة الفحص الميداني · قوانغجو` / `تقرير مصوّر قبل تحميل الحاوية`.
+  - Badge 2 (over the 40ft container truck): `حاوية 40ft HQ جاهزة للشحن` / `قوانغجو ← جدة · دبي · عدن · الدار البيضاء`.
+- **Certificates Bar below Hero:** `نُصدر شهادات المطابقة والجمارك قبل شحن الحاوية` + `SABER · SASO · G-Mark · ECAS · CE · COC · Certificate of Origin`.
+
+#### Chapter 02 — The Reality Check: *Three Losses Before the Ship Sails* (`isometric_comparison_split.jpg`)
+- **Header:** Pill `الفصل 02 · لماذا تخسر الصفقات قبل أن تبحر السفينة؟` + H2 `ثلاث خسائر تقع في الصين، ونمنعها قبل أي تحويل` + interactive pill toggle (`✓ مع مكتبك في حول العالم` vs. `× استيراد عن بُعد بدون مكتب`).
+- **2-Column Split (`560px 1fr`):**
+  - **Right/Left Visual:** `isometric_comparison_split.jpg` (showing the verified factory inspection gate with glowing teal check shield vs. the unverified broken crate) with floating bottom pills `✓ مصنع موثّق وبضاعة مفحوصة` and `! طلب عشوائي بدون فحص ميداني`.
+  - **3 Comparison Cards (`.loss-card`):** Each card contrasts `الخطر` (Risk) against `حمايتنا في قوانغجو` (Our Protection):
+    1. **وسيط يدّعي أنه مصنع** vs. **تحقّق رسمي وزيارة للمصنع** (checking Chinese business license & production line before any deposit).
+    2. **فخ العيّنة الممتازة والإنتاج الرديء** vs. **لا دفعة نهائية قبل تقرير الفحص** (final balance held until 50+ photo inspection report matches sample).
+    3. **حاوية موقوفة في الجمارك** vs. **إصدار سابر والشهادات قبل الإبحار** (testing & issuing SABER/conformity certificates before shipping).
+  - **Animation:** Clicking the top toggle highlights either the Risk side or the Protection side across all 3 cards and tilts the 3D frame slightly.
+
+#### Chapter 03 — The 3D Winding S-Curve Partner Journey (`isometric_journey_path.jpg` on `--fog`)
+- **Centered Header:** Pill `الفصل 03 · المسار الكامل من الألف إلى الياء` + H2 `رحلة صفقتك مع حول العالم`.
+- **3D S-Curve Canvas (`1260px × 780px`, `border-radius: 36px`, background `isometric_journey_path.jpg`):**
+  - 4 floating glass station cards connected to the 3D stations via **dotted teal leader lines and pulsing node dots**, each showing a bottom deliverable bar (`تستلم:`):
+    - **المحطة 01 · الدراسة والعيّنات (`البحث والتحقق من المصانع`)** — `تستلم: جدول مقارنة + عيّنة`
+    - **المحطة 02 · التعاقد والإنتاج (`متابعة التصنيع على أرض المصنع`)** — `تستلم: عقد مصنعي + صور الإنتاج`
+    - **المحطة 03 · الفحص والشهادات (`فحص الجودة وإصدار سابر`)** — `تستلم: تقرير فحص PDF + سابر`
+    - **المحطة 04 · الشحن والتسليم (`شحن آمن حتى مستودعك`)** — `تستلم: بوليصة الشحن + التسليم`
+  - **Scroll Animation:** As the user scrolls through Chapter 03, each station card lights up sequentially with a teal border glow and its progress node pulses.
+
+#### Chapter 04 — Inside the 3D Inspection Lab (`isometric_inspection_lab.jpg`)
+- **Header:** Pill `الفصل 04 · داخل بوابة الفحص الميداني` + H2 `نفتح كل صندوق قبل أن تُغلق الحاوية`.
+- **2-Column Grid (`1fr 560px`):**
+  - **Interactive Pre-Shipment Inspection Report Widget (`#QC-2048`):**
+    - Top bar: `نموذج تقرير فحص ميداني · #QC-2048` + badge `مطابق للعيّنة · 99.4%`.
+    - **4 Interactive Tabs:** `1. المقاسات والخامات` · `2. اختبار التشغيل` · `3. التغليف والباركود` · `4. ختم الحاوية`.
+    - Clicking each tab swaps the 3 inspection metrics and animates the teal-to-mint progress bars from `0%` to `99%–100%` (e.g., `مطابقة السماكة والأبعاد للعيّنة المرجعية 100%`, `توحّد درجة اللون والسطح 99.2%`, `سماكة كرتون التصدير وحماية الزوايا 100%`).
+    - Bottom footer: `المرفقات: 54 صورة عالية الدقة · 3 مقاطع فيديو من المصنع` + CTA `اطلب فحص شحنتك ←`.
+  - **3D Cutaway Visual:** `isometric_inspection_lab.jpg` (the 3D inspection station with laser measurement grid, testing instruments, and holographic checklist).
+
+#### Chapter 05 — 3D Flagship Spotlight: *Build & Furnish Your Home in One Container* (`isometric_home_container.jpg` on `--fog`)
+- **2-Column Grid (`490px 1fr`):**
+  - **Right Copy:** Pill `الفصل 05 · الخدمة الأبرز لأصحاب الفلل والمشاريع` + H2 `كل مواد بيتك، في حاوية واحدة مفحوصة` + paragraph explaining how we accompany villa owners in Foshan/Guangzhou (or source remotely from their AutoCAD/PDF plans).
+  - **Interactive Room Filter Chips:** `1. المجلس والأرضيات` · `2. بورسلان ورخام` · `3. أبواب ونوافذ` · `4. أطقم صحية ومطابخ` · `5. إنارة وأثاث وستائر`.
+  - **Left 3D Cutaway (`isometric_home_container.jpg`):** Overlay **4 numbered pulsing teal hotspot pins (`1`, `2`, `3`, `4`)** on the 3D villa & container cutaway. Clicking a pin or room chip updates the floating glass badge at the bottom (`مشروع فيلا كاملة · حاويتان 40ft HQ`) with the specific items sourced and inspected for that zone.
+  - Primary CTA: `أرسل مخطط بيتك (PDF / AutoCAD) على واتساب ←`.
+
+#### Chapter 06 & 07 — Who We Serve (4 Tracks) + 3D Central Consolidation Warehouse (`isometric_warehouse_hub.jpg`)
+- **Header:** Pill `الفصل 06 و 07 · مسارات مخصّصة ومستودع التجميع` + H2 `أربعة مسارات عمل، ومستودع واحد يجمع بضائعك`.
+- **4 Interactive Track Cards (`.tracks-grid`):**
+  1. `المسار 01`: **تجّار الجملة والموزعون** (`ابدأ صفقة جملة ←`)
+  2. `المسار 02`: **المقاولون وأصحاب الفلل** (`أرسل جدول الكميات ←`)
+  3. `المسار 03`: **العلامات التجارية (OEM)** (`صنّع بعلامتك الخاصة ←`)
+  4. `المسار 04`: **المناقصات والتوريد الحكومي** (`أرسل كراسة الشروط ←`)
+- **3D Consolidation Warehouse Banner (`.wh-banner` with `isometric_warehouse_hub.jpg`):**
+  - Headline: `اشترِ من 10 مصانع، واشحن في حاوية واحدة`
+  - Explains how we receive goods from multiple Chinese cities into our Guangzhou warehouse, inspect, repack, and engineer-load them into one container (`FCL / LCL`).
+
+#### Chapter 08 — 3D Sea & Air Customs, Ports & Certificates Engine (`isometric_sea_air_routes.jpg` on `--fog`)
+- **2-Column Grid (`540px 1fr`):**
+  - **Right 3D Diorama:** `isometric_sea_air_routes.jpg` (container vessel, gantry crane, cargo aircraft, and floating conformity shield).
+  - **Left Interactive Destination Engine:**
+    - Pill `الفصل 08 · محرك الموانئ والشهادات الجمركية` + H2 `من ميناء قوانغجو إلى ميناء بلدك مباشرة`.
+    - **4 Interactive Country Pills:** `المملكة العربية السعودية` · `الإمارات` · `اليمن` · `المغرب والجزائر`.
+    - Clicking a country dynamically updates the 4 specification boxes (`الموانئ الرئيسية المعتمدة`, `الشهادات الإلزامية التي نصدرها`, `خيارات الشحن المتاحة`, `التخليص والتسليم`):
+      - *Saudi Arabia:* Ports (`جدة الإسلامي · الملك عبدالعزيز بالدمام · الميناء الجاف بالرياض`), Certificates (`شهادة سابر PCoC & SCoC · SASO · G-Mark · شهادة المنشأ`).
+      - *UAE:* Ports (`ميناء جبل علي · ميناء خليفة · مطار دبي ومطار الشارقة`), Certificates (`شهادة المطابقة الإماراتية ECAS · EQM · شهادة المنشأ`).
+      - *Yemen:* Ports (`ميناء عدن · ميناء الحديدة · ميناء المكلا`), Certificates (`شهادة الفحص قبل الشحن · شهادة المنشأ · قوائم التعبئة المعتمدة`).
+      - *Morocco & Algeria:* Ports (`ميناء الدار البيضاء · طنجة المتوسط · ميناء الجزائر · وهران`), Certificates (`شهادة المطابقة COC · معايير CE الأوروبية · شهادة المنشأ`).
+
+#### Chapter 09 — The 3D Confidentiality & Financial Safety Vault (`isometric_security_vault.jpg` — Signature Dark Navy Chapter)
+- **Background:** `linear-gradient(180deg, #0B2D61 0%, #061938 100%)` with `mark-mint.png` watermark.
+- **2-Column Grid (`1fr 560px`):**
+  - **Right Content:**
+    - Mint pill `الفصل 09 · ميثاق السرية والأمان المالي` + H2 `صفقتك ومورّدوك سرّ بيننا`.
+    - **Animated Redaction Widget (`.redact-card`):** Shows 3 sensitive deal rows (`اسم العميل والشركة المستوردة`, `اسم المصنع الفعلي وعنوان خط الإنتاج`, `سعر الوحدة والقوالب الخاصة OEM`). When scrolled into view, glowing mint-to-teal redaction bars (`scaleX(0 → 1)`) sweep over the values to lock them.
+    - **3 Guarantees (`.vault-pillars`):** `اتفاقية سرية (NDA)` · `حساب الشركة الرسمي فقط` (never personal bank accounts) · `تحقّق مرئي مباشر` (live video call from our Guangzhou office).
+  - **Left 3D Vault Render:** `isometric_security_vault.jpg`.
+
+#### Chapter 10 & 11 — Open Shipping Dossiers (Anonymized Case Studies) + Canton Fair Accompaniment
+- **3 Dossier Cards (`.dossier`):**
+  1. `ملف #AG-114` (`تم الفحص والتسليم`): **تأثيث وتشطيب مجمع 3 فلل سكنية** (الرياض · 4 حاويات 40ft · 44 يوماً — caught & replaced a mismatched porcelain batch in Foshan before shipping).
+  2. `ملف #AG-209` (`تم الفحص والتسليم`): **تجميع بضائع جملة من 6 مصانع** (جبل علي، دبي · حاويتان 40ft · 32 يوماً — filtered out 2 unlicensed middlemen and consolidated at our Guangzhou warehouse).
+  3. `معرض كانتون · قوانغجو` (`خدمة ميدانية`): **مرافقة التجار في معرض كانتون والمصانع** (invitation letters, hotels, technical Arabic-Chinese translators who negotiate on your side, and full post-visit execution).
+
+#### Chapter 12 & 13 — Field Intelligence Guides (SEO Hub) + Objection-Crushing FAQ Accordion
+- **Right Column (Chapter 12 — 3 Editorial Guide Cards linking to `/guides/[slug]`):**
+  1. *كيف تفرّق بين المصنع الحقيقي والشركة الوسيطة في الصين في 30 ثانية؟*
+  2. *دليل شهادة سابر (SABER) للاستيراد من الصين: 5 أخطاء توقف حاويتك*
+  3. *لماذا يجب أن تسجّل علامتك التجارية داخل الصين قبل بدء التصنيع؟*
+- **Left Column (Chapter 13 — Interactive FAQ Accordion with `FAQPage` JSON-LD):**
+  - Includes clear answers on how fees are calculated (transparently in words based on deal volume & scope, zero hidden factory kickbacks), what projects we handle (serious commercial deals, wholesale containers, villa furnishing, OEM, government tenders), payment safety (official company bank account only), and how to verify us via live video call from Guangzhou.
+
+#### Chapter 14 — The Interactive Deal Desk Configurator & Midnight Footer
+- **Deep-Navy Rounded `36px` Deal Desk Card (`.cta-box`):**
+  - Selectable project chips (`✓ مواد بناء وتأثيث فيلا` · `بضاعة تجارة جملة` · `تصنيع بعلامة خاصة OEM` · `توريد مناقصة حكومية` · `مرافقة معرض كانتون`).
+  - Clicking **`إرسال الطلب إلى فريق قوانغجو عبر واتساب ←`** opens WhatsApp (`https://wa.me/8618988949887`) pre-filled with the selected project type, destination, and UTM source.
+  - Left frosted glass contact box: `+86 189 8894 9887` · `abdullahalsharhi@aroundglobal.co` · `قوانغجو، الصين · Guangzhou`.
+
+---
+
+### 4. Strict Mobile-First & Tablet Responsiveness (`375px–1180px`)
+
+Most Gulf visitors open this site on mobile from WhatsApp, Snapchat, TikTok, or Instagram. Every pixel measurement in Section 3 (`max-width: 1260px`, `560px`, `620px`, `1260px × 780px`) is a **Desktop (`>= 1280px`) maximum only — NEVER hardcode fixed pixel widths on mobile/tablet**. Follow these non-negotiable responsive rules:
+1. **Zero Horizontal Overflow:** Use `html, body { max-width: 100%; overflow-x: clip; }`, fluid `w-full max-w-[...]` containers with `px-4 sm:px-6 lg:px-8` gutters, `min-w-0` on flex/grid children, and `flex-wrap` on all pill/tab/certificate bars (`scrollWidth <= innerWidth` at `375px` & `390px`).
+2. **Mobile Floating Pill Navbar (`< 1024px`):** Height `62px`, showing compact logo (`mark 32px` + `wordmark 18px`), compact `EN · 14:30` pill, and a `44×44px` circular navy Hamburger button that opens an RTL slide-down drawer with all links + full-width CTA `ابدأ صفقتك الآن ←`.
+3. **Chapter 01 Hero on Mobile (`< 1024px`):** NEVER overlay text over the busy 3D background image. Switch to a clean matte gradient (`#F1F5F9 → #FFFFFF`), hide floating `.iso-badge`s, stack: Eyebrow + H1 (`36–40px`) + Subheadline → **Vertical Stacked Action Card** (`rounded-[24px]` with full-width teal button `ابدأ صفقتك عبر واتساب ←`) → **Dedicated 3D Visual Card** (`isometric_hero_clean.jpg`, `aspect-[16/10] object-left`, with 2 clean bottom status pills) → **Compact 3-Column Stats Card** (`grid-cols-3`).
+4. **Chapter 03 S-Curve Journey on Mobile/Tablet (`< 1180px`):** NEVER keep `position: absolute` station cards (`j-s1`–`j-s4`) over the background image. Render `isometric_journey_path.jpg` cleanly at the top (`aspect-[16/10] rounded-[24px]`), followed by a **vertical RTL timeline stepper** with the 4 station cards stacked along a dotted `#0E7C86` rail with glowing teal dots.
+5. **All Remaining Chapters (`< 1024px`):** Collapse every multi-column grid (`sec-head`, `split-grid`, `loss-card`, `qc-grid`, `home-grid`, `tracks-grid`, `wh-banner`, `ports-grid`, `port-specs`, `vault-grid`, `vault-pillars`, `cases-grid`, `guides-Faq`, `cta-box`, `foot-bar`) to `1` column on mobile (`tracks-grid` `2` cols on tablet). Move image overlay labels (`iso-split-labels`, Ch. 05 `iso-caption`) into clean footer bars below the image on mobile. Stack Ch. 09 `.redact-row` vertically so redaction bars never collide with Arabic labels. Keep section padding `56–64px`, `H2` `28–30px`, and primary CTAs full-width (`min-h-[48px]`).
+
+---
+
+### 5. Technical SEO & Performance Requirements
+
+1. **Full Server-Side Rendering / Static Pre-rendering:** Every page (`/`, `/en`, `/services/*`, `/how-we-work`, `/who-we-serve`, `/confidentiality`, `/case-studies`, `/guides/*`, `/about`, `/contact`) must contain the complete Arabic & English HTML text, `<title>`, `<meta name="description">`, `hreflang` (`ar`, `en`, `x-default`), Open Graph tags, and JSON-LD (`Organization`, `ProfessionalService`, `HowTo`, `FAQPage`, `BreadcrumbList`) in the raw HTML source.
+2. **Crawl Endpoints:** Serve `/sitemap.xml`, `/robots.txt`, and `/llms.txt`.
+
+Start by building the design system tokens, the shared Responsive Floating Pill Navbar (with mobile RTL drawer) & WhatsApp Qualification Modal, and the complete **14-Chapter Storytelling Home Page** in both Arabic (`/`) and English (`/en`) using all 8 attached 3D isometric renders — verified clean at both `1440px` desktop and `390px` mobile.

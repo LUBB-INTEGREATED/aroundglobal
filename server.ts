@@ -3,7 +3,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { CONTACT } from './src/data/assets.ts';
-import { GUIDES, SERVICES_LIST } from './src/data/content.ts';
+import { PILLAR_GUIDES } from './src/data/guides.ts';
+import { MARKETS_PAGES } from './src/data/markets.ts';
+import { FULL_SERVICES } from './src/data/services.ts';
 import { getRouteSeo, renderSeoHeadTags } from './src/seo/metadata.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -21,18 +23,47 @@ function getBaseUrl(req: express.Request): string {
   return `${proto}://${host}`;
 }
 
+function buildRobotsTxt(origin: string): string {
+  return `# Around Global Import & Export — Search & AI Discovery Policy
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: ${origin}/sitemap.xml
+`;
+}
+
 function buildSitemapXml(origin: string): string {
+  // Exact 32 base routes x 2 languages (ar + en) = 64 bilingual URLs
   const baseRoutes = [
     '/',
     '/services',
-    ...SERVICES_LIST.map((s) => `/services/${s.slug}`),
+    ...FULL_SERVICES.map((s) => `/services/${s.slug}`),
+    ...MARKETS_PAGES.map((m) => `/markets/${m.slug}`),
+    '/tools/import-readiness-calculator',
+    '/guides',
+    ...PILLAR_GUIDES.map((g) => `/guides/${g.slug}`),
     '/how-we-work',
     '/who-we-serve',
     '/confidentiality',
     '/case-studies',
-    ...GUIDES.map((g) => `/guides/${g.slug}`),
     '/about',
     '/contact',
+    '/privacy-policy',
   ];
 
   const today = new Date().toISOString().split('T')[0];
@@ -41,7 +72,16 @@ function buildSitemapXml(origin: string): string {
     .flatMap((route) => {
       const arLoc = route === '/' ? `${origin}/` : `${origin}${route}`;
       const enLoc = route === '/' ? `${origin}/en` : `${origin}/en${route}`;
-      const priority = route === '/' ? '1.0' : route.startsWith('/services') ? '0.9' : '0.8';
+      const priority =
+        route === '/'
+          ? '1.0'
+          : route.startsWith('/services') ||
+              route.startsWith('/markets') ||
+              route.startsWith('/tools')
+            ? '0.9'
+            : route.startsWith('/guides')
+              ? '0.85'
+              : '0.8';
 
       return [arLoc, enLoc].map(
         (loc) => `  <url>
@@ -74,23 +114,33 @@ function buildLlmsTxt(origin: string): string {
 - Founded: 2022 in Guangzhou, China (minutes from the Canton Fair)
 - CEO: ${CONTACT.ceoEn} (${CONTACT.ceoAr})
 - Track Record: 1,000+ clients & traders served · 370+ containers inspected & shipped · 100% confidentiality · trilingual team (Arabic, Chinese, English)
+- Positioning: Private on-the-ground purchasing, factory verification, pre-shipment QC, and container consolidation office for serious commercial deals & projects (no published fees, commissions, or MOQs).
 - Primary Markets: Saudi Arabia (Jeddah, Dammam, Riyadh), UAE (Jebel Ali, Khalifa, Dubai), Yemen (Aden, Hodeidah, Mukalla), Morocco & Algeria (Casablanca, Tangier-Med, Algiers, Oran)
-- Audience: Serious commercial deals & projects — wholesale traders, contractors & villa owners, private-label (OEM) brands, government tenders
+- Confidentiality & Payment Policy: Default NDA protection (client and supplier names are never disclosed); payments strictly through the official corporate company bank account; live Guangzhou video verification available before commitment.
 - Contact: WhatsApp/Phone/WeChat ${CONTACT.phoneDisplay} · ${CONTACT.email} · ${CONTACT.websiteDisplay}
 
-## Core Services
-${SERVICES_LIST.map((s) => `- ${s.title.en} (${s.title.ar}): ${origin}/services/${s.slug}`).join('\n')}
+## Specialized Services (9 Dedicated Pages)
+- [Services Hub — مركز الخدمات](${origin}/services): Filterable overview of all 9 Guangzhou purchasing, QC, logistics, OEM, villa, and B2G tender services.
+${FULL_SERVICES.map((s) => `- [${s.title.en} (${s.title.ar})](${origin}/services/${s.slug}): ${s.subtitle.en}`).join('\n')}
 
-## Field Intelligence Guides
-${GUIDES.map((g) => `- ${g.title.en} (${g.title.ar}): ${origin}/guides/${g.slug}`).join('\n')}
+## Dedicated Regional Markets (4 Dedicated Pages)
+${MARKETS_PAGES.map((m) => `- [${m.title.en} (${m.title.ar})](${origin}/markets/${m.slug}): ${m.heroTitle.en}`).join('\n')}
 
-## Compliance & Certificates Issued Pre-Sailing
-- SABER (PCoC & SCoC), SASO, G-Mark, ECAS, EQM, CE, COC, Certificate of Origin
+## Interactive Readiness Planner
+- [China Import Readiness Calculator (حاسبة جاهزية الاستيراد)](${origin}/tools/import-readiness-calculator): Free 4-step tool mapping mandatory certificates (SABER, ECAS, COC), recommended container mode, and lead times before ordering.
 
-## Confidentiality & Financial Safety
-- Default NDA protection; client identities and supplier names are never published.
-- Payments processed exclusively through the official corporate company bank account.
-- Live video office & warehouse verification available in Guangzhou before any commitment.
+## Field Intelligence Guides (8 Pillar Playbooks)
+- [Field Intelligence Hub — مركز الأدلة الميدانية](${origin}/guides): Category-filterable library of all 8 bilingual China import guides.
+${PILLAR_GUIDES.map((g) => `- [${g.title.en} (${g.title.ar})](${origin}/guides/${g.slug}): ${g.excerpt.en}`).join('\n')}
+
+## Key Company & Trust Pages
+- [How We Work](${origin}/how-we-work): 4-station protected deal workflow from Guangzhou to your warehouse.
+- [Who We Serve](${origin}/who-we-serve): Four tracks for wholesale traders, contractors/villa owners, OEM brands, and government tenders.
+- [Confidentiality Vault (NDA)](${origin}/confidentiality): Default NDA, official corporate bank channel, and live Guangzhou office verification.
+- [Anonymized Case Dossiers](${origin}/case-studies): Client-anonymized multi-factory consolidation and villa container shipping dossiers.
+- [About Around Global](${origin}/about): Our Guangzhou headquarters, CEO Abdullah Alsharhi, and trilingual team since 2022.
+- [Contact Guangzhou Desk](${origin}/contact): Direct WhatsApp, phone, WeChat, and corporate email channels.
+- [Privacy Policy & Official Bank Safety](${origin}/privacy-policy): Client & supplier NDA protection and corporate-bank-only payment policy.
 `;
 }
 
@@ -115,9 +165,7 @@ async function startServer() {
   // SEO Crawl Endpoints
   app.get('/robots.txt', (req, res) => {
     const origin = getBaseUrl(req);
-    res
-      .type('text/plain; charset=utf-8')
-      .send(`User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
+    res.type('text/plain; charset=utf-8').send(buildRobotsTxt(origin));
   });
 
   app.get('/sitemap.xml', (req, res) => {
@@ -170,7 +218,7 @@ async function startServer() {
         .replace(/<!--ssr-head-start-->[\s\S]*?<!--ssr-head-end-->/, headTags)
         .replace('<!--ssr-outlet-->', appHtml);
 
-      res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(finalHtml);
+      res.status(seo.isNotFound ? 404 : 200).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(finalHtml);
     } catch (err) {
       if (viteServer && err instanceof Error) {
         viteServer.ssrFixStacktrace(err);

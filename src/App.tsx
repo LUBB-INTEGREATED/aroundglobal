@@ -7,17 +7,31 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { ConfidentialityVaultSection } from './components/ConfidentialityVaultSection.tsx';
 import { DealDeskFooter } from './components/DealDeskFooter.tsx';
 import { DossiersAndCantonSection } from './components/DossiersAndCantonSection.tsx';
+import { GuideArticleTemplate } from './components/GuideArticleTemplate.tsx';
 import { GuidesAndFaqSection } from './components/GuidesAndFaqSection.tsx';
+import { GuidesHubPage } from './components/GuidesHubPage.tsx';
 import { HeroSection } from './components/HeroSection.tsx';
 import { HomeContainerSection } from './components/HomeContainerSection.tsx';
 import { InspectionLabSection } from './components/InspectionLabSection.tsx';
 import { JourneySection } from './components/JourneySection.tsx';
+import { MarketPageTemplate } from './components/MarketPageTemplate.tsx';
 import { Navbar } from './components/Navbar.tsx';
 import { PortsEngineSection } from './components/PortsEngineSection.tsx';
+import { ReadinessCalculatorPage } from './components/ReadinessCalculatorPage.tsx';
 import { RealityCheckSection } from './components/RealityCheckSection.tsx';
+import { ServicePageTemplate } from './components/ServicePageTemplate.tsx';
+import { ServicesHubPage } from './components/ServicesHubPage.tsx';
 import { SubPages } from './components/SubPages.tsx';
 import { TracksAndWarehouseSection } from './components/TracksAndWarehouseSection.tsx';
+import {
+  ConfidentialityPage,
+  HowWeWorkPage,
+  WhoWeServePage,
+} from './components/TrustPages.tsx';
 import { WhatsAppModal } from './components/WhatsAppModal.tsx';
+import { getPillarGuideBySlug } from './data/guides.ts';
+import { getMarketBySlug } from './data/markets.ts';
+import { getFullServiceBySlug } from './data/services.ts';
 import {
   getLangFromPath,
   getRouteSeo,
@@ -37,12 +51,6 @@ interface ModalState {
   source?: string;
 }
 
-const HOME_ANCHOR_ROUTES: Record<string, string> = {
-  '/how-we-work': 'chapter-03',
-  '/who-we-serve': 'chapter-06',
-  '/confidentiality': 'chapter-09',
-};
-
 export default function App({ initialPath }: AppProps) {
   const [pathname, setPathname] = useState<string>(() => {
     if (initialPath) return initialPath;
@@ -54,7 +62,16 @@ export default function App({ initialPath }: AppProps) {
 
   const lang = getLangFromPath(pathname);
   const basePath = stripLangPrefix(pathname);
-  const isHomeCanvas = basePath === '/' || basePath in HOME_ANCHOR_ROUTES;
+  const isHomeCanvas = basePath === '/';
+  const matchedService = basePath.startsWith('/services/')
+    ? getFullServiceBySlug(basePath.replace('/services/', ''))
+    : undefined;
+  const matchedMarket = basePath.startsWith('/markets/')
+    ? getMarketBySlug(basePath.replace('/markets/', ''))
+    : undefined;
+  const matchedGuide = basePath.startsWith('/guides/')
+    ? getPillarGuideBySlug(basePath.replace('/guides/', ''))
+    : undefined;
 
   // Keep <html lang dir>, <title>, and <meta description> synced on client navigation
   useEffect(() => {
@@ -80,16 +97,11 @@ export default function App({ initialPath }: AppProps) {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  // Scroll to anchored chapter when landing directly on /how-we-work, /who-we-serve, /confidentiality
+  // Reset scroll to top smoothly on route changes (unless targeting a hash anchor)
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const anchor = HOME_ANCHOR_ROUTES[basePath];
-    if (anchor) {
-      const id = window.setTimeout(() => {
-        const el = document.getElementById(anchor);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 120);
-      return () => window.clearTimeout(id);
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, [basePath]);
 
@@ -194,6 +206,7 @@ export default function App({ initialPath }: AppProps) {
                 source: 'chapter05_villa_container',
               })
             }
+            onOpenFlagship={() => navigate('/services/build-your-home-from-china')}
           />
 
           {/* Chapters 06 & 07: Four Tailored Tracks + Central Guangzhou Consolidation Warehouse */}
@@ -209,7 +222,7 @@ export default function App({ initialPath }: AppProps) {
           />
 
           {/* Chapter 08: Customs, Ports & Certificates Engine */}
-          <PortsEngineSection lang={lang} />
+          <PortsEngineSection lang={lang} onNavigate={navigate} />
 
           {/* Chapter 09: Signature Deep-Navy Confidentiality & Financial Safety Vault */}
           <ConfidentialityVaultSection lang={lang} />
@@ -234,8 +247,42 @@ export default function App({ initialPath }: AppProps) {
           <GuidesAndFaqSection
             lang={lang}
             onOpenGuide={(slug) => navigate(`/guides/${slug}`)}
+            onOpenGuidesHub={() => navigate('/guides')}
           />
         </main>
+      ) : basePath === '/how-we-work' ? (
+        <HowWeWorkPage lang={lang} onNavigate={navigate} onOpenModal={openModal} />
+      ) : basePath === '/who-we-serve' ? (
+        <WhoWeServePage lang={lang} onNavigate={navigate} onOpenModal={openModal} />
+      ) : basePath === '/confidentiality' ? (
+        <ConfidentialityPage lang={lang} onNavigate={navigate} onOpenModal={openModal} />
+      ) : basePath === '/services' ? (
+        <ServicesHubPage lang={lang} onNavigate={navigate} onOpenModal={openModal} />
+      ) : matchedService ? (
+        <ServicePageTemplate
+          service={matchedService}
+          lang={lang}
+          onNavigate={navigate}
+          onOpenModal={openModal}
+        />
+      ) : matchedMarket ? (
+        <MarketPageTemplate
+          market={matchedMarket}
+          lang={lang}
+          onNavigate={navigate}
+          onOpenModal={openModal}
+        />
+      ) : basePath === '/guides' ? (
+        <GuidesHubPage lang={lang} onNavigate={navigate} onOpenModal={openModal} />
+      ) : matchedGuide ? (
+        <GuideArticleTemplate
+          guide={matchedGuide}
+          lang={lang}
+          onNavigate={navigate}
+          onOpenModal={openModal}
+        />
+      ) : basePath === '/tools/import-readiness-calculator' ? (
+        <ReadinessCalculatorPage lang={lang} onNavigate={navigate} />
       ) : (
         <SubPages
           basePath={basePath}
@@ -246,7 +293,7 @@ export default function App({ initialPath }: AppProps) {
       )}
 
       {/* Chapter 14: Interactive Deal Desk Configurator + Midnight Footer */}
-      <DealDeskFooter lang={lang} onNavigate={navigate} />
+      <DealDeskFooter lang={lang} onNavigate={navigate} onToggleLang={toggleLanguage} />
 
       {/* Shared WhatsApp Qualification Modal */}
       <WhatsAppModal

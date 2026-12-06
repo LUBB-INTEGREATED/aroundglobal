@@ -1,17 +1,28 @@
 import React, { useState } from 'react';
-import { Anchor, FileBadge, Plane, ShieldCheck } from 'lucide-react';
+import { Anchor, ArrowLeft, ArrowRight, Calculator, FileBadge, Plane, ShieldCheck } from 'lucide-react';
 import { ASSETS } from '../data/assets.ts';
 import { MARKETS_ENGINE, UI_COPY, type Lang } from '../data/content.ts';
 
 interface PortsEngineSectionProps {
   lang: Lang;
+  onNavigate?: (basePath: string, hash?: string) => void;
 }
 
-export const PortsEngineSection: React.FC<PortsEngineSectionProps> = ({ lang }) => {
+const MARKET_ID_TO_SLUG: Record<string, string> = {
+  ksa: 'saudi-arabia',
+  uae: 'uae',
+  yemen: 'yemen',
+  maghreb: 'north-africa',
+};
+
+export const PortsEngineSection: React.FC<PortsEngineSectionProps> = ({ lang, onNavigate }) => {
   const copy = UI_COPY[lang].ch08;
+  const isRtl = lang === 'ar';
+  const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
   const [activeId, setActiveId] = useState<string>(MARKETS_ENGINE[0].id);
 
   const market = MARKETS_ENGINE.find((m) => m.id === activeId) || MARKETS_ENGINE[0];
+  const marketSlug = MARKET_ID_TO_SLUG[market.id] || 'saudi-arabia';
 
   const specBoxes = [
     {
@@ -134,6 +145,43 @@ export const PortsEngineSection: React.FC<PortsEngineSectionProps> = ({ lang }) 
                 );
               })}
             </div>
+            {/* Direct Links to Dedicated Market Guide & Readiness Calculator */}
+            {onNavigate && (
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href={lang === 'en' ? `/en/markets/${marketSlug}` : `/markets/${marketSlug}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(`/markets/${marketSlug}`);
+                  }}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0B2D61] hover:bg-[#0E7C86] text-white text-xs sm:text-sm font-bold transition-colors"
+                >
+                  <span>
+                    {lang === 'ar'
+                      ? `دليل الشحن والجمارك إلى ${market.shortLabel.ar}`
+                      : `Full ${market.shortLabel.en} Import Guide`}
+                  </span>
+                  <ArrowIcon className="w-4 h-4 shrink-0" />
+                </a>
+                <a
+                  href={
+                    lang === 'en'
+                      ? '/en/tools/import-readiness-calculator'
+                      : '/tools/import-readiness-calculator'
+                  }
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/tools/import-readiness-calculator');
+                  }}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white hover:bg-[#E3F3F2] text-[#0B2D61] border border-[#E3E8EE] text-xs sm:text-sm font-bold transition-colors"
+                >
+                  <Calculator className="w-4 h-4 text-[#0E7C86] shrink-0" />
+                  <span>
+                    {lang === 'ar' ? 'حاسبة جاهزية الاستيراد' : 'Import Readiness Calculator'}
+                  </span>
+                </a>
+              </div>
+            )}
           </div>
         </div>
       </div>

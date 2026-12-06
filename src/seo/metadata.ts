@@ -1,5 +1,8 @@
 import { ASSETS, CONTACT } from '../data/assets.ts';
-import { FAQS, GUIDES, SERVICES_LIST, type Lang } from '../data/content.ts';
+import { FAQS, type Lang } from '../data/content.ts';
+import { getPillarGuideBySlug } from '../data/guides.ts';
+import { getMarketBySlug } from '../data/markets.ts';
+import { getFullServiceBySlug } from '../data/services.ts';
 
 export interface RouteSeo {
   lang: Lang;
@@ -11,6 +14,7 @@ export interface RouteSeo {
   enPath: string;
   ogImage: string;
   jsonLd: Array<Record<string, unknown>>;
+  isNotFound?: boolean;
 }
 
 export function getLangFromPath(pathname: string): Lang {
@@ -134,19 +138,24 @@ export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
     item: `${origin}${localizePath('/', lang)}`,
   };
 
-  // Match Guide detail
+  // Match Pillar Guide detail (8 editorial guides with Article + FAQPage + BreadcrumbList JSON-LD)
   if (basePath.startsWith('/guides/')) {
     const slug = basePath.replace('/guides/', '');
-    const guide = GUIDES.find((g) => g.slug === slug);
+    const guide = getPillarGuideBySlug(slug);
     if (guide) {
+      const canonicalGuideBase = `/guides/${guide.slug}`;
+      const guideArPath = localizePath(canonicalGuideBase, 'ar');
+      const guideEnPath = localizePath(canonicalGuideBase, 'en');
+      const guideCanonicalPath = lang === 'en' ? guideEnPath : guideArPath;
+
       return {
         lang,
         dir,
-        title: `${guide.title[lang]} | Around Global`,
-        description: guide.excerpt[lang],
-        canonicalPath,
-        arPath,
-        enPath,
+        title: guide.seoTitle[lang],
+        description: guide.seoDesc[lang],
+        canonicalPath: guideCanonicalPath,
+        arPath: guideArPath,
+        enPath: guideEnPath,
         ogImage: `${origin}${guide.image}`,
         jsonLd: [
           orgSchema,
@@ -154,9 +163,28 @@ export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
             '@context': 'https://schema.org',
             '@type': 'Article',
             headline: guide.title[lang],
-            description: guide.excerpt[lang],
+            description: guide.seoDesc[lang],
             image: `${origin}${guide.image}`,
+            datePublished: guide.publishedDate,
             author: { '@type': 'Organization', name: 'Around Global Import & Export' },
+            publisher: {
+              '@type': 'Organization',
+              name: 'Around Global Import & Export',
+              logo: { '@type': 'ImageObject', url: `${origin}${ASSETS.logoNavy}` },
+            },
+            mainEntityOfPage: `${origin}${guideCanonicalPath}`,
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: guide.faqs.map((item) => ({
+              '@type': 'Question',
+              name: item.q[lang],
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: item.a[lang],
+              },
+            })),
           },
           {
             '@context': 'https://schema.org',
@@ -166,7 +194,67 @@ export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
               {
                 '@type': 'ListItem',
                 position: 2,
+                name: lang === 'ar' ? 'مركز الأدلة الميدانية' : 'Field Intelligence Guides',
+                item: `${origin}${localizePath('/guides', lang)}`,
+              },
+              {
+                '@type': 'ListItem',
+                position: 3,
                 name: guide.title[lang],
+                item: `${origin}${guideCanonicalPath}`,
+              },
+            ],
+          },
+        ],
+      };
+    }
+  }
+
+  // Match dedicated Service detail (9 specialized SEO pages)
+  if (basePath.startsWith('/services/')) {
+    const slug = basePath.replace('/services/', '');
+    const svc = getFullServiceBySlug(slug);
+    if (svc) {
+      return {
+        lang,
+        dir,
+        title: svc.seoTitle[lang],
+        description: svc.seoDesc[lang],
+        canonicalPath,
+        arPath,
+        enPath,
+        ogImage: `${origin}${svc.image}`,
+        jsonLd: [
+          orgSchema,
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Service',
+            name: svc.title[lang],
+            description: svc.seoDesc[lang],
+            url: `${origin}${canonicalPath}`,
+            image: `${origin}${svc.image}`,
+            provider: {
+              '@type': 'Organization',
+              name: 'Around Global Import & Export',
+              url: origin,
+            },
+            areaServed: ['Saudi Arabia', 'United Arab Emirates', 'Yemen', 'Morocco', 'Algeria'],
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              breadcrumbHome,
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: lang === 'ar' ? 'الخدمات' : 'Services',
+                item: `${origin}${localizePath('/services', lang)}`,
+              },
+              {
+                '@type': 'ListItem',
+                position: 3,
+                name: svc.title[lang],
                 item: `${origin}${canonicalPath}`,
               },
             ],
@@ -176,23 +264,36 @@ export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
     }
   }
 
-  // Match Service detail
-  if (basePath.startsWith('/services/')) {
-    const slug = basePath.replace('/services/', '');
-    const svc = SERVICES_LIST.find((s) => s.slug === slug);
-    if (svc) {
+  // Match dedicated Market SEO pages (/markets/saudi-arabia, /uae, /yemen, /north-africa)
+  if (basePath.startsWith('/markets/')) {
+    const slug = basePath.replace('/markets/', '');
+    const market = getMarketBySlug(slug);
+    if (market) {
       return {
         lang,
         dir,
-        title: `${svc.title[lang]} | Around Global`,
-        description: svc.summary[lang],
+        title: market.seoTitle[lang],
+        description: market.seoDesc[lang],
         canonicalPath,
         arPath,
         enPath,
-        ogImage: `${origin}${svc.image}`,
+        ogImage: `${origin}${market.primaryImage}`,
         jsonLd: [
           orgSchema,
-          serviceSchema,
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Service',
+            name: market.title[lang],
+            description: market.seoDesc[lang],
+            url: `${origin}${canonicalPath}`,
+            image: `${origin}${market.primaryImage}`,
+            provider: {
+              '@type': 'Organization',
+              name: 'Around Global Import & Export',
+              url: origin,
+            },
+            areaServed: market.shortName.en,
+          },
           {
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
@@ -201,7 +302,7 @@ export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
               {
                 '@type': 'ListItem',
                 position: 2,
-                name: svc.title[lang],
+                name: market.title[lang],
                 item: `${origin}${canonicalPath}`,
               },
             ],
@@ -209,6 +310,54 @@ export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
         ],
       };
     }
+  }
+
+  // Match Interactive Import Readiness Calculator (/tools/import-readiness-calculator)
+  if (basePath === '/tools/import-readiness-calculator') {
+    const calcTitle =
+      lang === 'ar'
+        ? 'حاسبة جاهزية الاستيراد من الصين — الشهادات وخط الشحن | حول العالم'
+        : 'China Import Readiness Calculator — Certificates & Container Plan | Around Global';
+    const calcDesc =
+      lang === 'ar'
+        ? 'أداة تفاعلية مجانية من مكتب قوانغجو لتحديد الشهادات الجمركية المطلوبة (سابر، ECAS، COC)، نمط الحاوية الأنسب، والجدول الزمني التقديري لصفقتك قبل الشحن.'
+        : 'Free interactive Guangzhou readiness tool to map mandatory certificates (SABER, ECAS, COC), recommended container mode, and estimated lead times before ordering.';
+    return {
+      lang,
+      dir,
+      title: calcTitle,
+      description: calcDesc,
+      canonicalPath,
+      arPath,
+      enPath,
+      ogImage: `${origin}${ASSETS.readinessPlanner}`,
+      jsonLd: [
+        orgSchema,
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebApplication',
+          name: calcTitle,
+          description: calcDesc,
+          url: `${origin}${canonicalPath}`,
+          applicationCategory: 'BusinessApplication',
+          operatingSystem: 'All',
+          image: `${origin}${ASSETS.readinessPlanner}`,
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            breadcrumbHome,
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: lang === 'ar' ? 'حاسبة جاهزية الاستيراد' : 'Import Readiness Calculator',
+              item: `${origin}${canonicalPath}`,
+            },
+          ],
+        },
+      ],
+    };
   }
 
   const pageMeta: Record<string, { titleAr: string; descAr: string; titleEn: string; descEn: string; img?: string }> = {
@@ -220,10 +369,10 @@ export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
       img: ASSETS.heroClean,
     },
     '/services': {
-      titleAr: 'خدمات الاستيراد والفحص والشحن من الصين | حول العالم',
-      descAr: 'اكتشف خدماتنا الكاملة في قوانغجو: البحث عن المصانع، بوابة الفحص الميداني، كل مواد بيتك في حاوية، التجميع المركزي، التصنيع OEM ومرافقة معرض كانتون.',
-      titleEn: 'China Sourcing, Pre-Shipment QC & Shipping Services | Around Global',
-      descEn: 'End-to-end Guangzhou purchasing office services: direct factory verification, field QC, villa container sourcing, warehouse consolidation, OEM & Canton Fair support.',
+      titleAr: 'جميع خدمات الاستيراد والفحص والشحن من الصين (9 خدمات) | حول العالم',
+      descAr: 'اكتشف خدماتنا التسع في قوانغجو: الحل الشامل، التحقق من المصانع، الفحص الميداني، الشحن والتجميع، شهادات سابر، العلامة الخاصة OEM، معرض كانتون، تجهيز الفلل، والمناقصات الحكومية.',
+      titleEn: 'All 9 China Sourcing, QC, Villa & Tender Services | Around Global',
+      descEn: 'Explore all 9 Guangzhou purchasing office services: one-stop sourcing, factory verification, field QC, consolidated shipping, SABER certificates, OEM trademark protection, Canton Fair, villa containers & government tenders.',
       img: ASSETS.warehouseHub,
     },
     '/how-we-work': {
@@ -238,7 +387,7 @@ export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
       descAr: 'مسارات مخصصة لتجار الجملة، المقاولين وأصحاب الفلل، العلامات التجارية الخاصة OEM، وموردي المناقصات الحكومية.',
       titleEn: 'Who We Serve — Four Tracks for Serious Importers | Around Global',
       descEn: 'Tailored China sourcing workflows for wholesale traders, contractors & villa owners, private-label OEM brands, and government tenders.',
-      img: ASSETS.homeContainer,
+      img: ASSETS.fourTracks,
     },
     '/confidentiality': {
       titleAr: 'ميثاق السرية والأمان المالي (NDA) | حول العالم',
@@ -249,28 +398,63 @@ export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
     },
     '/case-studies': {
       titleAr: 'ملفات شحن مفتوحة ونماذج أعمال ميدانية | حول العالم',
-      descAr: 'نماذج حقيقية لصفقات فحص وتجميع وشحن من قوانغجو إلى الرياض ودبي مع حماية كاملة لهوية العملاء.',
+      descAr: 'نماذج حقيقية لصفقات فحص وتجميع وشحن من قوانغجو إلى الرياض ودبي وجدة وعدن والدار البيضاء مع حماية كاملة لهوية العملاء.',
       titleEn: 'Open Shipping Dossiers & Anonymized Case Studies | Around Global',
-      descEn: 'Verified multi-factory consolidation and villa furnishing dossiers shipped from Guangzhou to Riyadh and Dubai with strict client anonymity.',
-      img: ASSETS.villaInterior,
+      descEn: 'Verified multi-factory consolidation, OEM, and villa furnishing dossiers shipped from Guangzhou to Riyadh, Dubai, Jeddah, Aden & Casablanca under strict NDA.',
+      img: ASSETS.caseDossiers,
+    },
+    '/guides': {
+      titleAr: 'مركز الأدلة الميدانية للاستيراد من الصين (8 أدلة شاملة) | حول العالم',
+      descAr: 'أدلة عملية من قوانغجو حول التحقق من المصانع، شهادة سابر، تسجيل العلامة OEM، تشطيب الفلل من فوشان، فحص الجودة، معرض كانتون، وشروط الشحن FOB وCIF وDDP.',
+      titleEn: 'Field Intelligence SEO Hub — 8 China Import & Compliance Guides | Around Global',
+      descEn: 'Practical Guangzhou playbooks covering factory audits, SABER certificates, China trademark protection, Foshan villa sourcing, pre-shipment QC, Canton Fair & Incoterms.',
+      img: ASSETS.guideSaber,
+    },
+    '/privacy-policy': {
+      titleAr: 'سياسة الخصوصية وحماية بيانات الصفقات (NDA) | حول العالم',
+      descAr: 'تعرف على سياسة الخصوصية والسرية في حول العالم للاستيراد والتصدير: عدم إفشاء بيانات العملاء والموردين، وحصر المدفوعات في الحساب البنكي الرسمي للشركة.',
+      titleEn: 'Privacy Policy & Commercial Confidentiality (NDA) | Around Global',
+      descEn: 'Read Around Global’s privacy and confidentiality policy: strict client and supplier data protection, default NDA handling, and official corporate bank settlement only.',
+      img: ASSETS.securityVault,
     },
     '/about': {
       titleAr: 'عن حول العالم للاستيراد والتصدير — مكتبنا في قوانغجو منذ 2022',
       descAr: 'تأسست حول العالم عام 2022 في قوانغجو بإشراف عبدالله الشريحي لخدمة أكثر من 1,000 عميل وتاجر وشحن أكثر من 370 حاوية مفحوصة.',
       titleEn: 'About Around Global — Founded in Guangzhou Since 2022',
       descEn: 'Founded in 2022 in Guangzhou and led by CEO Abdullah Alsharhi, serving 1,000+ traders and 370+ inspected containers with a trilingual team.',
-      img: ASSETS.portBlueHour,
+      img: ASSETS.guangzhouOffice,
     },
     '/contact': {
       titleAr: 'تواصل مع مكتب قوانغجو وابدأ صفقتك | حول العالم',
       descAr: 'تواصل مباشرة عبر واتساب +86 189 8894 9887 أو البريد الإلكتروني لبدء فحص أو توريد صفقتك القادمة من الصين.',
       titleEn: 'Contact Our Guangzhou Purchasing Office | Around Global',
       descEn: 'Reach our Arabic, Chinese, and English sourcing desk in Guangzhou on WhatsApp +86 189 8894 9887 or email to launch your shipment.',
-      img: ASSETS.seaAirRoutes,
+      img: ASSETS.guangzhouOffice,
     },
   };
 
-  const matched = pageMeta[basePath] || pageMeta['/'];
+  const matched = pageMeta[basePath];
+
+  if (!matched) {
+    return {
+      lang,
+      dir,
+      isNotFound: true,
+      title:
+        lang === 'ar'
+          ? '404 — الصفحة غير موجودة | حول العالم للاستيراد والتصدير'
+          : '404 — Page Not Found | Around Global Import & Export',
+      description:
+        lang === 'ar'
+          ? 'لم نجد الصفحة التي تبحث عنها. يمكنك العودة إلى الرئيسية، تصفح خدماتنا التسع في الصين، أو التواصل المباشر مع مكتبنا في قوانغجو.'
+          : 'The page you requested could not be found. Return to our Home page, browse all 9 China sourcing services, or message our Guangzhou desk.',
+      canonicalPath,
+      arPath,
+      enPath,
+      ogImage: `${origin}${ASSETS.heroClean}`,
+      jsonLd: [orgSchema],
+    };
+  }
 
   return {
     lang,
@@ -285,7 +469,9 @@ export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
       orgSchema,
       serviceSchema,
       ...(basePath === '/' || basePath === '/how-we-work' ? [howToSchema] : []),
-      ...(basePath === '/' ? [faqSchema] : []),
+      ...(basePath === '/' || basePath === '/how-we-work' || basePath === '/confidentiality'
+        ? [faqSchema]
+        : []),
       {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
@@ -322,6 +508,7 @@ export function renderSeoHeadTags(seo: RouteSeo, baseUrl: string): string {
   return [
     `<title>${escapeAttr(seo.title)}</title>`,
     `<meta name="description" content="${escapeAttr(seo.description)}" />`,
+    ...(seo.isNotFound ? [`<meta name="robots" content="noindex, follow" />`] : []),
     `<link rel="canonical" href="${escapeAttr(`${origin}${seo.canonicalPath}`)}" />`,
     `<link rel="alternate" hreflang="ar" href="${escapeAttr(`${origin}${seo.arPath}`)}" />`,
     `<link rel="alternate" hreflang="en" href="${escapeAttr(`${origin}${seo.enPath}`)}" />`,

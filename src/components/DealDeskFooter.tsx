@@ -3,27 +3,34 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
+  Globe,
   Mail,
   MapPin,
   MessageCircle,
   Phone,
+  ShieldCheck,
 } from 'lucide-react';
 import { ASSETS, buildWhatsAppUrl, CONTACT } from '../data/assets.ts';
 import {
   DESTINATIONS,
-  GUIDES,
   PROJECT_TYPES,
-  SERVICES_LIST,
   UI_COPY,
   type Lang,
 } from '../data/content.ts';
+import { MARKETS_PAGES } from '../data/markets.ts';
+import { FULL_SERVICES, SERVICE_NAV_LABELS } from '../data/services.ts';
 
 interface DealDeskFooterProps {
   lang: Lang;
   onNavigate: (basePath: string, hash?: string) => void;
+  onToggleLang?: () => void;
 }
 
-export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({ lang, onNavigate }) => {
+export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
+  lang,
+  onNavigate,
+  onToggleLang,
+}) => {
   const copy = UI_COPY[lang];
   const c14 = copy.ch14;
   const isRtl = lang === 'ar';
@@ -210,17 +217,17 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({ lang, onNavigate
         </div>
       </section>
 
-      {/* Midnight Footer */}
+      {/* Final 4-Column Midnight SEO Footer (#061938) */}
       <footer className="bg-[#061938] border-t border-white/10">
-        <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 space-y-10 sm:space-y-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-8 sm:gap-10">
-            {/* Brand Column */}
-            <div className="xl:col-span-4 space-y-3.5 sm:space-y-4">
+        <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10 sm:space-y-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10">
+            {/* Col 1: Brand & Safety Seal */}
+            <div className="lg:col-span-4 space-y-4">
               <a
                 href={lang === 'en' ? '/en' : '/'}
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate('/', 'chapter-01');
+                  onNavigate('/');
                 }}
                 className="inline-flex items-center gap-3"
               >
@@ -237,47 +244,159 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({ lang, onNavigate
                   referrerPolicy="no-referrer"
                 />
               </a>
-              <p className="text-sm font-bold text-[#8ED1CE]">{copy.tagline}</p>
-              <p className="text-sm text-white/72 leading-relaxed">{copy.promise}</p>
-              <p className="font-latin text-xs text-white/55" dir="ltr">
-                {CONTACT.websiteDisplay} · Est. 2022
+
+              <p className="text-sm font-bold text-[#8ED1CE] leading-relaxed">
+                {isRtl
+                  ? 'مكتب مشترياتك الخاص في الصين — صفقتك ومورّدوك سرّ بيننا'
+                  : 'Your Private Purchasing Office in China — Your Deal & Suppliers Stay Strictly Between Us'}
               </p>
+
+              <div className="space-y-2 text-xs sm:text-[13px] text-white/75">
+                <p className="flex items-center gap-2">
+                  <MapPin className="w-3.5 h-3.5 text-[#8ED1CE] shrink-0" />
+                  <span>
+                    {isRtl
+                      ? 'المقر الرئيسي: قوانغجو، الصين (منذ 2022)'
+                      : 'Headquarters: Guangzhou, China (Est. 2022)'}
+                  </span>
+                </p>
+                <a
+                  href={`https://wa.me/${CONTACT.whatsappDigits}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 hover:text-[#8ED1CE] transition-colors"
+                >
+                  <Phone className="w-3.5 h-3.5 text-[#8ED1CE] shrink-0" />
+                  <span className="font-latin font-semibold" dir="ltr">
+                    {CONTACT.phoneDisplay}
+                  </span>
+                </a>
+                <a
+                  href={`mailto:${CONTACT.email}`}
+                  className="flex items-center gap-2 hover:text-[#8ED1CE] transition-colors"
+                >
+                  <Mail className="w-3.5 h-3.5 text-[#8ED1CE] shrink-0" />
+                  <span className="font-latin font-semibold break-all" dir="ltr">
+                    {CONTACT.email}
+                  </span>
+                </a>
+              </div>
+
+              {/* Mint Financial Safety Notice */}
+              <div className="rounded-2xl bg-[#0E7C86]/20 border border-[#8ED1CE]/30 px-3.5 py-3 flex items-start gap-2.5">
+                <ShieldCheck className="w-4 h-4 text-[#8ED1CE] shrink-0 mt-0.5" />
+                <p className="text-xs font-bold text-[#8ED1CE] leading-relaxed">
+                  {isRtl
+                    ? 'نستقبل المدفوعات على حساب الشركة البنكي الرسمي فقط'
+                    : 'Payments are accepted strictly via our official corporate company bank account only'}
+                </p>
+              </div>
             </div>
 
-            {/* Services Links */}
-            <div className="xl:col-span-3 space-y-3">
-              <h3 className="text-sm font-extrabold text-white">{c14.footerCols.services}</h3>
-              <ul className="space-y-2.5 text-sm text-white/70">
-                {SERVICES_LIST.slice(0, 5).map((svc) => (
+            {/* Col 2: Services (/services + all 9 service routes) */}
+            <div className="lg:col-span-3 space-y-3">
+              <h3 className="text-sm font-extrabold text-white">
+                {isRtl ? 'الخدمات' : 'Services'}
+              </h3>
+              <ul className="space-y-2 text-[13px] text-white/72">
+                <li>
+                  <a
+                    href={lang === 'en' ? '/en/services' : '/services'}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('/services');
+                    }}
+                    className="font-bold text-[#8ED1CE] hover:text-white transition-colors"
+                  >
+                    {isRtl ? 'جميع الخدمات' : 'All Services'}
+                  </a>
+                </li>
+                {FULL_SERVICES.map((svc) => (
                   <li key={svc.slug}>
                     <a
-                      href={
-                        lang === 'en' ? `/en/services/${svc.slug}` : `/services/${svc.slug}`
-                      }
+                      href={lang === 'en' ? `/en/services/${svc.slug}` : `/services/${svc.slug}`}
                       onClick={(e) => {
                         e.preventDefault();
                         onNavigate(`/services/${svc.slug}`);
                       }}
-                      className="hover:text-[#8ED1CE] transition-colors"
+                      className="hover:text-[#8ED1CE] transition-colors leading-snug block"
                     >
-                      {svc.title[lang]}
+                      {svc.slug === 'build-your-home-from-china' ||
+                      svc.slug === 'government-tenders'
+                        ? '★ '
+                        : ''}
+                      {SERVICE_NAV_LABELS[svc.slug]?.[lang] || svc.title[lang]}
                     </a>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Company Links */}
-            <div className="xl:col-span-2 space-y-3">
-              <h3 className="text-sm font-extrabold text-white">{c14.footerCols.company}</h3>
-              <ul className="space-y-2.5 text-sm text-white/70">
+            {/* Col 3: Markets & Tools (4 markets + /who-we-serve + calculator) */}
+            <div className="lg:col-span-3 space-y-3">
+              <h3 className="text-sm font-extrabold text-white">
+                {isRtl ? 'الأسواق والحلول' : 'Markets & Solutions'}
+              </h3>
+              <ul className="space-y-2.5 text-[13px] text-white/72">
+                {MARKETS_PAGES.map((m) => (
+                  <li key={m.slug}>
+                    <a
+                      href={lang === 'en' ? `/en/markets/${m.slug}` : `/markets/${m.slug}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(`/markets/${m.slug}`);
+                      }}
+                      className="hover:text-[#8ED1CE] transition-colors block"
+                    >
+                      {m.shortName[lang]}
+                    </a>
+                  </li>
+                ))}
+                <li className="pt-1 border-t border-white/10">
+                  <a
+                    href={lang === 'en' ? '/en/who-we-serve' : '/who-we-serve'}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('/who-we-serve');
+                    }}
+                    className="hover:text-[#8ED1CE] transition-colors block"
+                  >
+                    {isRtl ? 'لمن نعمل' : 'Who We Serve'}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={
+                      lang === 'en'
+                        ? '/en/tools/import-readiness-calculator'
+                        : '/tools/import-readiness-calculator'
+                    }
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('/tools/import-readiness-calculator');
+                    }}
+                    className="font-bold text-[#8ED1CE] hover:text-white transition-colors block"
+                  >
+                    {isRtl ? 'حاسبة جاهزية الشحنة' : 'Import Readiness Calculator'}
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Col 4: Company & Guides */}
+            <div className="lg:col-span-2 space-y-3">
+              <h3 className="text-sm font-extrabold text-white">
+                {isRtl ? 'عن حول العالم' : 'About Around Global'}
+              </h3>
+              <ul className="space-y-2.5 text-[13px] text-white/72">
                 {[
                   { path: '/how-we-work', ar: 'كيف نعمل', en: 'How We Work' },
-                  { path: '/who-we-serve', ar: 'لمن نعمل', en: 'Who We Serve' },
                   { path: '/confidentiality', ar: 'السرية والأمان', en: 'Confidentiality' },
-                  { path: '/case-studies', ar: 'ملفات الأعمال', en: 'Case Dossiers' },
-                  { path: '/about', ar: 'عن حول العالم', en: 'About Us' },
-                  { path: '/contact', ar: 'تواصل معنا', en: 'Contact' },
+                  { path: '/case-studies', ar: 'من أعمالنا', en: 'Case Studies' },
+                  { path: '/guides', ar: 'الأدلة', en: 'Guides' },
+                  { path: '/about', ar: 'من نحن', en: 'About Us' },
+                  { path: '/contact', ar: 'تواصل معنا', en: 'Contact Us' },
+                  { path: '/privacy-policy', ar: 'سياسة الخصوصية', en: 'Privacy Policy' },
                 ].map((link) => (
                   <li key={link.path}>
                     <a
@@ -286,7 +405,7 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({ lang, onNavigate
                         e.preventDefault();
                         onNavigate(link.path);
                       }}
-                      className="hover:text-[#8ED1CE] transition-colors"
+                      className="hover:text-[#8ED1CE] transition-colors block"
                     >
                       {link[lang]}
                     </a>
@@ -294,43 +413,39 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({ lang, onNavigate
                 ))}
               </ul>
             </div>
-
-            {/* Guides Links */}
-            <div className="xl:col-span-3 space-y-3">
-              <h3 className="text-sm font-extrabold text-white">{c14.footerCols.guides}</h3>
-              <ul className="space-y-2.5 text-sm text-white/70">
-                {GUIDES.map((g) => (
-                  <li key={g.slug}>
-                    <a
-                      href={lang === 'en' ? `/en/guides/${g.slug}` : `/guides/${g.slug}`}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        onNavigate(`/guides/${g.slug}`);
-                      }}
-                      className="hover:text-[#8ED1CE] transition-colors leading-snug block"
-                    >
-                      {g.title[lang]}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
 
-          <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/55 text-center sm:text-start">
-            <p>{c14.footerRights}</p>
-            <div className="flex items-center gap-4 font-latin" dir="ltr">
-              <a href="/sitemap.xml" className="hover:text-[#8ED1CE] transition-colors">
-                sitemap.xml
-              </a>
-              <span aria-hidden="true">·</span>
-              <a href="/llms.txt" className="hover:text-[#8ED1CE] transition-colors">
-                llms.txt
-              </a>
-              <span aria-hidden="true">·</span>
-              <a href="/robots.txt" className="hover:text-[#8ED1CE] transition-colors">
-                robots.txt
-              </a>
+          {/* Bottom Bar: Copyright + AR/EN Switch + Crawl Endpoints */}
+          <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60 text-center sm:text-start">
+            <p className="font-latin" dir="ltr">
+              Copyright © 2026 Around Global Import &amp; Export
+            </p>
+
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              {onToggleLang && (
+                <button
+                  type="button"
+                  onClick={onToggleLang}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-[#0E7C86] text-white text-xs font-bold transition-colors cursor-pointer"
+                >
+                  <Globe className="w-3.5 h-3.5 text-[#8ED1CE]" />
+                  <span>{isRtl ? 'English' : 'العربية'}</span>
+                </button>
+              )}
+
+              <div className="flex items-center gap-3 font-latin" dir="ltr">
+                <a href="/sitemap.xml" className="hover:text-[#8ED1CE] transition-colors">
+                  sitemap.xml
+                </a>
+                <span aria-hidden="true">·</span>
+                <a href="/llms.txt" className="hover:text-[#8ED1CE] transition-colors">
+                  llms.txt
+                </a>
+                <span aria-hidden="true">·</span>
+                <a href="/robots.txt" className="hover:text-[#8ED1CE] transition-colors">
+                  robots.txt
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -338,3 +453,4 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({ lang, onNavigate
     </div>
   );
 };
+

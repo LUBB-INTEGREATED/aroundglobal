@@ -1,15 +1,18 @@
 import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, ChevronDown } from 'lucide-react';
-import { FAQS, GUIDES, UI_COPY, type Lang } from '../data/content.ts';
+import { FAQS, UI_COPY, type Lang } from '../data/content.ts';
+import { PILLAR_GUIDES } from '../data/guides.ts';
 
 interface GuidesAndFaqSectionProps {
   lang: Lang;
   onOpenGuide: (slug: string) => void;
+  onOpenGuidesHub?: () => void;
 }
 
 export const GuidesAndFaqSection: React.FC<GuidesAndFaqSectionProps> = ({
   lang,
   onOpenGuide,
+  onOpenGuidesHub,
 }) => {
   const copy = UI_COPY[lang].ch12_13;
   const isRtl = lang === 'ar';
@@ -36,13 +39,13 @@ export const GuidesAndFaqSection: React.FC<GuidesAndFaqSectionProps> = ({
             </div>
 
             <div className="space-y-3.5 sm:space-y-4">
-              {GUIDES.map((guide) => (
+              {PILLAR_GUIDES.slice(0, 3).map((guide) => (
                 <article
                   key={guide.slug}
                   className="group rounded-[22px] xl:rounded-[24px] bg-white border border-[#E3E8EE] p-5 sm:p-6 transition-all duration-200 hover:border-[#0E7C86]/55 hover:shadow-lg"
                 >
                   <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-[#7A8699] mb-2">
-                    <span className="text-[#0E7C86]">{guide.category[lang]}</span>
+                    <span className="text-[#0E7C86]">{guide.categoryLabel[lang]}</span>
                     <span aria-hidden="true">·</span>
                     <span>{guide.readTime[lang]}</span>
                   </div>
@@ -81,6 +84,24 @@ export const GuidesAndFaqSection: React.FC<GuidesAndFaqSectionProps> = ({
                 </article>
               ))}
             </div>
+
+            {onOpenGuidesHub && (
+              <div className="pt-1">
+                <a
+                  href={lang === 'en' ? '/en/guides' : '/guides'}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onOpenGuidesHub();
+                  }}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#0B2D61] hover:bg-[#0E7C86] text-white text-xs sm:text-sm font-bold transition-colors"
+                >
+                  <span>
+                    {isRtl ? 'تصفّح جميع الأدلة الميدانية (8)' : 'Browse All 8 Field Guides'}
+                  </span>
+                  <ArrowIcon className="w-4 h-4 shrink-0" />
+                </a>
+              </div>
+            )}
           </div>
 
           {/* Chapter 13: Objection-Crushing Interactive FAQ Accordion */}

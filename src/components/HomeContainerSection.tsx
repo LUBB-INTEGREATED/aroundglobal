@@ -6,11 +6,13 @@ import { EXTRA_VILLA_CHIP, UI_COPY, VILLA_ZONES, type Lang } from '../data/conte
 interface HomeContainerSectionProps {
   lang: Lang;
   onSendPlan: (zoneTitle: string) => void;
+  onOpenFlagship?: () => void;
 }
 
 export const HomeContainerSection: React.FC<HomeContainerSectionProps> = ({
   lang,
   onSendPlan,
+  onOpenFlagship,
 }) => {
   const copy = UI_COPY[lang].ch05;
   const isRtl = lang === 'ar';
@@ -85,8 +87,8 @@ export const HomeContainerSection: React.FC<HomeContainerSectionProps> = ({
               </div>
             </div>
 
-            {/* Primary Villa Plan CTA */}
-            <div className="pt-1">
+            {/* Primary Villa Plan CTA + Flagship Page Link */}
+            <div className="pt-1 flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={() => onSendPlan(activeZone.title[lang])}
@@ -95,6 +97,27 @@ export const HomeContainerSection: React.FC<HomeContainerSectionProps> = ({
                 <span>{copy.cta}</span>
                 <ArrowIcon className="w-4 h-4 shrink-0" />
               </button>
+              {onOpenFlagship && (
+                <a
+                  href={
+                    lang === 'en'
+                      ? '/en/services/build-your-home-from-china'
+                      : '/services/build-your-home-from-china'
+                  }
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onOpenFlagship();
+                  }}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-extrabold text-[#0E7C86] hover:text-[#0B2D61] transition-colors"
+                >
+                  <span>
+                    {lang === 'ar'
+                      ? 'صفحة الخدمة وقائمة الغرف'
+                      : 'Full Villa Service & Checklist'}
+                  </span>
+                  <ArrowIcon className="w-4 h-4 shrink-0" />
+                </a>
+              )}
             </div>
           </div>
 

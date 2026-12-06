@@ -1,5 +1,5 @@
 export const ASSETS = {
-  // 8 Custom 3D Isometric Renders
+  // 8 Original Custom 3D Isometric Renders
   heroClean: '/assets/aistudio/isometric_hero_clean_7b8fe8b8.jpg',
   comparisonSplit: '/assets/aistudio/isometric_comparison_split_65e16eaf.jpg',
   journeyPath: '/assets/aistudio/isometric_journey_path_9546ed84.jpg',
@@ -8,6 +8,23 @@ export const ASSETS = {
   warehouseHub: '/assets/aistudio/isometric_warehouse_hub_7f61b1bc.jpg',
   seaAirRoutes: '/assets/aistudio/isometric_sea_air_routes_76262616.jpg',
   securityVault: '/assets/aistudio/isometric_security_vault_b3d96f0d.jpg',
+
+  // 5 Newly Generated Specialized 3D Isometric Renders
+  brandOem: '/src/assets/images/isometric_brand_oem_1796064852739.jpg',
+  cantonFair: '/src/assets/images/isometric_canton_fair_1796064855034.jpg',
+  govTenders: '/src/assets/images/isometric_gov_tenders_1796064856447.jpg',
+  readinessPlanner: '/src/assets/images/isometric_readiness_planner_1796064858836.jpg',
+  gulfPortsHub: '/src/assets/images/isometric_gulf_ports_hub_1796064858665.jpg',
+
+  // 3 Newly Generated 3D Editorial Guide Covers
+  guideSaber: '/src/assets/images/guide_saber_customs_1796066874917.jpg',
+  guideIncoterms: '/src/assets/images/guide_incoterms_shipping_1796066878602.jpg',
+  guideMistakes: '/src/assets/images/guide_7_mistakes_1796066877729.jpg',
+
+  // 3 Newly Generated 3D Core Trust Page Renders
+  guangzhouOffice: '/src/assets/images/isometric_guangzhou_office_1796215282138.jpg',
+  fourTracks: '/src/assets/images/isometric_four_tracks_1796215283930.jpg',
+  caseDossiers: '/src/assets/images/isometric_case_dossiers_1796215283936.jpg',
 
   // Editorial Documentary Photography
   portBlueHour: '/assets/aistudio/port_blue_hour_f429f336.jpg',
