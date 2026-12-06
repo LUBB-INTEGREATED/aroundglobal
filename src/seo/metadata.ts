@@ -312,49 +312,157 @@ export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
     }
   }
 
-  // Match Interactive Import Readiness Calculator (/tools/import-readiness-calculator)
-  if (basePath === '/tools/import-readiness-calculator') {
-    const calcTitle =
-      lang === 'ar'
-        ? 'حاسبة جاهزية الاستيراد من الصين — الشهادات وخط الشحن | حول العالم'
-        : 'China Import Readiness Calculator — Certificates & Container Plan | Around Global';
-    const calcDesc =
-      lang === 'ar'
-        ? 'أداة تفاعلية مجانية من مكتب قوانغجو لتحديد الشهادات الجمركية المطلوبة (سابر، ECAS، COC)، نمط الحاوية الأنسب، والجدول الزمني التقديري لصفقتك قبل الشحن.'
-        : 'Free interactive Guangzhou readiness tool to map mandatory certificates (SABER, ECAS, COC), recommended container mode, and estimated lead times before ordering.';
-    return {
-      lang,
-      dir,
-      title: calcTitle,
-      description: calcDesc,
-      canonicalPath,
-      arPath,
-      enPath,
-      ogImage: `${origin}${ASSETS.readinessPlanner}`,
-      jsonLd: [
-        orgSchema,
-        {
-          '@context': 'https://schema.org',
-          '@type': 'WebApplication',
-          name: calcTitle,
-          description: calcDesc,
-          url: `${origin}${canonicalPath}`,
-          applicationCategory: 'BusinessApplication',
-          operatingSystem: 'All',
-          image: `${origin}${ASSETS.readinessPlanner}`,
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
+  // Match Trade Intelligence & Tools Hub + All 6 Interactive Tools (/tools & /tools/*)
+  const tradeToolPages: Record<
+    string,
+    {
+      titleAr: string;
+      descAr: string;
+      titleEn: string;
+      descEn: string;
+      crumbAr: string;
+      crumbEn: string;
+      img: string;
+      schemaType: 'WebApplication' | 'CollectionPage';
+    }
+  > = {
+    '/tools': {
+      titleAr: 'أدوات وأدلة التاجر للاستيراد من الصين (6 أدوات مجانية) | حول العالم',
+      descAr: 'مركز بيانات التاجر من قوانغجو: دليل مصانع معرض كانتون، تقويم المعارض الصينية بعناوين التاكسي الصينية، خريطة المدن الصناعية، حاسبة CBM، حاسبة الشهادات، ومنظّم رحلة العمل للصين.',
+      titleEn: 'China Trade Intelligence & Importer Tools Hub (6 Free Tools) | Around Global',
+      descEn: 'Free Guangzhou importer toolkit: Canton Fair verified factory finder, China exhibitions calendar with Chinese taxi addresses, industrial city hubs, CBM container calculator, readiness planner & trip planner.',
+      crumbAr: 'أدوات وأدلة التاجر',
+      crumbEn: 'Trade Tools & Directories',
+      img: ASSETS.gulfPortsHub,
+      schemaType: 'CollectionPage',
+    },
+    '/tools/china-exhibitions': {
+      titleAr: 'دليل معارض الصين التجارية 2026 مع عناوين التاكسي بالصينية | حول العالم',
+      descAr: 'تقويم أهم 14 معرضاً تجارياً وصناعياً في قوانغجو وفوشان وشنغهاي وشينزين وإيوو ونينغبو مع المواعيد والقاعات وعنوان كل معرض بالصينية (中文) للنسخ بضغطة واحدة.',
+      titleEn: 'China Trade Shows & Exhibitions Directory with Chinese Taxi Addresses | Around Global',
+      descEn: 'Search 14 flagship China exhibitions across Guangzhou, Foshan, Shanghai, Shenzhen, Yiwu & Ningbo—complete with dates, venues, 1-click copy Chinese taxi addresses & interpreter booking.',
+      crumbAr: 'دليل معارض الصين التجارية',
+      crumbEn: 'China Exhibitions Directory',
+      img: ASSETS.cantonFair,
+      schemaType: 'WebApplication',
+    },
+    '/tools/canton-fair-directory': {
+      titleAr: 'دليل مصانع وقاعات معرض كانتون الموثّقة (المراحل 1–3 + CSV) | حول العالم',
+      descAr: 'ابحث وفرز مصانع معرض كانتون المباشرة ومصنّعي OEM عبر المراحل الثلاث حسب المدينة والشهادات، ابنِ قائمة مرشّحة وصدّرها CSV أو اطلب تدقيق USCC وعيّنات من قوانغجو.',
+      titleEn: 'Canton Fair Verified Factory & Hall Finder (Phases 1–3 + CSV) | Around Global',
+      descEn: 'Filter NDA-safe Canton Fair direct factories and OEM suppliers across Phases 1–3 by city and certifications, build your shortlist, export CSV, or request USCC audits from Guangzhou.',
+      crumbAr: 'دليل مصانع معرض كانتون',
+      crumbEn: 'Canton Fair Factory Finder',
+      img: ASSETS.cantonFair,
+      schemaType: 'WebApplication',
+    },
+    '/tools/china-industrial-hubs': {
+      titleAr: 'خريطة المدن الصناعية الصينية وقطاعات التصنيع (فوشان، قوانغجو، شينزين، إيوو) | حول العالم',
+      descAr: 'أين يُصنع منتجك فعلياً في الصين؟ دليل ميداني لأهم 8 مدن صناعية صينية، الأسواق المتخصصة، أقرب الموانئ، و6 قطاعات كبرى تشمل مواد البناء والطاقة الشمسية ومراكز البيانات وقطع الغيار.',
+      titleEn: 'China Industrial Hubs & Manufacturing Sectors Map | Around Global',
+      descEn: 'Interactive guide to China’s 8 key industrial clusters (Guangzhou, Foshan, Shenzhen, Guzhen, Shuitou, Yiwu, Ningbo, Shanghai), export ports, and 6 sourcing verticals.',
+      crumbAr: 'خريطة المدن الصناعية الصينية',
+      crumbEn: 'China Industrial Hubs Map',
+      img: ASSETS.fourTracks,
+      schemaType: 'CollectionPage',
+    },
+    '/tools/shipping-cbm-calculator': {
+      titleAr: 'حاسبة الحجم CBM والحاوية (20ft / 40ft HQ) ومؤشر مسارات الشحن للخليج | حول العالم',
+      descAr: 'احسب إجمالي الحجم CBM والوزن القائم والحجمي الجوي وحدّد أنسب حاوية لشحنتك من الصين مع تتبع أزمنة الإبحار من قوانغجو إلى جدة والدمام وجبل علي وعدن والدار البيضاء.',
+      titleEn: 'CBM Container Load Calculator & GCC Freight Corridors Tracker | Around Global',
+      descEn: 'Multi-row CBM and container utilization calculator (LCL, 20ft GP, 40ft GP, 40ft HQ) plus active Guangzhou-to-Saudi, UAE, Yemen & North Africa ocean transit corridors.',
+      crumbAr: 'حاسبة CBM ومسارات الشحن',
+      crumbEn: 'CBM Calculator & Freight Lanes',
+      img: ASSETS.seaAirRoutes,
+      schemaType: 'WebApplication',
+    },
+    '/tools/china-trip-planner': {
+      titleAr: 'منظّم رحلة العمل والزيارة الميدانية للصين (قوانغجو وفوشان ومعرض كانتون) | حول العالم',
+      descAr: 'خطّط لزيارتك التجارية إلى الصين: خطاب دعوة، استقبال مطار قوانغجو، سيارة خاصة مع سائق، مترجم تجاري عربي صيني، ترشيح أحياء الفنادق، وتجميع العيّنات.',
+      titleEn: 'China Business Trip & Field Support Planner (Guangzhou & Foshan) | Around Global',
+      descEn: 'Configure your Guangzhou, Foshan & Canton Fair business trip: official invitation letter, airport pickup, private car & driver, bilingual interpreter, hotel zones & sample consolidation.',
+      crumbAr: 'منظّم رحلة العمل للصين',
+      crumbEn: 'China Business Trip Planner',
+      img: ASSETS.guangzhouOffice,
+      schemaType: 'WebApplication',
+    },
+    '/tools/import-readiness-calculator': {
+      titleAr: 'حاسبة جاهزية الاستيراد من الصين — الشهادات وخط الشحن | حول العالم',
+      descAr: 'أداة تفاعلية مجانية من مكتب قوانغجو لتحديد الشهادات الجمركية المطلوبة (سابر، ECAS، COC)، نمط الحاوية الأنسب، والجدول الزمني التقديري لصفقتك قبل الشحن.',
+      titleEn: 'China Import Readiness Calculator — Certificates & Container Plan | Around Global',
+      descEn: 'Free interactive Guangzhou readiness tool to map mandatory certificates (SABER, ECAS, COC), recommended container mode, and estimated lead times before ordering.',
+      crumbAr: 'حاسبة جاهزية الاستيراد',
+      crumbEn: 'Import Readiness Calculator',
+      img: ASSETS.readinessPlanner,
+      schemaType: 'WebApplication',
+    },
+  };
+
+  const matchedTool = tradeToolPages[basePath];
+  if (matchedTool) {
+    const tTitle = lang === 'ar' ? matchedTool.titleAr : matchedTool.titleEn;
+    const tDesc = lang === 'ar' ? matchedTool.descAr : matchedTool.descEn;
+    const breadcrumbList =
+      basePath === '/tools'
+        ? [
             breadcrumbHome,
             {
               '@type': 'ListItem',
               position: 2,
-              name: lang === 'ar' ? 'حاسبة جاهزية الاستيراد' : 'Import Readiness Calculator',
+              name: lang === 'ar' ? matchedTool.crumbAr : matchedTool.crumbEn,
               item: `${origin}${canonicalPath}`,
             },
-          ],
+          ]
+        : [
+            breadcrumbHome,
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: lang === 'ar' ? 'أدوات وأدلة التاجر' : 'Trade Tools & Directories',
+              item: `${origin}${localizePath('/tools', lang)}`,
+            },
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: lang === 'ar' ? matchedTool.crumbAr : matchedTool.crumbEn,
+              item: `${origin}${canonicalPath}`,
+            },
+          ];
+
+    return {
+      lang,
+      dir,
+      title: tTitle,
+      description: tDesc,
+      canonicalPath,
+      arPath,
+      enPath,
+      ogImage: `${origin}${matchedTool.img}`,
+      jsonLd: [
+        orgSchema,
+        matchedTool.schemaType === 'WebApplication'
+          ? {
+              '@context': 'https://schema.org',
+              '@type': 'WebApplication',
+              name: tTitle,
+              description: tDesc,
+              url: `${origin}${canonicalPath}`,
+              applicationCategory: 'BusinessApplication',
+              operatingSystem: 'All',
+              image: `${origin}${matchedTool.img}`,
+            }
+          : {
+              '@context': 'https://schema.org',
+              '@type': 'CollectionPage',
+              name: tTitle,
+              description: tDesc,
+              url: `${origin}${canonicalPath}`,
+              image: `${origin}${matchedTool.img}`,
+            },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: breadcrumbList,
         },
       ],
     };

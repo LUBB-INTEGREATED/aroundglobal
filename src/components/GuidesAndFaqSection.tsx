@@ -1,5 +1,14 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, ChevronDown } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Calendar,
+  ChevronDown,
+  Compass,
+  Factory,
+  Ship,
+} from 'lucide-react';
 import { FAQS, UI_COPY, type Lang } from '../data/content.ts';
 import { PILLAR_GUIDES } from '../data/guides.ts';
 
@@ -7,24 +16,61 @@ interface GuidesAndFaqSectionProps {
   lang: Lang;
   onOpenGuide: (slug: string) => void;
   onOpenGuidesHub?: () => void;
+  onNavigate?: (basePath: string) => void;
 }
 
 export const GuidesAndFaqSection: React.FC<GuidesAndFaqSectionProps> = ({
   lang,
   onOpenGuide,
   onOpenGuidesHub,
+  onNavigate,
 }) => {
   const copy = UI_COPY[lang].ch12_13;
   const isRtl = lang === 'ar';
   const [openFaq, setOpenFaq] = useState<number>(0);
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
+  const quickTools = [
+    {
+      path: '/tools/canton-fair-directory',
+      icon: Factory,
+      ar: 'دليل مصانع معرض كانتون',
+      en: 'Canton Fair Factory Finder',
+      metaAr: 'المراحل 1–3 · CSV',
+      metaEn: 'Phases 1–3 · CSV',
+    },
+    {
+      path: '/tools/china-exhibitions',
+      icon: Calendar,
+      ar: 'دليل معارض الصين وعناوين التاكسي',
+      en: 'China Trade Shows & 中文 Taxi',
+      metaAr: '14 معرضاً · 6 مدن',
+      metaEn: '14 Fairs · 6 Cities',
+    },
+    {
+      path: '/tools/china-industrial-hubs',
+      icon: Compass,
+      ar: 'خريطة المدن الصناعية الصينية',
+      en: 'China Industrial Hubs Map',
+      metaAr: '8 مدن · 6 قطاعات',
+      metaEn: '8 Hubs · 6 Sectors',
+    },
+    {
+      path: '/tools/shipping-cbm-calculator',
+      icon: Ship,
+      ar: 'حاسبة الحجم CBM ومسارات الشحن',
+      en: 'CBM Calculator & Freight Lanes',
+      metaAr: 'LCL / 20ft / 40ft HQ',
+      metaEn: 'LCL / 20ft / 40ft HQ',
+    },
+  ];
+
   return (
     <section
       id="chapter-12"
       className="py-16 sm:py-20 xl:py-28 bg-[#F4F6F9] border-t border-[#E3E8EE]"
     >
-      <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-10 xl:gap-12 items-start">
           {/* Chapter 12: Field Intelligence Guides (SEO Hub) */}
           <div className="xl:col-span-6 space-y-5 sm:space-y-6">
@@ -86,7 +132,7 @@ export const GuidesAndFaqSection: React.FC<GuidesAndFaqSectionProps> = ({
             </div>
 
             {onOpenGuidesHub && (
-              <div className="pt-1">
+              <div className="pt-1 flex flex-wrap gap-3">
                 <a
                   href={lang === 'en' ? '/en/guides' : '/guides'}
                   onClick={(e) => {
@@ -157,7 +203,72 @@ export const GuidesAndFaqSection: React.FC<GuidesAndFaqSectionProps> = ({
             </div>
           </div>
         </div>
+
+        {/* Trade Intelligence & Tools Quick-Access Strip */}
+        {onNavigate && (
+          <div className="rounded-[28px] bg-white border border-[#E3E8EE] card-shadow p-5 sm:p-7 space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E3E8EE]">
+              <div className="space-y-1">
+                <p className="text-xs font-extrabold text-[#0E7C86]">
+                  {isRtl
+                    ? 'أدوات وقواعد بيانات التاجر المجانية'
+                    : 'Free China Trade Directories & Calculators'}
+                </p>
+                <h3 className="text-lg sm:text-xl font-black text-[#0B2D61]">
+                  {isRtl
+                    ? 'استكشف دليل المعارض ومصانع كانتون وحاسبة الحاويات CBM'
+                    : 'Explore Exhibitions, Canton Fair Factories, Industrial Hubs & CBM Tools'}
+                </h3>
+              </div>
+
+              <a
+                href={lang === 'en' ? '/en/tools' : '/tools'}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/tools');
+                }}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#E3F3F2] hover:bg-[#0E7C86] text-[#0B2D61] hover:text-white text-xs font-extrabold transition-colors shrink-0 self-start sm:self-auto"
+              >
+                <span>{isRtl ? 'كل الأدوات (6)' : 'All 6 Trade Tools'}</span>
+                <ArrowIcon className="w-3.5 h-3.5 shrink-0" />
+              </a>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+              {quickTools.map((t) => {
+                const Icon = t.icon;
+                return (
+                  <a
+                    key={t.path}
+                    href={lang === 'en' ? `/en${t.path}` : t.path}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(t.path);
+                    }}
+                    className="group rounded-2xl bg-[#F4F6F9] hover:bg-[#E3F3F2] border border-[#E3E8EE] hover:border-[#0E7C86]/60 p-4 flex flex-col justify-between gap-3 transition-all"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="w-9 h-9 rounded-xl bg-white border border-[#E3E8EE] text-[#0E7C86] flex items-center justify-center shrink-0">
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <span className="text-[11px] font-bold text-[#7A8699]">
+                        {isRtl ? t.metaAr : t.metaEn}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs sm:text-sm font-extrabold text-[#0B2D61] group-hover:text-[#0E7C86] leading-snug">
+                        {t[lang]}
+                      </span>
+                      <ArrowIcon className="w-4 h-4 text-[#0E7C86] shrink-0" />
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
 };
+

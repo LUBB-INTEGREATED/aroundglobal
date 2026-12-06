@@ -332,12 +332,12 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
               </ul>
             </div>
 
-            {/* Col 3: Markets & Tools (4 markets + /who-we-serve + calculator) */}
+            {/* Col 3: Markets & Trade Tools */}
             <div className="lg:col-span-3 space-y-3">
               <h3 className="text-sm font-extrabold text-white">
-                {isRtl ? 'الأسواق والحلول' : 'Markets & Solutions'}
+                {isRtl ? 'الأسواق وأدوات التاجر' : 'Markets & Trade Tools'}
               </h3>
-              <ul className="space-y-2.5 text-[13px] text-white/72">
+              <ul className="space-y-2 text-[13px] text-white/72">
                 {MARKETS_PAGES.map((m) => (
                   <li key={m.slug}>
                     <a
@@ -352,34 +352,63 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
                     </a>
                   </li>
                 ))}
-                <li className="pt-1 border-t border-white/10">
+                <li className="pt-1.5 border-t border-white/10">
                   <a
-                    href={lang === 'en' ? '/en/who-we-serve' : '/who-we-serve'}
+                    href={lang === 'en' ? '/en/tools' : '/tools'}
                     onClick={(e) => {
                       e.preventDefault();
-                      onNavigate('/who-we-serve');
-                    }}
-                    className="hover:text-[#8ED1CE] transition-colors block"
-                  >
-                    {isRtl ? 'لمن نعمل' : 'Who We Serve'}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={
-                      lang === 'en'
-                        ? '/en/tools/import-readiness-calculator'
-                        : '/tools/import-readiness-calculator'
-                    }
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate('/tools/import-readiness-calculator');
+                      onNavigate('/tools');
                     }}
                     className="font-bold text-[#8ED1CE] hover:text-white transition-colors block"
                   >
-                    {isRtl ? 'حاسبة جاهزية الشحنة' : 'Import Readiness Calculator'}
+                    {isRtl ? 'مركز أدوات وأدلة التاجر' : 'Trade Intelligence & Tools Hub'}
                   </a>
                 </li>
+                {[
+                  {
+                    path: '/tools/canton-fair-directory',
+                    ar: 'دليل مصانع معرض كانتون',
+                    en: 'Canton Fair Factory Finder',
+                  },
+                  {
+                    path: '/tools/china-exhibitions',
+                    ar: 'دليل معارض الصين التجارية',
+                    en: 'China Trade Shows Calendar',
+                  },
+                  {
+                    path: '/tools/china-industrial-hubs',
+                    ar: 'خريطة المدن الصناعية الصينية',
+                    en: 'China Industrial Hubs Map',
+                  },
+                  {
+                    path: '/tools/shipping-cbm-calculator',
+                    ar: 'حاسبة الحجم CBM ومسارات الشحن',
+                    en: 'CBM Calculator & Freight Lanes',
+                  },
+                  {
+                    path: '/tools/import-readiness-calculator',
+                    ar: 'حاسبة جاهزية الشحنة',
+                    en: 'Import Readiness Calculator',
+                  },
+                  {
+                    path: '/tools/china-trip-planner',
+                    ar: 'منظّم رحلة العمل للصين',
+                    en: 'China Business Trip Planner',
+                  },
+                ].map((tool) => (
+                  <li key={tool.path}>
+                    <a
+                      href={lang === 'en' ? `/en${tool.path}` : tool.path}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(tool.path);
+                      }}
+                      className="hover:text-[#8ED1CE] transition-colors block"
+                    >
+                      {tool[lang]}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
 

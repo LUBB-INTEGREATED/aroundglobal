@@ -30,8 +30,14 @@
 - [Yemen Import & Shipping Guide (اليمن)](https://www.aroundglobal.co/markets/yemen): Aden, Hodeidah & Mukalla ocean FCL lanes, multi-factory Guangzhou consolidation, and vetted maritime carriers.
 - [Morocco & Algeria Import & Shipping Guide (المغرب والجزائر)](https://www.aroundglobal.co/markets/north-africa): Casablanca, Tanger-Med, Algiers & Oran shipping with COC, CE conformity standards, and LC bank documentation.
 
-## Interactive Readiness Planner
-- [China Import Readiness Calculator (حاسبة جاهزية الاستيراد من الصين)](https://www.aroundglobal.co/tools/import-readiness-calculator): Interactive 4-step planner mapping mandatory destination certificates, recommended container mode, and lead-time milestones.
+## Trade Intelligence Hub & Interactive Importer Tools (7 Pages)
+- [Trade Intelligence & Tools Hub (أدوات وأدلة التاجر)](https://www.aroundglobal.co/tools): Unified hub linking all 6 free bilingual China trade directories, calculators, and business trip planners.
+- [Canton Fair Verified Factory Finder (دليل مصانع معرض كانتون)](https://www.aroundglobal.co/tools/canton-fair-directory): NDA-safe searchable Phases 1–3 factory & hall directory with shortlist builder, CSV export, and USCC audit dispatch.
+- [China Trade Shows Directory (دليل معارض الصين التجارية)](https://www.aroundglobal.co/tools/china-exhibitions): 14 flagship China exhibitions across 6 cities with dates, venues, and 1-click copy Chinese taxi addresses (中文地址).
+- [China Industrial Hubs & Sectors Map (خريطة المدن الصناعية الصينية)](https://www.aroundglobal.co/tools/china-industrial-hubs): Interactive field guide to 8 manufacturing hubs (Guangzhou, Foshan, Shenzhen, Guzhen, Shuitou, Yiwu, Ningbo, Shanghai) and 6 sourcing verticals.
+- [CBM Container Calculator & Freight Corridors (حاسبة CBM ومسارات الشحن)](https://www.aroundglobal.co/tools/shipping-cbm-calculator): Multi-row CBM & container load calculator (LCL / 20ft GP / 40ft GP / 40ft HQ) plus GCC & North Africa maritime transit corridors.
+- [China Import Readiness Calculator (حاسبة جاهزية الاستيراد من الصين)](https://www.aroundglobal.co/tools/import-readiness-calculator): Interactive 4-step planner mapping mandatory destination certificates (SABER, ECAS, COC), recommended container mode, and lead-time milestones.
+- [China Business Trip & Field Support Planner (منظّم رحلة العمل للصين)](https://www.aroundglobal.co/tools/china-trip-planner): Interactive Guangzhou & Foshan visit configurator for invitation letters, airport pickup, private car & driver, bilingual interpreter, and sample consolidation.
 
 ## Field Intelligence SEO Guides (8 Pillar Playbooks)
 - [Field Intelligence Hub — مركز الأدلة الميدانية](https://www.aroundglobal.co/guides): Category-filterable collection of all 8 bilingual Guangzhou field playbooks.

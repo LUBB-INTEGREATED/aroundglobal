@@ -215,6 +215,7 @@ export const ReadinessCalculatorPage: React.FC<ReadinessCalculatorPageProps> = (
             <Breadcrumbs
               lang={lang}
               items={[
+                { label: isRtl ? 'أدوات التاجر' : 'Trade Tools', path: '/tools' },
                 { label: isRtl ? 'حاسبة جاهزية الاستيراد' : 'Import Readiness Calculator' },
               ]}
               onNavigate={onNavigate}

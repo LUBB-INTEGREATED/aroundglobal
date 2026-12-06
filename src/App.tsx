@@ -22,6 +22,16 @@ import { RealityCheckSection } from './components/RealityCheckSection.tsx';
 import { ServicePageTemplate } from './components/ServicePageTemplate.tsx';
 import { ServicesHubPage } from './components/ServicesHubPage.tsx';
 import { SubPages } from './components/SubPages.tsx';
+import {
+  CantonDirectoryPage,
+  ChinaExhibitionsPage,
+  TradeHubPage,
+} from './components/TradeDirectoryPages.tsx';
+import {
+  ChinaTripPlannerPage,
+  IndustrialHubsPage,
+  ShippingCbmPage,
+} from './components/TradeUtilityPages.tsx';
 import { TracksAndWarehouseSection } from './components/TracksAndWarehouseSection.tsx';
 import {
   ConfidentialityPage,
@@ -243,11 +253,12 @@ export default function App({ initialPath }: AppProps) {
             onViewAllCases={() => navigate('/case-studies')}
           />
 
-          {/* Chapters 12 & 13: Field Intelligence Guides + Objection-Crushing FAQ */}
+          {/* Chapters 12 & 13: Field Intelligence Guides + Trade Tools Strip + Objection-Crushing FAQ */}
           <GuidesAndFaqSection
             lang={lang}
             onOpenGuide={(slug) => navigate(`/guides/${slug}`)}
             onOpenGuidesHub={() => navigate('/guides')}
+            onNavigate={navigate}
           />
         </main>
       ) : basePath === '/how-we-work' ? (
@@ -281,6 +292,18 @@ export default function App({ initialPath }: AppProps) {
           onNavigate={navigate}
           onOpenModal={openModal}
         />
+      ) : basePath === '/tools' ? (
+        <TradeHubPage lang={lang} onNavigate={navigate} onOpenModal={openModal} />
+      ) : basePath === '/tools/china-exhibitions' ? (
+        <ChinaExhibitionsPage lang={lang} onNavigate={navigate} onOpenModal={openModal} />
+      ) : basePath === '/tools/canton-fair-directory' ? (
+        <CantonDirectoryPage lang={lang} onNavigate={navigate} onOpenModal={openModal} />
+      ) : basePath === '/tools/china-industrial-hubs' ? (
+        <IndustrialHubsPage lang={lang} onNavigate={navigate} />
+      ) : basePath === '/tools/shipping-cbm-calculator' ? (
+        <ShippingCbmPage lang={lang} onNavigate={navigate} />
+      ) : basePath === '/tools/china-trip-planner' ? (
+        <ChinaTripPlannerPage lang={lang} onNavigate={navigate} />
       ) : basePath === '/tools/import-readiness-calculator' ? (
         <ReadinessCalculatorPage lang={lang} onNavigate={navigate} />
       ) : (

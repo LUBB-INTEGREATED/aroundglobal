@@ -3,11 +3,16 @@ import {
   ArrowLeft,
   ArrowRight,
   Calculator,
+  Calendar,
   ChevronDown,
+  Compass,
+  Factory,
   Globe,
   MapPin,
   Menu,
   MessageCircle,
+  Plane,
+  Ship,
   Sparkles,
   X,
 } from 'lucide-react';
@@ -24,7 +29,58 @@ interface NavbarProps {
   onOpenModal: (preset?: { projectId?: string; destId?: string; source?: string }) => void;
 }
 
-type OpenDropdown = 'services' | 'markets' | null;
+type OpenDropdown = 'services' | 'markets' | 'tools' | null;
+
+const TRADE_TOOLS_NAV = [
+  {
+    path: '/tools/canton-fair-directory',
+    icon: Factory,
+    ar: 'دليل مصانع معرض كانتون',
+    en: 'Canton Fair Factory Finder',
+    subAr: 'فحص قاعات ومصانع المراحل 1–3 + CSV',
+    subEn: 'Phases 1–3 factories & CSV export',
+  },
+  {
+    path: '/tools/china-exhibitions',
+    icon: Calendar,
+    ar: 'دليل معارض الصين التجارية',
+    en: 'China Trade Shows Calendar',
+    subAr: '14 معرضاً + عناوين التاكسي بالصينية',
+    subEn: '14 fairs + Chinese taxi addresses',
+  },
+  {
+    path: '/tools/china-industrial-hubs',
+    icon: Compass,
+    ar: 'خريطة المدن الصناعية الصينية',
+    en: 'China Industrial Hubs Map',
+    subAr: 'فوشان · قوانغجو · شينزين · غوجين · إيوو',
+    subEn: 'Foshan · GZ · Shenzhen · Guzhen · Yiwu',
+  },
+  {
+    path: '/tools/shipping-cbm-calculator',
+    icon: Ship,
+    ar: 'حاسبة الحجم CBM ومسارات الشحن',
+    en: 'CBM Calculator & Freight Lanes',
+    subAr: 'حساب الحاوية + أزمنة إبحار الخليج',
+    subEn: 'Container sizing & GCC sea transit',
+  },
+  {
+    path: '/tools/import-readiness-calculator',
+    icon: Calculator,
+    ar: 'حاسبة جاهزية الشحنة والشهادات',
+    en: 'Import Readiness Calculator',
+    subAr: 'سابر SABER · ECAS · COC في 4 خطوات',
+    subEn: 'SABER · ECAS · COC in 4 steps',
+  },
+  {
+    path: '/tools/china-trip-planner',
+    icon: Plane,
+    ar: 'منظّم رحلة العمل للصين',
+    en: 'China Business Trip Planner',
+    subAr: 'دعوة · مطار · سائق · مترجم بقوانغجو',
+    subEn: 'Visa invite · driver · interpreter',
+  },
+] as const;
 
 const CORE_SERVICE_SLUGS = [
   'one-stop-solution',
@@ -68,6 +124,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [mobileMarketsOpen, setMobileMarketsOpen] = useState(false);
+  const [mobileToolsOpen, setMobileToolsOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<OpenDropdown>(null);
   const headerRef = useRef<HTMLDivElement>(null);
 
@@ -123,12 +180,13 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const isServicesActive =
     currentBasePath === '/services' || currentBasePath.startsWith('/services/');
-  const isHowActive = currentBasePath === '/how-we-work';
   const isMarketsActive = currentBasePath.startsWith('/markets/');
-  const isConfidentialityActive = currentBasePath === '/confidentiality';
-  const isCaseStudiesActive = currentBasePath === '/case-studies';
+  const isToolsActive =
+    currentBasePath === '/tools' || currentBasePath.startsWith('/tools/');
   const isGuidesActive =
     currentBasePath === '/guides' || currentBasePath.startsWith('/guides/');
+  const isAboutActive = currentBasePath === '/about';
+  const isContactActive = currentBasePath === '/contact';
 
   const linkBaseClass = (active: boolean) =>
     `text-[13px] xl:text-[13.5px] font-bold transition-colors duration-150 whitespace-nowrap shrink-0 py-1 border-b-2 cursor-pointer inline-flex items-center gap-1 ${
@@ -138,15 +196,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     }`;
 
   const mobileDirectLinks = [
-    { path: '/how-we-work', ar: 'كيف نعمل', en: 'How We Work' },
-    { path: '/who-we-serve', ar: 'لمن نعمل', en: 'Who We Serve' },
-    { path: '/confidentiality', ar: 'السرية والأمان', en: 'Confidentiality' },
-    { path: '/case-studies', ar: 'من أعمالنا', en: 'Case Studies' },
-    {
-      path: '/tools/import-readiness-calculator',
-      ar: 'حاسبة جاهزية الشحنة',
-      en: 'Import Readiness Calculator',
-    },
+    { path: '/', ar: 'الرئيسية', en: 'Home' },
     { path: '/guides', ar: 'الأدلة', en: 'Guides' },
     { path: '/about', ar: 'من نحن', en: 'About Us' },
     { path: '/contact', ar: 'تواصل معنا', en: 'Contact Us' },
@@ -195,18 +245,19 @@ export const Navbar: React.FC<NavbarProps> = ({
               />
             </a>
 
-            {/* Center 6 Links (Desktop >= 1024px) */}
+            {/* Center 6 Main Pages (Desktop >= 1024px) */}
             <nav
               aria-label={isRtl ? 'التنقل الرئيسي' : 'Primary navigation'}
               className="hidden lg:flex items-center gap-3.5 xl:gap-5 2xl:gap-6"
             >
-              {/* 1. Services (2-Column Mega-Dropdown) */}
-              <button
-                type="button"
+              {/* 1. Services (/services + hover mega-dropdown) */}
+              <a
+                href={lang === 'en' ? '/en/services' : '/services'}
                 onMouseEnter={() => setOpenDropdown('services')}
-                onClick={() =>
-                  setOpenDropdown((cur) => (cur === 'services' ? null : 'services'))
-                }
+                onClick={(e) => {
+                  e.preventDefault();
+                  goTo('/services');
+                }}
                 aria-expanded={openDropdown === 'services'}
                 aria-haspopup="menu"
                 className={linkBaseClass(isServicesActive || openDropdown === 'services')}
@@ -217,22 +268,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                     openDropdown === 'services' ? 'rotate-180 text-[#0E7C86]' : ''
                   }`}
                 />
-              </button>
-
-              {/* 2. How We Work */}
-              <a
-                href={lang === 'en' ? '/en/how-we-work' : '/how-we-work'}
-                onClick={(e) => {
-                  e.preventDefault();
-                  goTo('/how-we-work');
-                }}
-                onMouseEnter={() => setOpenDropdown(null)}
-                className={linkBaseClass(isHowActive)}
-              >
-                {isRtl ? 'كيف نعمل' : 'How We Work'}
               </a>
 
-              {/* 3. Markets (Compact Dropdown) */}
+              {/* 2. Markets (4 dedicated country pages dropdown) */}
               <button
                 type="button"
                 onMouseEnter={() => setOpenDropdown('markets')}
@@ -251,33 +289,27 @@ export const Navbar: React.FC<NavbarProps> = ({
                 />
               </button>
 
-              {/* 4. Confidentiality */}
+              {/* 3. Trade Tools (/tools + hover 6-tools dropdown) */}
               <a
-                href={lang === 'en' ? '/en/confidentiality' : '/confidentiality'}
+                href={lang === 'en' ? '/en/tools' : '/tools'}
+                onMouseEnter={() => setOpenDropdown('tools')}
                 onClick={(e) => {
                   e.preventDefault();
-                  goTo('/confidentiality');
+                  goTo('/tools');
                 }}
-                onMouseEnter={() => setOpenDropdown(null)}
-                className={linkBaseClass(isConfidentialityActive)}
+                aria-expanded={openDropdown === 'tools'}
+                aria-haspopup="menu"
+                className={linkBaseClass(isToolsActive || openDropdown === 'tools')}
               >
-                {isRtl ? 'السرية والأمان' : 'Confidentiality'}
+                <span>{isRtl ? 'أدوات التاجر' : 'Trade Tools'}</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                    openDropdown === 'tools' ? 'rotate-180 text-[#0E7C86]' : ''
+                  }`}
+                />
               </a>
 
-              {/* 5. Case Studies */}
-              <a
-                href={lang === 'en' ? '/en/case-studies' : '/case-studies'}
-                onClick={(e) => {
-                  e.preventDefault();
-                  goTo('/case-studies');
-                }}
-                onMouseEnter={() => setOpenDropdown(null)}
-                className={linkBaseClass(isCaseStudiesActive)}
-              >
-                {isRtl ? 'أعمالنا' : 'Case Studies'}
-              </a>
-
-              {/* 6. Guides */}
+              {/* 4. Guides (/guides) */}
               <a
                 href={lang === 'en' ? '/en/guides' : '/guides'}
                 onClick={(e) => {
@@ -288,6 +320,32 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className={linkBaseClass(isGuidesActive)}
               >
                 {isRtl ? 'الأدلة' : 'Guides'}
+              </a>
+
+              {/* 5. About (/about) */}
+              <a
+                href={lang === 'en' ? '/en/about' : '/about'}
+                onClick={(e) => {
+                  e.preventDefault();
+                  goTo('/about');
+                }}
+                onMouseEnter={() => setOpenDropdown(null)}
+                className={linkBaseClass(isAboutActive)}
+              >
+                {isRtl ? 'من نحن' : 'About'}
+              </a>
+
+              {/* 6. Contact (/contact) */}
+              <a
+                href={lang === 'en' ? '/en/contact' : '/contact'}
+                onClick={(e) => {
+                  e.preventDefault();
+                  goTo('/contact');
+                }}
+                onMouseEnter={() => setOpenDropdown(null)}
+                className={linkBaseClass(isContactActive)}
+              >
+                {isRtl ? 'تواصل معنا' : 'Contact'}
               </a>
             </nav>
 
@@ -520,6 +578,71 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           )}
 
+          {/* Desktop Compact Dropdown: Guides & Trade Tools */}
+          {openDropdown === 'tools' && (
+            <div className="hidden lg:block pt-2.5">
+              <div className="max-w-[780px] mx-auto bg-white/98 backdrop-blur-xl rounded-[28px] border border-[#E3E8EE] card-shadow overflow-hidden">
+                <div className="p-6 space-y-4">
+                  <div className="flex items-center justify-between gap-4 pb-3 border-b border-[#E3E8EE]">
+                    <div className="flex items-center gap-2">
+                      <Sparkles className="w-4 h-4 text-[#0E7C86] shrink-0" />
+                      <p className="text-xs font-extrabold text-[#0B2D61]">
+                        {isRtl
+                          ? 'أدوات وأدلة التاجر التفاعلية (مجاناً)'
+                          : 'Interactive China Trade Directories & Calculators'}
+                      </p>
+                    </div>
+                    <a
+                      href={lang === 'en' ? '/en/tools' : '/tools'}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        goTo('/tools');
+                      }}
+                      className="text-xs font-extrabold text-[#0E7C86] hover:text-[#0B2D61] inline-flex items-center gap-1"
+                    >
+                      <span>{isRtl ? 'عرض مركز الأدوات' : 'Open Tools Hub'}</span>
+                      <ArrowIcon className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2.5">
+                    {TRADE_TOOLS_NAV.map((item) => {
+                      const Icon = item.icon;
+                      const active = currentBasePath === item.path;
+                      return (
+                        <a
+                          key={item.path}
+                          href={lang === 'en' ? `/en${item.path}` : item.path}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            goTo(item.path);
+                          }}
+                          className={`group flex items-start gap-3 rounded-2xl p-3.5 border transition-all duration-150 ${
+                            active
+                              ? 'bg-[#E3F3F2] border-[#0E7C86]'
+                              : 'bg-[#F4F6F9]/75 border-transparent hover:bg-white hover:border-[#0E7C86]/45'
+                          }`}
+                        >
+                          <div className="w-8 h-8 rounded-xl bg-white border border-[#E3E8EE] text-[#0E7C86] flex items-center justify-center shrink-0 mt-0.5">
+                            <Icon className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0 space-y-0.5">
+                            <p className="text-[13px] font-extrabold text-[#0B2D61] group-hover:text-[#0E7C86] transition-colors leading-snug">
+                              {item[lang]}
+                            </p>
+                            <p className="text-[11px] text-[#7A8699] line-clamp-1">
+                              {isRtl ? item.subAr : item.subEn}
+                            </p>
+                          </div>
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* Mobile & Tablet (< 1024px) Full-Height Slide-Down Drawer with Pinned Bottom Teal CTA */}
           {mobileOpen && (
             <div
@@ -639,6 +762,56 @@ export const Navbar: React.FC<NavbarProps> = ({
                           className="px-3 py-2.5 rounded-xl bg-white hover:bg-[#E3F3F2] text-xs font-bold text-[#0B2D61] transition-colors"
                         >
                           {m.shortName[lang]}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Accordion 3: Trade Intelligence & Tools (Hub + 6 Tools) */}
+                <div className="rounded-2xl border border-[#E3E8EE] bg-[#F4F6F9]/65 overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setMobileToolsOpen((v) => !v)}
+                    aria-expanded={mobileToolsOpen}
+                    className="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-sm font-extrabold text-[#0B2D61] cursor-pointer"
+                  >
+                    <span>{isRtl ? 'أدوات وأدلة التاجر (6)' : 'Trade Tools & Directories (6)'}</span>
+                    <ChevronDown
+                      className={`w-4 h-4 text-[#0E7C86] transition-transform duration-150 ${
+                        mobileToolsOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  {mobileToolsOpen && (
+                    <div className="px-3 pb-3 space-y-1.5 border-t border-[#E3E8EE]/70 pt-2.5">
+                      <a
+                        href={lang === 'en' ? '/en/tools' : '/tools'}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          goTo('/tools');
+                        }}
+                        className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-[#0B2D61] text-white text-xs font-extrabold"
+                      >
+                        <span>{isRtl ? 'مركز أدوات التاجر بالكامل' : 'All Trade Tools Hub'}</span>
+                        <ArrowIcon className="w-3.5 h-3.5 shrink-0" />
+                      </a>
+                      {TRADE_TOOLS_NAV.map((item) => (
+                        <a
+                          key={item.path}
+                          href={lang === 'en' ? `/en${item.path}` : item.path}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            goTo(item.path);
+                          }}
+                          className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-bold transition-colors ${
+                            currentBasePath === item.path
+                              ? 'bg-[#E3F3F2] text-[#0E7C86] border border-[#8ED1CE]'
+                              : 'bg-white text-[#0B2D61] hover:bg-[#E3F3F2]'
+                          }`}
+                        >
+                          <span className="truncate">{item[lang]}</span>
+                          <ArrowIcon className="w-3.5 h-3.5 text-[#0E7C86] shrink-0" />
                         </a>
                       ))}
                     </div>

@@ -48,13 +48,19 @@ Sitemap: ${origin}/sitemap.xml
 }
 
 function buildSitemapXml(origin: string): string {
-  // Exact 32 base routes x 2 languages (ar + en) = 64 bilingual URLs
+  // Exact 38 base routes x 2 languages (ar + en) = 76 bilingual URLs
   const baseRoutes = [
     '/',
     '/services',
     ...FULL_SERVICES.map((s) => `/services/${s.slug}`),
     ...MARKETS_PAGES.map((m) => `/markets/${m.slug}`),
+    '/tools',
+    '/tools/canton-fair-directory',
+    '/tools/china-exhibitions',
+    '/tools/china-industrial-hubs',
+    '/tools/shipping-cbm-calculator',
     '/tools/import-readiness-calculator',
+    '/tools/china-trip-planner',
     '/guides',
     ...PILLAR_GUIDES.map((g) => `/guides/${g.slug}`),
     '/how-we-work',
@@ -126,8 +132,14 @@ ${FULL_SERVICES.map((s) => `- [${s.title.en} (${s.title.ar})](${origin}/services
 ## Dedicated Regional Markets (4 Dedicated Pages)
 ${MARKETS_PAGES.map((m) => `- [${m.title.en} (${m.title.ar})](${origin}/markets/${m.slug}): ${m.heroTitle.en}`).join('\n')}
 
-## Interactive Readiness Planner
+## Trade Intelligence Hub & Interactive Importer Tools (7 Pages)
+- [Trade Intelligence & Tools Hub (أدوات وأدلة التاجر)](${origin}/tools): Unified hub linking all 6 free bilingual China trade directories, calculators & trip planners.
+- [Canton Fair Verified Factory Finder (دليل مصانع معرض كانتون)](${origin}/tools/canton-fair-directory): NDA-safe searchable Phases 1–3 factory & hall directory with shortlist builder, CSV export & USCC audit dispatch.
+- [China Trade Shows Directory (دليل معارض الصين التجارية)](${origin}/tools/china-exhibitions): 14 flagship China exhibitions across 6 cities with dates, venues & 1-click copy Chinese taxi addresses (中文地址).
+- [China Industrial Hubs & Sectors Map (خريطة المدن الصناعية الصينية)](${origin}/tools/china-industrial-hubs): Interactive guide to 8 manufacturing hubs (Guangzhou, Foshan, Shenzhen, Guzhen, Shuitou, Yiwu, Ningbo, Shanghai) & 6 sourcing verticals.
+- [CBM Container Calculator & Freight Corridors (حاسبة CBM ومسارات الشحن)](${origin}/tools/shipping-cbm-calculator): Multi-row CBM & container load calculator (LCL / 20ft GP / 40ft GP / 40ft HQ) plus GCC & North Africa maritime lane tracker.
 - [China Import Readiness Calculator (حاسبة جاهزية الاستيراد)](${origin}/tools/import-readiness-calculator): Free 4-step tool mapping mandatory certificates (SABER, ECAS, COC), recommended container mode, and lead times before ordering.
+- [China Business Trip & Field Support Planner (منظّم رحلة العمل للصين)](${origin}/tools/china-trip-planner): Interactive Guangzhou & Foshan visit configurator for invitation letters, airport pickup, private driver, bilingual interpreter & sample consolidation.
 
 ## Field Intelligence Guides (8 Pillar Playbooks)
 - [Field Intelligence Hub — مركز الأدلة الميدانية](${origin}/guides): Category-filterable library of all 8 bilingual China import guides.
