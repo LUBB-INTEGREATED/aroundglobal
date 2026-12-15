@@ -98,7 +98,7 @@ export const MarketPageTemplate: React.FC<MarketPageTemplateProps> = ({
               {market.heroTitle[lang]}
             </h1>
 
-            <p className="text-[15px] sm:text-base text-[#3D4654] leading-[1.8]">
+            <p className="text-base text-[#3D4654] leading-[1.8]">
               {market.heroLead[lang]}
             </p>
 
@@ -131,7 +131,7 @@ export const MarketPageTemplate: React.FC<MarketPageTemplateProps> = ({
 
           <div className="xl:col-span-6">
             <div className="rounded-[28px] xl:rounded-[36px] overflow-hidden border border-[#E3E8EE] card-shadow bg-[#F4F6F9]">
-              <img
+              <img loading="lazy" decoding="async"
                 src={market.primaryImage}
                 alt={market.title[lang]}
                 className="w-full h-full object-cover aspect-[16/10]"
@@ -167,7 +167,7 @@ export const MarketPageTemplate: React.FC<MarketPageTemplateProps> = ({
                   <span className="text-xs font-bold text-[#7A8699]">{port.type[lang]}</span>
                 </div>
                 <h3 className="text-lg font-extrabold text-[#0B2D61]">{port.name[lang]}</h3>
-                <p className="text-sm text-[#3D4654] leading-relaxed">{port.note[lang]}</p>
+                <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed">{port.note[lang]}</p>
               </div>
             ))}
           </div>
@@ -200,7 +200,7 @@ export const MarketPageTemplate: React.FC<MarketPageTemplateProps> = ({
                         {cert.code}
                       </span>
                     </div>
-                    <h3 className="text-sm sm:text-base font-extrabold text-[#0B2D61]">
+                    <h3 className="text-base font-extrabold text-[#0B2D61]">
                       {cert.name[lang]}
                     </h3>
                     <p className="text-xs sm:text-sm text-[#3D4654] leading-relaxed">
@@ -213,7 +213,7 @@ export const MarketPageTemplate: React.FC<MarketPageTemplateProps> = ({
 
             <div className="xl:col-span-5">
               <div className="rounded-[24px] overflow-hidden border border-[#E3E8EE] card-shadow bg-white">
-                <img
+                <img loading="lazy" decoding="async"
                   src={market.secondaryImage}
                   alt={
                     isRtl
@@ -233,7 +233,7 @@ export const MarketPageTemplate: React.FC<MarketPageTemplateProps> = ({
           {/* Modes */}
           <div className="xl:col-span-6 space-y-4">
             <h2 className="text-2xl font-black text-[#0B2D61]">
-              {isRtl ? 'خيارات الشحن المتاحة من قوانغجو' : 'Available Guangzhou Freight Modes'}
+              {isRtl ? 'خيارات الشحن المتاحة من جوانزو' : 'Available Guangzhou Freight Modes'}
             </h2>
             <div className="space-y-3.5">
               {market.shippingModes.map((sm, i) => (
@@ -249,7 +249,7 @@ export const MarketPageTemplate: React.FC<MarketPageTemplateProps> = ({
                       {sm.mode}
                     </p>
                     <h3 className="text-base font-extrabold text-[#0B2D61]">{sm.title[lang]}</h3>
-                    <p className="text-sm text-[#3D4654] leading-relaxed">{sm.desc[lang]}</p>
+                    <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed">{sm.desc[lang]}</p>
                   </div>
                 </div>
               ))}
@@ -269,11 +269,11 @@ export const MarketPageTemplate: React.FC<MarketPageTemplateProps> = ({
                 >
                   <div className="p-4 sm:p-5 bg-[#FFF7F5] border-b border-[#E3E8EE] flex items-start gap-2.5">
                     <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-1" />
-                    <p className="text-sm font-extrabold text-[#0B2D61]">{pit.risk[lang]}</p>
+                    <p className="text-base sm:text-sm font-extrabold text-[#0B2D61]">{pit.risk[lang]}</p>
                   </div>
                   <div className="p-4 sm:p-5 bg-[#E3F3F2]/40 flex items-start gap-2.5">
                     <ShieldCheck className="w-4 h-4 text-[#0E7C86] shrink-0 mt-1" />
-                    <p className="text-sm text-[#3D4654] leading-relaxed">{pit.solution[lang]}</p>
+                    <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed">{pit.solution[lang]}</p>
                   </div>
                 </div>
               ))}
@@ -325,7 +325,7 @@ export const MarketPageTemplate: React.FC<MarketPageTemplateProps> = ({
                   }}
                   className="block rounded-2xl border border-[#E3E8EE] bg-[#F4F6F9] hover:border-[#0E7C86] p-4 transition-colors"
                 >
-                  <p className="text-sm font-extrabold text-[#0B2D61] leading-snug">
+                  <p className="text-base sm:text-sm font-extrabold text-[#0B2D61] leading-snug">
                     {g.title[lang]}
                   </p>
                 </a>

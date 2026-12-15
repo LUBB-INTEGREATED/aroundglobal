@@ -65,12 +65,12 @@ export const ReadinessCalculatorPage: React.FC<ReadinessCalculatorPageProps> = (
     const shippingStrategy =
       volume === 'air'
         ? {
-            ar: 'شحن جوي سريع من قوانغجو مع فحص وتغليف محكم للعيّنات أو الدفعات العاجلة.',
+            ar: 'شحن جوي سريع من جوانزو مع فحص وتغليف محكم للعيّنات أو الدفعات العاجلة.',
             en: 'Express air freight from Guangzhou with intake QC and reinforced parcel packing for urgent or trial batches.',
           }
         : volume === 'lcl'
           ? {
-              ar: 'تجميع متعدد المصانع في مستودعنا المركزي بقوانغجو ثم الشحن الجزئي (LCL) داخل صناديق محمية لتفادي تلف الكراتين.',
+              ar: 'تجميع متعدد المصانع في مستودعنا المركزي بجوانزو ثم الشحن الجزئي (LCL) داخل صناديق محمية لتفادي تلف الكراتين.',
               en: 'Multi-factory consolidation at our Guangzhou warehouse followed by crated LCL ocean freight to eliminate carton damage.',
             }
           : volume === 'multi'
@@ -79,7 +79,7 @@ export const ReadinessCalculatorPage: React.FC<ReadinessCalculatorPageProps> = (
                 en: 'Staged full-container dispatch (FCL 40ft HQ) with engineered heavy/fragile load balancing and per-shipment certificates.',
               }
             : {
-                ar: `حاوية كاملة (${volume === '20ft' ? '20ft' : '40ft HQ'}) من مستودع التجميع في قوانغجو — مثالية لدمج عدة مصانع في بوليصة واحدة وتقليل مخاطر الكسر.`,
+                ar: `حاوية كاملة (${volume === '20ft' ? '20ft' : '40ft HQ'}) من مستودع التجميع في جوانزو — مثالية لدمج عدة مصانع في بوليصة واحدة وتقليل مخاطر الكسر.`,
                 en: `Dedicated full container (${volume === '20ft' ? '20ft' : '40ft HQ'}) loaded at our Guangzhou hub—ideal for combining multiple factories under one bill of lading.`,
               };
 
@@ -183,7 +183,7 @@ export const ReadinessCalculatorPage: React.FC<ReadinessCalculatorPageProps> = (
       };
     } else {
       warning = {
-        ar: 'تنبيه مهم لليمن: الفحص الميداني الصارم قبل إطلاق الدفعة النهائية وتدعيم الكراتين في قوانغجو هما خط الدفاع الأول ضد أي تلف أو نقص عند الوصول.',
+        ar: 'تنبيه مهم لليمن: الفحص الميداني الصارم قبل إطلاق الدفعة النهائية وتدعيم الكراتين في جوانزو هما خط الدفاع الأول ضد أي تلف أو نقص عند الوصول.',
         en: 'Yemen Shipment Alert: Strict pre-shipment QC before final factory balance and reinforced Guangzhou crating are essential to prevent transit loss.',
       };
     }
@@ -244,16 +244,16 @@ export const ReadinessCalculatorPage: React.FC<ReadinessCalculatorPageProps> = (
               )}
             </h1>
 
-            <p className="text-[15px] sm:text-base text-[#3D4654] leading-[1.75]">
+            <p className="text-base text-[#3D4654] leading-[1.75]">
               {isRtl
-                ? 'حدّد مواصفات مشروعك في 4 اختيارات سريعة لتحصل فوراً على نمط الشحن الأنسب، قائمة الشهادات الإلزامية لبلدك، الجدول الزمني الواقعي من قوانغجو حتى الوصول، وأهم تنبيه جمركي قبل الشحن.'
+                ? 'حدّد مواصفات مشروعك في 4 اختيارات سريعة لتحصل فوراً على نمط الشحن الأنسب، قائمة الشهادات الإلزامية لبلدك، الجدول الزمني الواقعي من جوانزو حتى الوصول، وأهم تنبيه جمركي قبل الشحن.'
                 : 'Configure your shipment in 4 quick selections to instantly generate your recommended freight strategy, mandatory destination certificates, realistic Guangzhou-to-port timeline, and critical customs safeguard.'}
             </p>
           </div>
 
           <div className="xl:col-span-6">
             <div className="rounded-[28px] xl:rounded-[34px] overflow-hidden border border-[#E3E8EE] card-shadow bg-white">
-              <img
+              <img loading="lazy" decoding="async"
                 src={ASSETS.readinessPlanner}
                 alt={
                   isRtl
@@ -409,7 +409,7 @@ export const ReadinessCalculatorPage: React.FC<ReadinessCalculatorPageProps> = (
                 <Ship className="w-4 h-4 shrink-0" />
                 <span>{isRtl ? 'استراتيجية الشحن والتجميع الموصى بها' : 'Recommended Shipping & Consolidation Strategy'}</span>
               </div>
-              <p className="text-sm text-white/90 leading-relaxed">{plan.shippingStrategy[lang]}</p>
+              <p className="text-base sm:text-sm text-white/90 leading-relaxed">{plan.shippingStrategy[lang]}</p>
             </div>
 
             {/* Mandatory Certificates Checklist */}
@@ -441,7 +441,7 @@ export const ReadinessCalculatorPage: React.FC<ReadinessCalculatorPageProps> = (
                     className="rounded-xl bg-[#061938]/70 border border-white/10 p-3 space-y-1"
                   >
                     <p className="text-[11px] font-bold text-white/70">{step.stage[lang]}</p>
-                    <p className="text-sm font-black text-[#8ED1CE]">{step.days[lang]}</p>
+                    <p className="text-base sm:text-sm font-black text-[#8ED1CE]">{step.days[lang]}</p>
                   </div>
                 ))}
               </div>
@@ -459,14 +459,15 @@ export const ReadinessCalculatorPage: React.FC<ReadinessCalculatorPageProps> = (
             <div className="space-y-3 pt-1">
               <a
                 href={waHref}
+                data-track="calculator_complete"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-[#0E7C86] hover:bg-[#0A5C6B] text-white text-sm sm:text-base font-extrabold transition-colors shadow-lg text-center"
+                className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-[#0E7C86] hover:bg-[#0A5C6B] text-white text-base font-extrabold transition-colors shadow-lg text-center"
               >
                 <MessageCircle className="w-5 h-5 shrink-0" />
                 <span>
                   {isRtl
-                    ? 'أرسل خطة شحنتك لفريق قوانغجو عبر واتساب'
+                    ? 'أرسل خطة شحنتك لفريق جوانزو عبر واتساب'
                     : 'Send Your Shipment Plan to Guangzhou via WhatsApp'}
                 </span>
                 <ForwardIcon className="w-4 h-4 shrink-0" />

@@ -80,19 +80,16 @@ export const JourneySection: React.FC<JourneySectionProps> = ({ lang }) => {
       className="py-16 sm:py-20 xl:py-28 bg-[#F4F6F9] border-y border-[#E3E8EE]"
     >
       <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
-        {/* Centered Editorial Header */}
-        <div className="text-center max-w-[740px] mx-auto space-y-3.5 sm:space-y-4">
-          <div className="ch-pill">
-            <span>{copy.pill}</span>
-          </div>
-          <h2 className="text-[28px] sm:text-4xl xl:text-[46px] font-black text-[#0B2D61] leading-[1.16] text-balance">
+        {/* Section Header */}
+        <div className="space-y-4">
+          <h2 className="section-title text-[#0B2D61]">
             {copy.h2Start}
             <span className="text-[#0E7C86]">{copy.h2Accent}</span>
           </h2>
-          <p className="text-[15px] sm:text-[17px] text-[#3D4654] leading-relaxed">{copy.sub}</p>
+          <p className="section-lead text-[#3D4654] max-w-[740px]">{copy.sub}</p>
 
           {/* Desktop Quick-Step Pills */}
-          <div className="hidden xl:flex flex-wrap items-center justify-center gap-2 pt-2">
+          <div className="hidden xl:flex flex-wrap items-center gap-2 pt-2">
             {copy.stations.map((st, idx) => {
               const active = idx === activeStation;
               return (
@@ -117,7 +114,7 @@ export const JourneySection: React.FC<JourneySectionProps> = ({ lang }) => {
         {/* Desktop (>=1280px) 3D S-Curve Canvas with Dotted Teal Leader Lines + Floating Cards */}
         <div className="hidden xl:block relative rounded-[36px] overflow-hidden border border-[#E3E8EE] card-shadow bg-white">
           <div className="relative h-[780px] w-full">
-            <img
+            <img loading="lazy" decoding="async"
               src={ASSETS.journeyPath}
               alt={
                 lang === 'ar'
@@ -188,7 +185,7 @@ export const JourneySection: React.FC<JourneySectionProps> = ({ lang }) => {
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11.5px] font-bold text-[#0E7C86]">
+                      <span className="text-xs font-bold text-[#0E7C86]">
                         {station.step}
                       </span>
                       {isActive && <CheckCircle2 className="w-4 h-4 text-[#0E7C86] shrink-0" />}
@@ -213,7 +210,7 @@ export const JourneySection: React.FC<JourneySectionProps> = ({ lang }) => {
         {/* Mobile & Tablet (<1280px) Clean 3D Path Banner + Vertical Teal Timeline Spine */}
         <div className="xl:hidden space-y-6">
           <div className="rounded-[24px] overflow-hidden border border-[#E3E8EE] card-shadow bg-white aspect-[16/10]">
-            <img
+            <img loading="lazy" decoding="async"
               src={ASSETS.journeyPath}
               alt={
                 lang === 'ar'
@@ -254,13 +251,13 @@ export const JourneySection: React.FC<JourneySectionProps> = ({ lang }) => {
                   />
 
                   <div className="space-y-2">
-                    <div className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#E3F3F2] text-[11px] font-bold text-[#0E7C86]">
+                    <div className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#E3F3F2] text-xs font-bold text-[#0E7C86]">
                       {station.step}
                     </div>
                     <h3 className="text-[17px] font-extrabold text-[#0B2D61] leading-snug">
                       {station.title}
                     </h3>
-                    <p className="text-sm text-[#3D4654] leading-relaxed">{station.desc}</p>
+                    <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed">{station.desc}</p>
                   </div>
 
                   <div className="mt-4 pt-3 border-t border-dashed border-[#C9D1DB] flex flex-wrap items-center justify-between gap-2 text-xs font-bold">

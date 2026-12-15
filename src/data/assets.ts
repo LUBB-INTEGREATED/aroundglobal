@@ -44,10 +44,10 @@ export const ASSETS = {
 export const CONTACT = {
   whatsappDigits: '8618988949887',
   phoneDisplay: '+86 189 8894 9887',
-  email: 'abdullahalsharhi@aroundglobal.co',
+  email: 'info@aroundglobal.co',
   website: 'https://www.aroundglobal.co',
   websiteDisplay: 'www.aroundglobal.co',
-  cityAr: 'قوانغجو، الصين',
+  cityAr: 'جوانزو، الصين',
   cityEn: 'Guangzhou, China',
   ceoAr: 'عبدالله الشريحي',
   ceoEn: 'Abdullah Alsharhi',
@@ -64,7 +64,7 @@ export function buildWhatsAppUrl(params: {
   const lines =
     lang === 'ar'
       ? [
-          'السلام عليكم فريق حول العالم (قوانغجو)،',
+          'السلام عليكم فريق حول العالم (جوانزو)،',
           'أرغب ببدء طلب توريد/فحص عبر مكتبكم:',
           projectType ? `• نوع المشروع / البضاعة: ${projectType}` : null,
           destination ? `• بلد / ميناء الوصول: ${destination}` : null,

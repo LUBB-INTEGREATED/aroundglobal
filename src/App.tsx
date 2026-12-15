@@ -39,6 +39,8 @@ import {
   WhoWeServePage,
 } from './components/TrustPages.tsx';
 import { WhatsAppModal } from './components/WhatsAppModal.tsx';
+import { QuoteFormSheet } from './components/LeadForms.tsx';
+import { SiteActions } from './components/SiteActions.tsx';
 import { getPillarGuideBySlug } from './data/guides.ts';
 import { getMarketBySlug } from './data/markets.ts';
 import { getFullServiceBySlug } from './data/services.ts';
@@ -164,7 +166,7 @@ export default function App({ initialPath }: AppProps) {
   );
 
   return (
-    <div dir={lang === 'ar' ? 'rtl' : 'ltr'} className="min-h-screen bg-white text-[#3D4654] overflow-x-clip">
+    <div dir={lang === 'ar' ? 'rtl' : 'ltr'} className="min-h-screen bg-white text-[#3D4654] overflow-x-clip pb-[76px] lg:pb-0">
       {/* Shared Floating Pill Navbar */}
       <Navbar
         lang={lang}
@@ -328,6 +330,12 @@ export default function App({ initialPath }: AppProps) {
         source={modal.source}
         onClose={() => setModal((m) => ({ ...m, open: false }))}
       />
+
+      {/* WhatsApp: floating button on desktop, two-button bar on phones */}
+      <SiteActions basePath={stripLangPrefix(pathname)} lang={lang} />
+
+      {/* Quote form sheet (opened by the phone action bar and quote buttons) */}
+      <QuoteFormSheet lang={lang} />
     </div>
   );
 }

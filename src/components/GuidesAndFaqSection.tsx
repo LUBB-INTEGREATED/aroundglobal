@@ -70,15 +70,12 @@ export const GuidesAndFaqSection: React.FC<GuidesAndFaqSectionProps> = ({
       id="chapter-12"
       className="py-16 sm:py-20 xl:py-28 bg-[#F4F6F9] border-t border-[#E3E8EE]"
     >
-      <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-10 xl:gap-12 items-start">
           {/* Chapter 12: Field Intelligence Guides (SEO Hub) */}
           <div className="xl:col-span-6 space-y-5 sm:space-y-6">
             <div className="space-y-3">
-              <div className="ch-pill">
-                <span>{copy.pillGuides}</span>
-              </div>
-              <h2 className="text-[26px] sm:text-3xl xl:text-[36px] font-black text-[#0B2D61] leading-[1.2] text-balance">
+              <h2 className="section-title text-[#0B2D61]">
                 {copy.h2GuidesStart}
                 <span className="text-[#0E7C86]">{copy.h2GuidesAccent}</span>
               </h2>
@@ -111,7 +108,7 @@ export const GuidesAndFaqSection: React.FC<GuidesAndFaqSectionProps> = ({
                     </a>
                   </h3>
 
-                  <p className="text-sm text-[#3D4654] leading-relaxed mb-4">
+                  <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed mb-4">
                     {guide.excerpt[lang]}
                   </p>
 
@@ -153,10 +150,7 @@ export const GuidesAndFaqSection: React.FC<GuidesAndFaqSectionProps> = ({
           {/* Chapter 13: Objection-Crushing Interactive FAQ Accordion */}
           <div id="chapter-13" className="xl:col-span-6 space-y-5 sm:space-y-6">
             <div className="space-y-3">
-              <div className="ch-pill">
-                <span>{copy.pillFaq}</span>
-              </div>
-              <h2 className="text-[26px] sm:text-3xl xl:text-[36px] font-black text-[#0B2D61] leading-[1.2] text-balance">
+              <h2 className="section-title text-[#0B2D61]">
                 {copy.h2FaqStart}
                 <span className="text-[#0E7C86]">{copy.h2FaqAccent}</span>
               </h2>
@@ -178,7 +172,7 @@ export const GuidesAndFaqSection: React.FC<GuidesAndFaqSectionProps> = ({
                       aria-expanded={isOpen}
                       className="w-full text-start px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-3 sm:gap-4 cursor-pointer"
                     >
-                      <span className="text-sm sm:text-base font-extrabold text-[#0B2D61] leading-snug">
+                      <span className="text-base font-extrabold text-[#0B2D61] leading-snug">
                         {item.q[lang]}
                       </span>
                       <span
@@ -251,7 +245,7 @@ export const GuidesAndFaqSection: React.FC<GuidesAndFaqSectionProps> = ({
                       <div className="w-9 h-9 rounded-xl bg-white border border-[#E3E8EE] text-[#0E7C86] flex items-center justify-center shrink-0">
                         <Icon className="w-4 h-4" />
                       </div>
-                      <span className="text-[11px] font-bold text-[#7A8699]">
+                      <span className="text-xs font-bold text-[#7A8699]">
                         {isRtl ? t.metaAr : t.metaEn}
                       </span>
                     </div>

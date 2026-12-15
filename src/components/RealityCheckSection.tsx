@@ -17,10 +17,7 @@ export const RealityCheckSection: React.FC<RealityCheckSectionProps> = ({ lang }
         {/* Header + Interactive Mode Toggle */}
         <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-5 sm:gap-6">
           <div className="space-y-3.5 sm:space-y-4 max-w-[680px]">
-            <div className="ch-pill">
-              <span>{copy.pill}</span>
-            </div>
-            <h2 className="text-[28px] sm:text-4xl xl:text-[44px] font-black text-[#0B2D61] leading-[1.18] text-balance">
+            <h2 className="section-title text-[#0B2D61]">
               {copy.h2Start}
               <span className="text-[#0E7C86]">{copy.h2Accent}</span>
             </h2>
@@ -37,28 +34,28 @@ export const RealityCheckSection: React.FC<RealityCheckSectionProps> = ({ lang }
               role="tab"
               aria-selected={mode === 'protected'}
               onClick={() => setMode('protected')}
-              className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-5 py-2.5 rounded-xl sm:rounded-full text-[11.5px] sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-5 py-2.5 rounded-xl sm:rounded-full text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
                 mode === 'protected'
                   ? 'bg-[#0E7C86] text-white shadow-sm'
                   : 'text-[#3D4654] hover:text-[#0B2D61]'
               }`}
             >
               <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-              <span className="truncate">{copy.toggleProtected}</span>
+              <span className="leading-snug">{copy.toggleProtected}</span>
             </button>
             <button
               type="button"
               role="tab"
               aria-selected={mode === 'alone'}
               onClick={() => setMode('alone')}
-              className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-5 py-2.5 rounded-xl sm:rounded-full text-[11.5px] sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-5 py-2.5 rounded-xl sm:rounded-full text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
                 mode === 'alone'
                   ? 'bg-[#0B2D61] text-white shadow-sm'
                   : 'text-[#3D4654] hover:text-[#0B2D61]'
               }`}
             >
               <XCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-              <span className="truncate">{copy.toggleAlone}</span>
+              <span className="leading-snug">{copy.toggleAlone}</span>
             </button>
           </div>
         </div>
@@ -77,7 +74,7 @@ export const RealityCheckSection: React.FC<RealityCheckSectionProps> = ({ lang }
               }}
             >
               <div className="relative aspect-[16/11] xl:aspect-auto xl:flex-1 w-full bg-[#F4F6F9]">
-                <img
+                <img loading="lazy" decoding="async"
                   src={ASSETS.comparisonSplit}
                   alt={
                     lang === 'ar'
@@ -163,7 +160,7 @@ export const RealityCheckSection: React.FC<RealityCheckSectionProps> = ({ lang }
                   <h3 className="text-base sm:text-[17px] font-extrabold text-[#0B2D61] mb-1.5">
                     {card.riskTitle}
                   </h3>
-                  <p className="text-sm text-[#3D4654] leading-relaxed">{card.riskDesc}</p>
+                  <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed">{card.riskDesc}</p>
                 </div>
 
                 {/* Protection Half */}
@@ -181,7 +178,7 @@ export const RealityCheckSection: React.FC<RealityCheckSectionProps> = ({ lang }
                   <h3 className="text-base sm:text-[17px] font-extrabold text-[#0B2D61] mb-1.5">
                     {card.protectTitle}
                   </h3>
-                  <p className="text-sm text-[#3D4654] leading-relaxed">{card.protectDesc}</p>
+                  <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed">{card.protectDesc}</p>
                 </div>
               </div>
             ))}

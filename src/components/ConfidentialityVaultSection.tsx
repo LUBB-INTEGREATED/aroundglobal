@@ -50,11 +50,11 @@ export const ConfidentialityVaultSection: React.FC<ConfidentialityVaultSectionPr
       }}
     >
       {/* Subtle Brand Mark Emblem Watermark */}
-      <img
+      <img loading="lazy" decoding="async"
         src={ASSETS.markMint}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none select-none absolute -top-16 -end-16 w-[260px] sm:w-[380px] h-[260px] sm:h-[380px] object-contain opacity-[0.06]"
+        className="hidden sm:block pointer-events-none select-none absolute -top-16 -end-16 w-[260px] sm:w-[380px] h-[260px] sm:h-[380px] object-contain opacity-[0.06]"
         referrerPolicy="no-referrer"
       />
 
@@ -62,17 +62,12 @@ export const ConfidentialityVaultSection: React.FC<ConfidentialityVaultSectionPr
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-10 items-center">
           {/* Content + Scroll-Triggered Redaction Widget */}
           <div className="xl:col-span-6 space-y-5 sm:space-y-7 min-w-0">
-            <div className="ch-pill-dark">
-              <Lock className="w-3.5 h-3.5 shrink-0" />
-              <span>{copy.pill}</span>
-            </div>
-
-            <h2 className="text-[28px] sm:text-4xl xl:text-[46px] font-black leading-[1.16] text-balance">
+            <h2 className="section-title">
               {copy.h2Start}
               <span className="text-[#8ED1CE]">{copy.h2Accent}</span>
             </h2>
 
-            <p className="text-[15px] sm:text-[17px] text-white/80 leading-[1.75]">{copy.sub}</p>
+            <p className="section-lead text-white/80">{copy.sub}</p>
 
             {/* Animated Redaction Widget */}
             <div className="rounded-[24px] xl:rounded-[28px] bg-white/[0.06] backdrop-blur-md border border-white/12 p-4 sm:p-6 space-y-4">
@@ -81,7 +76,7 @@ export const ConfidentialityVaultSection: React.FC<ConfidentialityVaultSectionPr
                 <button
                   type="button"
                   onClick={() => setSealed((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/16 text-[11.5px] font-bold text-white transition-colors cursor-pointer shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/16 text-xs font-bold text-white transition-colors cursor-pointer shrink-0"
                 >
                   <EyeOff className="w-3.5 h-3.5 text-[#8ED1CE]" />
                   <span>{copy.redactActive}</span>
@@ -110,7 +105,7 @@ export const ConfidentialityVaultSection: React.FC<ConfidentialityVaultSectionPr
                           transitionDelay: `${idx * 140}ms`,
                         }}
                       >
-                        <span className="font-latin text-[11px] font-bold text-[#061938] tracking-widest truncate">
+                        <span className="font-latin text-xs font-bold text-[#061938] tracking-widest truncate">
                           ████████████
                         </span>
                         <Lock className="w-3.5 h-3.5 text-[#061938] shrink-0" />
@@ -125,11 +120,11 @@ export const ConfidentialityVaultSection: React.FC<ConfidentialityVaultSectionPr
           {/* 3D Security Vault Render */}
           <div className="xl:col-span-6">
             <div className="rounded-[24px] xl:rounded-[36px] overflow-hidden border border-white/15 shadow-2xl bg-[#061938]">
-              <img
+              <img loading="lazy" decoding="async"
                 src={ASSETS.securityVault}
                 alt={
                   lang === 'ar'
-                    ? 'خزنة السرية والأمان المالي لحول العالم في قوانغجو'
+                    ? 'خزنة السرية والأمان المالي لحول العالم في جوانزو'
                     : '3D isometric Confidentiality and Financial Safety Vault with sealed redacted contract'
                 }
                 className="w-full h-full object-cover aspect-[16/10]"
@@ -152,7 +147,7 @@ export const ConfidentialityVaultSection: React.FC<ConfidentialityVaultSectionPr
                   <Icon className="w-5 h-5" />
                 </div>
                 <h3 className="text-base sm:text-lg font-extrabold text-white">{pillar.title}</h3>
-                <p className="text-sm text-white/78 leading-relaxed">{pillar.desc}</p>
+                <p className="text-base sm:text-sm text-white/78 leading-relaxed">{pillar.desc}</p>
               </div>
             );
           })}

@@ -53,7 +53,7 @@ const TRADE_TOOLS_NAV = [
     icon: Compass,
     ar: 'خريطة المدن الصناعية الصينية',
     en: 'China Industrial Hubs Map',
-    subAr: 'فوشان · قوانغجو · شينزين · غوجين · إيوو',
+    subAr: 'فوشان · جوانزو · شينزين · غوجين · إيوو',
     subEn: 'Foshan · GZ · Shenzhen · Guzhen · Yiwu',
   },
   {
@@ -77,7 +77,7 @@ const TRADE_TOOLS_NAV = [
     icon: Plane,
     ar: 'منظّم رحلة العمل للصين',
     en: 'China Business Trip Planner',
-    subAr: 'دعوة · مطار · سائق · مترجم بقوانغجو',
+    subAr: 'دعوة · مطار · سائق · مترجم بجوانزو',
     subEn: 'Visa invite · driver · interpreter',
   },
 ] as const;
@@ -196,9 +196,8 @@ export const Navbar: React.FC<NavbarProps> = ({
     }`;
 
   const mobileDirectLinks = [
-    { path: '/', ar: 'الرئيسية', en: 'Home' },
-    { path: '/guides', ar: 'الأدلة', en: 'Guides' },
-    { path: '/about', ar: 'من نحن', en: 'About Us' },
+    { path: '/how-we-work', ar: 'كيف نعمل', en: 'How We Work' },
+    { path: '/guides', ar: 'التعلّم', en: 'Learn' },
     { path: '/contact', ar: 'تواصل معنا', en: 'Contact Us' },
   ];
 
@@ -281,7 +280,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 aria-haspopup="menu"
                 className={linkBaseClass(isMarketsActive || openDropdown === 'markets')}
               >
-                <span>{isRtl ? 'الأسواق' : 'Markets'}</span>
+                <span>{isRtl ? 'الدول' : 'Countries'}</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-150 ${
                     openDropdown === 'markets' ? 'rotate-180 text-[#0E7C86]' : ''
@@ -357,7 +356,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-[#F4F6F9] hover:bg-[#E3F3F2] text-[#0B2D61] border border-[#E3E8EE] transition-colors duration-150 text-[11px] sm:text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
                 title={
                   isRtl
-                    ? `Switch to English · توقيت قوانغجو ${gzTime}`
+                    ? `Switch to English · توقيت جوانزو ${gzTime}`
                     : `التبديل إلى العربية · Guangzhou Time ${gzTime}`
                 }
               >
@@ -539,7 +538,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <MapPin className="w-4 h-4 text-[#0E7C86] shrink-0" />
                   <p className="text-xs font-extrabold text-[#0B2D61]">
                     {isRtl
-                      ? 'الأسواق والموانئ المخدومة من قوانغجو'
+                      ? 'الأسواق والموانئ المخدومة من جوانزو'
                       : 'Target Markets & Customs Lanes from Guangzhou'}
                   </p>
                 </div>
@@ -742,7 +741,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     aria-expanded={mobileMarketsOpen}
                     className="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-sm font-extrabold text-[#0B2D61] cursor-pointer"
                   >
-                    <span>{isRtl ? 'الأسواق' : 'Markets'}</span>
+                    <span>{isRtl ? 'الدول' : 'Countries'}</span>
                     <ChevronDown
                       className={`w-4 h-4 text-[#0E7C86] transition-transform duration-150 ${
                         mobileMarketsOpen ? 'rotate-180' : ''

@@ -70,6 +70,27 @@ html[lang="ar"] button {
 }
 
 /* Chapter eyebrow tag matching design system */
+/* Homepage section headings: one scale for every section title and its intro */
+@layer components {
+  .section-title {
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.18;
+    text-wrap: balance;
+  }
+  .section-lead {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+  @media (min-width: 640px) {
+    .section-title { font-size: 2.25rem; }
+    .section-lead { font-size: 1.0625rem; }
+  }
+  @media (min-width: 1280px) {
+    .section-title { font-size: 2.75rem; }
+  }
+}
+
 .ch-pill {
   display: inline-flex;
   align-items: center;

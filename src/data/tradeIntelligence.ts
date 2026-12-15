@@ -36,7 +36,7 @@ export const CHINA_EXHIBITIONS: ChinaExhibition[] = [
     id: 'canton-p1',
     sector: 'general',
     cityId: 'guangzhou',
-    city: { ar: 'قوانغجو', en: 'Guangzhou' },
+    city: { ar: 'جوانزو', en: 'Guangzhou' },
     name: {
       ar: 'معرض كانتون الدولي — المرحلة الأولى (إلكترونيات، آلات، إنارة، سيارات)',
       en: 'Canton Fair — Phase 1 (Electronics, Machinery, Lighting, Vehicles)',
@@ -55,7 +55,7 @@ export const CHINA_EXHIBITIONS: ChinaExhibition[] = [
     id: 'canton-p2',
     sector: 'building-furniture',
     cityId: 'guangzhou',
-    city: { ar: 'قوانغجو', en: 'Guangzhou' },
+    city: { ar: 'جوانزو', en: 'Guangzhou' },
     name: {
       ar: 'معرض كانتون الدولي — المرحلة الثانية (مواد البناء، الأثاث، الديكور والصحّي)',
       en: 'Canton Fair — Phase 2 (Building Materials, Furniture, Sanitaryware)',
@@ -74,7 +74,7 @@ export const CHINA_EXHIBITIONS: ChinaExhibition[] = [
     id: 'canton-p3',
     sector: 'hospitality-textile',
     cityId: 'guangzhou',
-    city: { ar: 'قوانغجو', en: 'Guangzhou' },
+    city: { ar: 'جوانزو', en: 'Guangzhou' },
     name: {
       ar: 'معرض كانتون الدولي — المرحلة الثالثة (الملابس، النسيج، الأحذية والمستلزمات الطبية)',
       en: 'Canton Fair — Phase 3 (Apparel, Textiles, Footwear & Medical)',
@@ -93,9 +93,9 @@ export const CHINA_EXHIBITIONS: ChinaExhibition[] = [
     id: 'ciff-guangzhou',
     sector: 'building-furniture',
     cityId: 'guangzhou',
-    city: { ar: 'قوانغجو', en: 'Guangzhou' },
+    city: { ar: 'جوانزو', en: 'Guangzhou' },
     name: {
-      ar: 'معرض الصين الدولي للأثاث — CIFF قوانغجو',
+      ar: 'معرض الصين الدولي للأثاث — CIFF جوانزو',
       en: 'CIFF Guangzhou — China International Furniture Fair',
     },
     season: { ar: 'مارس سنوياً', en: 'March Annually' },
@@ -103,7 +103,7 @@ export const CHINA_EXHIBITIONS: ChinaExhibition[] = [
     venue: { ar: 'مجمع باتشو للمعارض ومركز بولي التجاري', en: 'Canton Fair Complex & PWTC Expo' },
     chineseAddress: '广州市海珠区阅江中路380号 广交会展馆及保利世贸博览馆',
     highlights: {
-      ar: 'أضخم معرض للأثاث المنزلي والفندقي والمكتبي في آسيا — يجمع أبرز مصانع فوشان وقوانغجو لتجهيز الفلل والفنادق.',
+      ar: 'أضخم معرض للأثاث المنزلي والفندقي والمكتبي في آسيا — يجمع أبرز مصانع فوشان وجوانزو لتجهيز الفلل والفنادق.',
       en: 'Asia’s largest home, outdoor, hotel FF&E, and commercial office furniture exhibition featuring top Foshan & Guangdong factories.',
     },
     featured: true,
@@ -112,14 +112,14 @@ export const CHINA_EXHIBITIONS: ChinaExhibition[] = [
     id: 'cbd-guangzhou',
     sector: 'building-furniture',
     cityId: 'guangzhou',
-    city: { ar: 'قوانغجو', en: 'Guangzhou' },
+    city: { ar: 'جوانزو', en: 'Guangzhou' },
     name: {
-      ar: 'معرض قوانغجو الدولي لديكور ومواد البناء (CBD Fair)',
+      ar: 'معرض جوانزو الدولي لديكور ومواد البناء (CBD Fair)',
       en: 'CBD Fair Guangzhou — China International Building Decoration Fair',
     },
     season: { ar: 'يوليو سنوياً', en: 'July Annually' },
     dates: { ar: '8–11 يوليو', en: 'July 8–11' },
-    venue: { ar: 'مجمع باتشو الدولي للمعارض، قوانغجو', en: 'Canton Fair Complex, Guangzhou' },
+    venue: { ar: 'مجمع باتشو الدولي للمعارض، جوانزو', en: 'Canton Fair Complex, Guangzhou' },
     chineseAddress: '中国广东省广州市海珠区阅江中路380号 广交会展馆',
     highlights: {
       ar: 'المطابخ المخصّصة، الأبواب الخشبية والألمنيوم، الأنظمة الذكية للمنازل، خزائن الملابس، وتجهيزات التشطيب الفاخر.',
@@ -149,14 +149,14 @@ export const CHINA_EXHIBITIONS: ChinaExhibition[] = [
     id: 'gile-lighting',
     sector: 'building-furniture',
     cityId: 'guangzhou',
-    city: { ar: 'قوانغجو', en: 'Guangzhou' },
+    city: { ar: 'جوانزو', en: 'Guangzhou' },
     name: {
-      ar: 'معرض قوانغجو الدولي للإنارة (GILE)',
+      ar: 'معرض جوانزو الدولي للإنارة (GILE)',
       en: 'Guangzhou International Lighting Exhibition (GILE)',
     },
     season: { ar: 'يونيو سنوياً', en: 'June Annually' },
     dates: { ar: '9–12 يونيو', en: 'June 9–12' },
-    venue: { ar: 'مجمع باتشو الدولي للمعارض، قوانغجو', en: 'Canton Fair Complex, Guangzhou' },
+    venue: { ar: 'مجمع باتشو الدولي للمعارض، جوانزو', en: 'Canton Fair Complex, Guangzhou' },
     chineseAddress: '中国广东省广州市海珠区阅江中路380号 广交会展馆',
     highlights: {
       ar: 'إنارة LED المعمارية، الثريات، الإنارة الذكية، أعمدة إنارة الشوارع والمشاريع الحكومية، ومكوّنات الدرايفر المتوافقة مع SASO وECAS.',
@@ -312,7 +312,7 @@ export interface IndustrialHub {
 export const INDUSTRIAL_HUBS: IndustrialHub[] = [
   {
     id: 'guangzhou',
-    city: { ar: 'قوانغجو (مقر مكتبنا)', en: 'Guangzhou (Our HQ)' },
+    city: { ar: 'جوانزو (مقر مكتبنا)', en: 'Guangzhou (Our HQ)' },
     chineseName: '广州 · 广东省',
     province: { ar: 'مقاطعة قوانغدونغ', en: 'Guangdong Province' },
     distanceFromGz: { ar: 'مقر مكتبنا والمستودع المركزي', en: 'Our Office & Consolidation Hub' },
@@ -341,7 +341,7 @@ export const INDUSTRIAL_HUBS: IndustrialHub[] = [
     chineseName: '佛山 · 乐从 / 南庄',
     province: { ar: 'مقاطعة قوانغدونغ', en: 'Guangdong Province' },
     distanceFromGz: { ar: '35–50 دقيقة بالسيارة من مكتبنا', en: '35–50 mins drive from our HQ' },
-    nearestPort: { ar: 'ميناء نانشا قوانغجو · شينزين', en: 'Guangzhou Nansha · Shenzhen' },
+    nearestPort: { ar: 'ميناء نانشا جوانزو · شينزين', en: 'Guangzhou Nansha · Shenzhen' },
     specialty: {
       ar: 'أكبر تجمع في العالم لمصانع البورسلان والسيراميك والأثاث الفاخر والأطقم الصحية والأبواب ونوافذ الألمنيوم.',
       en: 'World’s #1 manufacturing cluster for porcelain slabs, luxury furniture, sanitaryware, doors, and thermal-break aluminum windows.',
@@ -365,7 +365,7 @@ export const INDUSTRIAL_HUBS: IndustrialHub[] = [
     city: { ar: 'شينزين (الإلكترونيات ومراكز البيانات والطاقة)', en: 'Shenzhen (Electronics, Tech & Energy)' },
     chineseName: '深圳 · 宝安 / 龙华',
     province: { ar: 'مقاطعة قوانغدونغ', en: 'Guangdong Province' },
-    distanceFromGz: { ar: 'ساعة واحدة بالقطار السريع من قوانغجو', en: '1 hour via high-speed rail from HQ' },
+    distanceFromGz: { ar: 'ساعة واحدة بالقطار السريع من جوانزو', en: '1 hour via high-speed rail from HQ' },
     nearestPort: { ar: 'ميناء يانتيان (Yantian) · شيكو', en: 'Yantian Port · Shekou' },
     specialty: {
       ar: 'مركز التصنيع العالمي للإلكترونيات، أجهزة مراكز البيانات، بطاريات الليثيوم LiFePO4، المحولات الشمسية، والإكسسوارات الذكية OEM.',
@@ -415,7 +415,7 @@ export const INDUSTRIAL_HUBS: IndustrialHub[] = [
     city: { ar: 'شويتو — شيامن (عاصمة الرخام والجرانيت)', en: 'Shuitou, Xiamen (Natural Stone Hub)' },
     chineseName: '福建南安水头 · 石材之都',
     province: { ar: 'مقاطعة فوجيان', en: 'Fujian Province' },
-    distanceFromGz: { ar: 'رحلة جوية قصيرة / قطار سريع من قوانغجو', en: 'Direct flight / high-speed rail' },
+    distanceFromGz: { ar: 'رحلة جوية قصيرة / قطار سريع من جوانزو', en: 'Direct flight / high-speed rail' },
     nearestPort: { ar: 'ميناء شيامن (Xiamen Port)', en: 'Xiamen Port' },
     specialty: {
       ar: 'أضخم مركز عالمي لقص وتجهيز ألواح الرخام الطبيعي والجرانيت والواترجيت حسب مخططات الفلل والقصور.',
@@ -440,7 +440,7 @@ export const INDUSTRIAL_HUBS: IndustrialHub[] = [
     city: { ar: 'إيوو (أكبر سوق جملة للسلع الاستهلاكية)', en: 'Yiwu (Consumer Goods & Small Commodities)' },
     chineseName: '义乌 · 国际商贸城',
     province: { ar: 'مقاطعة تشجيانغ', en: 'Zhejiang Province' },
-    distanceFromGz: { ar: 'ساعتان طيران مباشر من قوانغجو', en: '2-hour direct flight from Guangzhou' },
+    distanceFromGz: { ar: 'ساعتان طيران مباشر من جوانزو', en: '2-hour direct flight from Guangzhou' },
     nearestPort: { ar: 'ميناء نينغبو (Ningbo-Zhoushan)', en: 'Ningbo-Zhoushan Port' },
     specialty: {
       ar: 'مدينة التجارة الدولية (فوتيان) التي تضم أكثر من 75,000 محل جملة للسلع الاستهلاكية والمنزلية والهدايا بكميات متنوعة.',
@@ -558,7 +558,7 @@ export const SOURCING_SECTOR_FAMILIES: SourcingSectorFamily[] = [
   {
     id: 'hospitality-ffe',
     title: { ar: 'تجهيزات الفنادق والمطاعم والمشاريع التجارية', en: 'Hospitality FF&E & Commercial Fit-Outs' },
-    hubs: { ar: 'قوانغجو (شاشي) · فوشان · شنغهاي', en: 'Guangzhou (Shaxi) · Foshan · Shanghai' },
+    hubs: { ar: 'جوانزو (شاشي) · فوشان · شنغهاي', en: 'Guangzhou (Shaxi) · Foshan · Shanghai' },
     items: {
       ar: ['أثاث غرف الفنادق واللوبي حسب المخطط', 'معدات المطابخ المركزية والمطاعم والكافيهات', 'المفروشات الفندقية والأقفال الذكية', 'الإنارة الديكورية ومستلزمات الضيافة'],
       en: ['Custom hotel room & lobby FF&E packages', 'Commercial kitchen & café equipment', 'Hospitality linens, carpets & smart locks', 'Decorative lighting & guest room supplies'],
@@ -569,7 +569,7 @@ export const SOURCING_SECTOR_FAMILIES: SourcingSectorFamily[] = [
   {
     id: 'auto-parts',
     title: { ar: 'قطع غيار السيارات والإكسسوارات', en: 'Automotive Spare Parts & Accessories' },
-    hubs: { ar: 'نينغبو · قوانغجو · تشجيانغ', en: 'Ningbo · Guangzhou · Zhejiang' },
+    hubs: { ar: 'نينغبو · جوانزو · تشجيانغ', en: 'Ningbo · Guangzhou · Zhejiang' },
     items: {
       ar: ['فحمات الفرامل المعتمدة بمعيار ECE R90', 'قطع التعليق والفلاتر والإنارة الأمامية', 'إكسسوارات السيارات وشاشات الملاحة OEM', 'معدات الورش ومراكز الصيانة والرافعات'],
       en: ['ECE R90 certified brake pads & rotors', 'Suspension, filters & LED headlights', 'Car accessories & OEM infotainment', 'Garage lifts & diagnostic tools'],
@@ -580,7 +580,7 @@ export const SOURCING_SECTOR_FAMILIES: SourcingSectorFamily[] = [
   {
     id: 'oem-consumer',
     title: { ar: 'السلع الاستهلاكية والتصنيع بعلامة خاصة OEM', en: 'Consumer Goods & Private-Label OEM' },
-    hubs: { ar: 'قوانغجو · إيوو · نينغبو', en: 'Guangzhou · Yiwu · Ningbo' },
+    hubs: { ar: 'جوانزو · إيوو · نينغبو', en: 'Guangzhou · Yiwu · Ningbo' },
     items: {
       ar: ['الأجهزة المنزلية الصغيرة بعلامتك التجارية', 'الملابس والأقمشة والأحذية بتصميم خاص', 'الأدوات المنزلية ومستلزمات المطبخ والتغليف', 'المنتجات الاستهلاكية للتجارة الإلكترونية والجملة'],
       en: ['Private-label small home appliances', 'Custom apparel, fabrics & footwear lines', 'Houseware, retail packaging & kitchenware', 'High-velocity e-commerce & retail SKUs'],
@@ -755,7 +755,7 @@ export const CANTON_DIRECTORY_ENTRIES: CantonSupplierEntry[] = [
     phase: 2,
     hall: 'Hall 3.2 · Area A',
     cityId: 'guangzhou',
-    city: { ar: 'قوانغجو', en: 'Guangzhou' },
+    city: { ar: 'جوانزو', en: 'Guangzhou' },
     supplierType: 'direct-factory',
     category: { ar: 'معدات المطابخ المركزية والفنادق', en: 'Commercial Kitchen & Café Equipment' },
     specialty: { ar: 'مصنع أفران ستانلس ستيل، ثلاجات عرض، وتجهيزات مطاعم ومخابز', en: 'Stainless commercial ovens, display chillers & full bakery lines' },
@@ -769,7 +769,7 @@ export const CANTON_DIRECTORY_ENTRIES: CantonSupplierEntry[] = [
     phase: 3,
     hall: 'Hall 6.1 · Area A',
     cityId: 'guangzhou',
-    city: { ar: 'قوانغجو', en: 'Guangzhou' },
+    city: { ar: 'جوانزو', en: 'Guangzhou' },
     supplierType: 'oem-manufacturer',
     category: { ar: 'الملابس والأقمشة والتصنيع الخاص', en: 'Apparel, Fabrics & Private-Label Garments' },
     specialty: { ar: 'مصانع ملابس وأقمشة مخصّصة للعلامات التجارية والمتاجر بالجملة', en: 'Cut-and-sew OEM garment factories & wholesale textile mills' },
@@ -811,7 +811,7 @@ export const CANTON_DIRECTORY_ENTRIES: CantonSupplierEntry[] = [
     phase: 3,
     hall: 'Hall 10.2 · Area B',
     cityId: 'guangzhou',
-    city: { ar: 'قوانغجو', en: 'Guangzhou' },
+    city: { ar: 'جوانزو', en: 'Guangzhou' },
     supplierType: 'direct-factory',
     category: { ar: 'المستلزمات الطبية وتجهيزات العيادات', en: 'Medical Supplies & Clinic Equipment' },
     specialty: { ar: 'مصنع أسرّة مستشفيات، تجهيزات عيادات، ومستهلكات طبية للمناقصات', en: 'Hospital beds, clinic furniture & medical consumables for B2G tenders' },
@@ -855,13 +855,13 @@ export interface FreightCorridor {
 export const FREIGHT_CORRIDORS: FreightCorridor[] = [
   {
     id: 'gz-jeddah',
-    origin: { ar: 'قوانغجو (نانشا) / شينزين', en: 'Guangzhou (Nansha) / Shenzhen' },
+    origin: { ar: 'جوانزو (نانشا) / شينزين', en: 'Guangzhou (Nansha) / Shenzhen' },
     destination: { ar: 'ميناء جدة الإسلامي — السعودية', en: 'Jeddah Islamic Port — Saudi Arabia' },
     countrySlug: 'saudi-arabia',
     seaDays: '18–24',
     airDays: '4–6',
     routingType: { ar: 'خطوط بحرية مباشرة ومجدولة أسبوعياً', en: 'Weekly scheduled direct ocean lanes' },
-    lclNote: { ar: 'تجميع LCL أسبوعي من مستودع قوانغجو (< 14 CBM)', en: 'Weekly LCL consolidation from Guangzhou (< 14 CBM)' },
+    lclNote: { ar: 'تجميع LCL أسبوعي من مستودع جوانزو (< 14 CBM)', en: 'Weekly LCL consolidation from Guangzhou (< 14 CBM)' },
     advisory: {
       ar: 'تأكّد من إصدار سابر (PCoC & SCoC) قبل الإبحار لتجنّب رسوم الأرضيات في ميناء جدة.',
       en: 'Complete SABER (PCoC & SCoC) before sailing to avoid Jeddah port demurrage.',
@@ -871,7 +871,7 @@ export const FREIGHT_CORRIDORS: FreightCorridor[] = [
   },
   {
     id: 'gz-dammam',
-    origin: { ar: 'قوانغجو / نينغبو / شنغهاي', en: 'Guangzhou / Ningbo / Shanghai' },
+    origin: { ar: 'جوانزو / نينغبو / شنغهاي', en: 'Guangzhou / Ningbo / Shanghai' },
     destination: { ar: 'ميناء الملك عبدالعزيز (الدمام) · الرياض الجاف', en: 'King Abdulaziz Port (Dammam) · Riyadh Dry Port' },
     countrySlug: 'saudi-arabia',
     seaDays: '16–22',
@@ -887,7 +887,7 @@ export const FREIGHT_CORRIDORS: FreightCorridor[] = [
   },
   {
     id: 'gz-jebel-ali',
-    origin: { ar: 'قوانغجو (نانشا) / يانتيان', en: 'Guangzhou (Nansha) / Yantian' },
+    origin: { ar: 'جوانزو (نانشا) / يانتيان', en: 'Guangzhou (Nansha) / Yantian' },
     destination: { ar: 'ميناء جبل علي · ميناء خليفة — الإمارات', en: 'Jebel Ali · Khalifa Port — UAE' },
     countrySlug: 'uae',
     seaDays: '14–19',
@@ -903,7 +903,7 @@ export const FREIGHT_CORRIDORS: FreightCorridor[] = [
   },
   {
     id: 'gz-aden',
-    origin: { ar: 'قوانغجو / شينزين / نينغبو', en: 'Guangzhou / Shenzhen / Ningbo' },
+    origin: { ar: 'جوانزو / شينزين / نينغبو', en: 'Guangzhou / Shenzhen / Ningbo' },
     destination: { ar: 'ميناء عدن · الحديدة · المكلا — اليمن', en: 'Aden · Hodeidah · Mukalla — Yemen' },
     countrySlug: 'yemen',
     seaDays: '22–30',
@@ -919,7 +919,7 @@ export const FREIGHT_CORRIDORS: FreightCorridor[] = [
   },
   {
     id: 'gz-casablanca',
-    origin: { ar: 'شنغهاي / نينغبو / قوانغجو', en: 'Shanghai / Ningbo / Guangzhou' },
+    origin: { ar: 'شنغهاي / نينغبو / جوانزو', en: 'Shanghai / Ningbo / Guangzhou' },
     destination: { ar: 'الدار البيضاء · طنجة المتوسط · الجزائر · وهران', en: 'Casablanca · Tanger-Med · Algiers · Oran' },
     countrySlug: 'north-africa',
     seaDays: '28–38',

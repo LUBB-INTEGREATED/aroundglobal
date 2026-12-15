@@ -89,7 +89,7 @@ export const GuideArticleTemplate: React.FC<GuideArticleTemplateProps> = ({
             </span>
             <span className="text-[#C9D1DB]" aria-hidden="true">·</span>
             <span className="text-[#7A8699]">
-              {isRtl ? 'مكتب قوانغجو — حول العالم' : 'Around Global Guangzhou Desk'}
+              {isRtl ? 'مكتب جوانزو — حول العالم' : 'Around Global Guangzhou Desk'}
             </span>
           </div>
 
@@ -103,7 +103,7 @@ export const GuideArticleTemplate: React.FC<GuideArticleTemplateProps> = ({
 
           {/* 3D Isometric Editorial Cover */}
           <div className="rounded-[24px] sm:rounded-[32px] overflow-hidden border border-[#E3E8EE] card-shadow bg-[#F4F6F9] aspect-[16/9]">
-            <img
+            <img loading="lazy" decoding="async"
               src={guide.image}
               alt={guide.title[lang]}
               className="w-full h-full object-cover"
@@ -146,7 +146,7 @@ export const GuideArticleTemplate: React.FC<GuideArticleTemplateProps> = ({
               <h2 className="text-xl sm:text-2xl font-black text-[#0B2D61] leading-snug">
                 {sec.heading[lang]}
               </h2>
-              <p className="text-[15px] sm:text-base text-[#3D4654] leading-[1.85]">
+              <p className="text-base text-[#3D4654] leading-[1.85]">
                 {sec.body[lang]}
               </p>
             </section>
@@ -210,7 +210,7 @@ export const GuideArticleTemplate: React.FC<GuideArticleTemplateProps> = ({
             <Compass className="w-4 h-4 shrink-0" />
             <span>{guide.fieldNote.title[lang]}</span>
           </div>
-          <p className="text-sm sm:text-[15.5px] font-semibold text-[#0B2D61] leading-[1.8]">
+          <p className="text-base sm:text-sm sm:text-[15.5px] font-semibold text-[#0B2D61] leading-[1.8]">
             {guide.fieldNote.body[lang]}
           </p>
         </section>
@@ -232,7 +232,7 @@ export const GuideArticleTemplate: React.FC<GuideArticleTemplateProps> = ({
               {guide.midCta.title[lang]}
             </h3>
 
-            <p className="text-sm sm:text-base text-white/80 leading-relaxed max-w-[680px]">
+            <p className="text-base text-white/80 leading-relaxed max-w-[680px]">
               {guide.midCta.desc[lang]}
             </p>
 
@@ -260,7 +260,7 @@ export const GuideArticleTemplate: React.FC<GuideArticleTemplateProps> = ({
                 className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white/12 hover:bg-white/20 text-white border border-white/20 text-xs sm:text-sm font-bold transition-colors"
               >
                 <MessageCircle className="w-4 h-4 text-[#8ED1CE] shrink-0" />
-                <span>{isRtl ? 'تواصل عبر واتساب قوانغجو' : 'Message Guangzhou WhatsApp'}</span>
+                <span>{isRtl ? 'تواصل عبر واتساب جوانزو' : 'Message Guangzhou WhatsApp'}</span>
               </a>
 
               {guide.secondaryLink && (
@@ -291,7 +291,7 @@ export const GuideArticleTemplate: React.FC<GuideArticleTemplateProps> = ({
               <h2 className="text-xl sm:text-2xl font-black text-[#0B2D61] leading-snug">
                 {sec.heading[lang]}
               </h2>
-              <p className="text-[15px] sm:text-base text-[#3D4654] leading-[1.85]">
+              <p className="text-base text-[#3D4654] leading-[1.85]">
                 {sec.body[lang]}
               </p>
             </section>
@@ -319,7 +319,7 @@ export const GuideArticleTemplate: React.FC<GuideArticleTemplateProps> = ({
                     aria-expanded={isOpen}
                     className="w-full text-start px-5 py-4 flex items-center justify-between gap-4 cursor-pointer"
                   >
-                    <span className="text-sm sm:text-base font-extrabold text-[#0B2D61]">
+                    <span className="text-base font-extrabold text-[#0B2D61]">
                       {faq.q[lang]}
                     </span>
                     <span
@@ -368,7 +368,7 @@ export const GuideArticleTemplate: React.FC<GuideArticleTemplateProps> = ({
                   <Layers className="w-4 h-4" />
                   <span>{isRtl ? 'الخدمة المرتبطة' : 'Matched Service'}</span>
                 </div>
-                <p className="text-sm font-extrabold text-[#0B2D61] group-hover:text-[#0E7C86] leading-snug">
+                <p className="text-base sm:text-sm font-extrabold text-[#0B2D61] group-hover:text-[#0E7C86] leading-snug">
                   {matchedService.title[lang]}
                 </p>
                 <p className="text-xs text-[#7A8699] line-clamp-2">
@@ -395,7 +395,7 @@ export const GuideArticleTemplate: React.FC<GuideArticleTemplateProps> = ({
                   <Anchor className="w-4 h-4" />
                   <span>{isRtl ? 'دليل السوق والموانئ' : 'Market & Ports Guide'}</span>
                 </div>
-                <p className="text-sm font-extrabold text-[#0B2D61] group-hover:text-[#0E7C86] leading-snug">
+                <p className="text-base sm:text-sm font-extrabold text-[#0B2D61] group-hover:text-[#0E7C86] leading-snug">
                   {matchedMarket.title[lang]}
                 </p>
                 <p className="text-xs text-[#7A8699] line-clamp-2">
@@ -414,7 +414,7 @@ export const GuideArticleTemplate: React.FC<GuideArticleTemplateProps> = ({
                 <FolderLock className="w-4 h-4" />
                 <span>{matchedDossier.tag[lang]}</span>
               </div>
-              <p className="text-sm font-extrabold text-[#0B2D61] group-hover:text-[#0E7C86] leading-snug">
+              <p className="text-base sm:text-sm font-extrabold text-[#0B2D61] group-hover:text-[#0E7C86] leading-snug">
                 {matchedDossier.title[lang]}
               </p>
               <p className="text-xs text-[#7A8699] line-clamp-2">
@@ -452,7 +452,7 @@ export const GuideArticleTemplate: React.FC<GuideArticleTemplateProps> = ({
                 className="group rounded-2xl border border-[#E3E8EE] bg-white hover:border-[#0E7C86] hover:shadow-md overflow-hidden flex flex-col sm:flex-row transition-all"
               >
                 <div className="sm:w-36 aspect-[16/10] sm:aspect-auto bg-[#F4F6F9] shrink-0">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={rel.image}
                     alt={rel.title[lang]}
                     className="w-full h-full object-cover"

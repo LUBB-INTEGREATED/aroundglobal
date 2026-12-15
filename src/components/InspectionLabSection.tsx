@@ -37,15 +37,12 @@ export const InspectionLabSection: React.FC<InspectionLabSectionProps> = ({
     <section id="chapter-04" className="py-16 sm:py-20 xl:py-28 bg-white">
       <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
         {/* Section Header */}
-        <div className="max-w-[720px] space-y-3.5 sm:space-y-4">
-          <div className="ch-pill">
-            <span>{copy.pill}</span>
-          </div>
-          <h2 className="text-[28px] sm:text-4xl xl:text-[44px] font-black text-[#0B2D61] leading-[1.16] text-balance">
+        <div className="max-w-[720px] space-y-4">
+          <h2 className="section-title text-[#0B2D61]">
             {copy.h2Start}
             <span className="text-[#0E7C86]">{copy.h2Accent}</span>
           </h2>
-          <p className="text-[15px] sm:text-[17px] text-[#3D4654] leading-relaxed">{copy.sub}</p>
+          <p className="section-lead text-[#3D4654]">{copy.sub}</p>
         </div>
 
         {/* 2-Column Grid: Interactive #QC-2048 Inspection Portal + 3D Lab Cutaway */}
@@ -58,7 +55,7 @@ export const InspectionLabSection: React.FC<InspectionLabSectionProps> = ({
                 <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/10 text-[#8ED1CE] flex items-center justify-center shrink-0">
                   <ClipboardCheck className="w-5 h-5" />
                 </div>
-                <p className="text-sm sm:text-base font-extrabold leading-snug">
+                <p className="text-base font-extrabold leading-snug">
                   {copy.widgetTitle}
                 </p>
               </div>
@@ -80,7 +77,7 @@ export const InspectionLabSection: React.FC<InspectionLabSectionProps> = ({
                       role="tab"
                       aria-selected={active}
                       onClick={() => handleSelectTab(idx)}
-                      className={`px-3 sm:px-3.5 py-2.5 sm:py-2 rounded-xl sm:rounded-full text-[11.5px] sm:text-[13px] font-bold transition-all duration-150 text-center cursor-pointer ${
+                      className={`px-3 sm:px-3.5 py-2.5 sm:py-2 rounded-xl sm:rounded-full text-xs sm:text-[13px] font-bold transition-all duration-150 text-center cursor-pointer ${
                         active
                           ? 'bg-[#0B2D61] xl:bg-[#0E7C86] text-white shadow-sm'
                           : 'bg-white text-[#3D4654] border border-[#E3E8EE] hover:border-[#0E7C86]/40 hover:text-[#0B2D61]'
@@ -102,7 +99,7 @@ export const InspectionLabSection: React.FC<InspectionLabSectionProps> = ({
                       {metric.label[lang]}
                     </span>
                     <span
-                      className="font-latin text-sm sm:text-base font-bold text-[#0E7C86] shrink-0"
+                      className="font-latin text-base font-bold text-[#0E7C86] shrink-0"
                       dir="ltr"
                     >
                       {metric.value}%
@@ -144,7 +141,7 @@ export const InspectionLabSection: React.FC<InspectionLabSectionProps> = ({
           <div className="xl:col-span-5 flex flex-col">
             <div className="relative flex-1 rounded-[24px] xl:rounded-[32px] overflow-hidden border border-[#E3E8EE] card-shadow bg-white flex flex-col">
               <div className="relative aspect-[16/11] xl:aspect-auto xl:flex-1 w-full bg-[#F4F6F9]">
-                <img
+                <img loading="lazy" decoding="async"
                   src={ASSETS.inspectionLab}
                   alt={
                     lang === 'ar'

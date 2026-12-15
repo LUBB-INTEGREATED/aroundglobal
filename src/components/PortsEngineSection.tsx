@@ -58,11 +58,11 @@ export const PortsEngineSection: React.FC<PortsEngineSectionProps> = ({ lang, on
           <div className="xl:col-span-5 flex flex-col">
             <div className="relative flex-1 rounded-[24px] xl:rounded-[32px] overflow-hidden border border-[#E3E8EE] card-shadow bg-white flex flex-col">
               <div className="relative aspect-[16/10] xl:aspect-auto xl:flex-1 w-full bg-white">
-                <img
+                <img loading="lazy" decoding="async"
                   src={ASSETS.seaAirRoutes}
                   alt={
                     lang === 'ar'
-                      ? 'مسارات الشحن البحري والجوي وشهادات المطابقة من قوانغجو'
+                      ? 'مسارات الشحن البحري والجوي وشهادات المطابقة من جوانزو'
                       : '3D sea vessel, gantry crane, cargo aircraft and conformity shield route from Guangzhou'
                   }
                   className="w-full h-full object-cover"
@@ -80,7 +80,7 @@ export const PortsEngineSection: React.FC<PortsEngineSectionProps> = ({ lang, on
               {/* Mobile & Tablet Bottom Bar */}
               <div className="xl:hidden px-4 py-3 bg-[#0B2D61] text-white flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-bold text-[#8ED1CE]">{market.label[lang]}</span>
-                <span className="font-latin text-[11px] font-semibold text-white/90" dir="ltr">
+                <span className="font-latin text-xs font-semibold text-white/90" dir="ltr">
                   FCL · LCL · AIR · DDP
                 </span>
               </div>
@@ -89,15 +89,12 @@ export const PortsEngineSection: React.FC<PortsEngineSectionProps> = ({ lang, on
 
           {/* Interactive Country Selector & 4 Spec Boxes */}
           <div className="xl:col-span-7 flex flex-col justify-between space-y-5 sm:space-y-6">
-            <div className="space-y-3.5 sm:space-y-4">
-              <div className="ch-pill">
-                <span>{copy.pill}</span>
-              </div>
-              <h2 className="text-[28px] sm:text-4xl xl:text-[42px] font-black text-[#0B2D61] leading-[1.18] text-balance">
+            <div className="space-y-4">
+              <h2 className="section-title text-[#0B2D61]">
                 {copy.h2Start}
                 <span className="text-[#0E7C86]">{copy.h2Accent}</span>
               </h2>
-              <p className="text-[15px] sm:text-base text-[#3D4654] leading-relaxed">{copy.sub}</p>
+              <p className="section-lead text-[#3D4654]">{copy.sub}</p>
             </div>
 
             {/* 4 Interactive Country Pills */}
@@ -140,7 +137,7 @@ export const PortsEngineSection: React.FC<PortsEngineSectionProps> = ({ lang, on
                         {box.label}
                       </h3>
                     </div>
-                    <p className="text-sm font-bold text-[#0B2D61] leading-relaxed">{box.value}</p>
+                    <p className="text-base sm:text-sm font-bold text-[#0B2D61] leading-relaxed">{box.value}</p>
                   </div>
                 );
               })}

@@ -1,3 +1,4 @@
+import { QuoteForm } from './LeadForms.tsx';
 import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft,
@@ -58,7 +59,7 @@ const ARCHIVE_DOSSIERS: ArchiveDossier[] = [
       en: '3-Villa Residential Compound Finishing — Riyadh',
     },
     meta: {
-      ar: 'السعودية · 4 حاويات 40ft HQ · فوشان وقوانغجو',
+      ar: 'السعودية · 4 حاويات 40ft HQ · فوشان وجوانزو',
       en: 'Saudi Arabia · 4× 40ft HQ Containers · Foshan & Guangzhou',
     },
     summary: {
@@ -83,11 +84,11 @@ const ARCHIVE_DOSSIERS: ArchiveDossier[] = [
       en: '6-Factory Wholesale Consolidation — Jebel Ali, Dubai',
     },
     meta: {
-      ar: 'الإمارات · حاويتان 40ft · تجميع مستودع قوانغجو',
+      ar: 'الإمارات · حاويتان 40ft · تجميع مستودع جوانزو',
       en: 'UAE · 2× 40ft Containers · Guangzhou Hub Consolidation',
     },
     summary: {
-      ar: 'استبعدنا شركتين وسيطتين بعد فحص التراخيص الصينية، وجمعنا الإنتاج الفعلي من 6 مصانع في مستودعنا المركزي بقوانغجو مع فحص مصوّر وشهادة ECAS.',
+      ar: 'استبعدنا شركتين وسيطتين بعد فحص التراخيص الصينية، وجمعنا الإنتاج الفعلي من 6 مصانع في مستودعنا المركزي بجوانزو مع فحص مصوّر وشهادة ECAS.',
       en: 'Filtered out two trading middlemen during USCC license audits, consolidated output from 6 real factories at our Guangzhou warehouse, and cleared ECAS requirements.',
     },
     metrics: [
@@ -137,7 +138,7 @@ const ARCHIVE_DOSSIERS: ArchiveDossier[] = [
       en: 'Yemen · 1× 40ft HQ · Field QC & Reinforced Packing',
     },
     summary: {
-      ar: 'فحصنا كل بند قطعةً بقطعة في مستودع قوانغجو مع تقرير مصوّر يتجاوز 60 صورة قبل إطلاق الدفعة النهائية، وتدعيم التعبئة لتحمّل النقل البحري عبر خط شحن موثوق إلى عدن.',
+      ar: 'فحصنا كل بند قطعةً بقطعة في مستودع جوانزو مع تقرير مصوّر يتجاوز 60 صورة قبل إطلاق الدفعة النهائية، وتدعيم التعبئة لتحمّل النقل البحري عبر خط شحن موثوق إلى عدن.',
       en: 'Inspected every SKU at our Guangzhou hub with a 60+ photo report prior to balance release, reinforced export cartons, and booked a vetted ocean carrier into Aden.',
     },
     metrics: [
@@ -252,7 +253,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
                 {isRtl ? (
                   <>
                     نماذج حقيقية من أرض الميدان في{' '}
-                    <span className="text-[#0E7C86]">قوانغجو وفوشان</span>
+                    <span className="text-[#0E7C86]">جوانزو وفوشان</span>
                   </>
                 ) : (
                   <>
@@ -261,7 +262,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
                   </>
                 )}
               </h1>
-              <p className="text-[15px] sm:text-base text-[#3D4654] leading-[1.8]">
+              <p className="text-base text-[#3D4654] leading-[1.8]">
                 {isRtl
                   ? 'احتراماً لميثاق السرية (NDA)، لا ننشر أبداً أسماء عملائنا أو شعاراتهم أو مصانعهم، ونشارك فقط الأرقام التشغيلية ونماذج الفحص والتجميع والشهادات الموثّقة.'
                   : 'In strict compliance with our NDA vault, we never publish client names, logos, or factories—sharing only verified operational execution, QC outcomes, and container consolidation dossiers.'}
@@ -270,7 +271,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
 
             <div className="xl:col-span-6">
               <div className="rounded-[28px] xl:rounded-[34px] overflow-hidden border border-[#E3E8EE] card-shadow bg-[#F4F6F9]">
-                <img
+                <img loading="lazy" decoding="async"
                   src={ASSETS.caseDossiers}
                   alt={
                     isRtl
@@ -316,7 +317,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
               >
                 <div>
                   <div className="relative aspect-[16/10] bg-[#F4F6F9] overflow-hidden">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={d.image}
                       alt={d.title[lang]}
                       className="w-full h-full object-cover"
@@ -331,7 +332,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
                       {d.title[lang]}
                     </h2>
                     <p className="text-xs font-bold text-[#7A8699]">{d.meta[lang]}</p>
-                    <p className="text-sm text-[#3D4654] leading-relaxed">{d.summary[lang]}</p>
+                    <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed">{d.summary[lang]}</p>
                   </div>
                 </div>
                 <div className="px-6 pb-6 space-y-4">
@@ -380,8 +381,8 @@ export const SubPages: React.FC<SubPagesProps> = ({
           en: '1. Absolute Commercial Confidentiality (Default NDA)',
         },
         body: {
-          ar: 'تلتزم شركة حول العالم للاستيراد والتصدير (قوانغجو) بحماية كافة بيانات عملائها ومخططاتهم الهندسية وعيناتهم وأسماء مورّديهم ومصانعهم في الصين بسرية تامة. لا ننشر أبداً أسماء عملائنا أو شعاراتهم أو صور منتجاتهم الخاصة في أي مادة تسويقية أو لطرف ثالث.',
-          en: 'Around Global Import & Export (Guangzhou) protects every client’s identity, architectural drawings, golden samples, and Chinese factory lists under strict default confidentiality. We never publish client names, logos, or proprietary product imagery to third parties.',
+          ar: 'تلتزم شركة حول العالم للاستيراد والتصدير (جوانزو) بحماية كافة بيانات عملائها ومخططاتهم الهندسية وعيناتهم وأسماء مورّديهم ومصانعهم في الصين بسرية تامة. لا ننشر أبداً أسماء عملائنا أو شعاراتهم أو صور منتجاتهم الخاصة في أي مادة تسويقية أو لطرف ثالث.',
+          en: 'Around Global Trading Co. (Guangzhou) protects every client’s identity, architectural drawings, golden samples, and Chinese factory lists under strict default confidentiality. We never publish client names, logos, or proprietary product imagery to third parties.',
         },
       },
       {
@@ -390,7 +391,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
           en: '2. Information We Collect & Purpose',
         },
         body: {
-          ar: 'عند تواصلك معنا عبر واتساب أو البريد الإلكتروني أو استخدام حاسبة جاهزية الشحنة، نستخدم تفاصيل مشروعك (نوع البضاعة، بلد وميناء الوصول، والمواصفات الفنية) حصراً لإعداد خطة الفحص والشهادات الجمركية والتوريد من قوانغجو. لا نبيع ولا نؤجّر بيانات التواصل لأي جهة إعلانية.',
+          ar: 'عند تواصلك معنا عبر واتساب أو البريد الإلكتروني أو استخدام حاسبة جاهزية الشحنة، نستخدم تفاصيل مشروعك (نوع البضاعة، بلد وميناء الوصول، والمواصفات الفنية) حصراً لإعداد خطة الفحص والشهادات الجمركية والتوريد من جوانزو. لا نبيع ولا نؤجّر بيانات التواصل لأي جهة إعلانية.',
           en: 'When you contact our Guangzhou desk via WhatsApp, email, or the Import Readiness Planner, we use your project specifications (goods category, destination port, compliance needs) solely to prepare sourcing, inspection, and shipping coordination. We never sell or share contact data with advertisers.',
         },
       },
@@ -401,7 +402,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
         },
         body: {
           ar: 'نستقبل المدفوعات والحوالات التجارية عبر الحساب البنكي الرسمي لشركة حول العالم للاستيراد والتصدير فقط، وبموجب فواتير ومستندات رسمية واضحة. لا نطلب مطلقاً تحويل أي مبالغ إلى حسابات شخصية أو أطراف غير رسمية.',
-          en: 'Commercial payments are accepted exclusively through the official corporate bank account of Around Global Import & Export under documented invoices. We never request transfers to personal or unverified third-party accounts.',
+          en: 'Commercial payments are accepted exclusively through the official corporate bank account of Around Global Trading Co. under documented invoices. We never request transfers to personal or unverified third-party accounts.',
         },
       },
       {
@@ -438,10 +439,10 @@ export const SubPages: React.FC<SubPagesProps> = ({
                 ? 'سياسة الخصوصية وحماية بيانات الصفقات'
                 : 'Privacy Policy & Commercial Data Protection'}
             </h1>
-            <p className="text-[15px] sm:text-base text-[#3D4654] leading-[1.8]">
+            <p className="text-base text-[#3D4654] leading-[1.8]">
               {isRtl
-                ? 'في حول العالم للاستيراد والتصدير، الخصوصية ليست بنداً شكلياً بل أساس نموذج عملنا كمكتب مشترياتك الخاص في قوانغجو منذ 2022.'
-                : 'At Around Global Import & Export, privacy is not a formality—it is the core foundation of how we operate as your private purchasing office in Guangzhou since 2022.'}
+                ? 'في حول العالم للاستيراد والتصدير، الخصوصية ليست بنداً شكلياً بل أساس نموذج عملنا كمكتب مشترياتك الخاص في جوانزو منذ 2022.'
+                : 'At Around Global Trading Co., privacy is not a formality—it is the core foundation of how we operate as your private purchasing office in Guangzhou since 2022.'}
             </p>
           </div>
 
@@ -454,7 +455,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
                 <h2 className="text-lg sm:text-xl font-black text-[#0B2D61]">
                   {sec.title[lang]}
                 </h2>
-                <p className="text-sm sm:text-base text-[#3D4654] leading-[1.85]">
+                <p className="text-base text-[#3D4654] leading-[1.85]">
                   {sec.body[lang]}
                 </p>
               </section>
@@ -463,7 +464,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
 
           <div className="rounded-[24px] bg-[#E3F3F2] border border-[#8ED1CE] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
-              <p className="text-sm font-extrabold text-[#0B2D61]">
+              <p className="text-base sm:text-sm font-extrabold text-[#0B2D61]">
                 {isRtl ? 'استفسارات الخصوصية واتفاقيات NDA:' : 'Privacy & NDA Inquiries:'}
               </p>
               <p className="font-latin text-xs sm:text-sm font-semibold text-[#0E7C86]" dir="ltr">
@@ -503,7 +504,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
       {
         title: { ar: 'مترابطون', en: 'Connected' },
         desc: {
-          ar: 'جسر ميداني مباشر يربط المصانع الأصلية في قوانغجو وفوشان بالتجّار والمشاريع العربية دون حلقات وساطة.',
+          ar: 'جسر ميداني مباشر يربط المصانع الأصلية في جوانزو وفوشان بالتجّار والمشاريع العربية دون حلقات وساطة.',
           en: 'A direct on-ground bridge linking audited Guangzhou & Foshan factories with Arab traders and projects.',
         },
       },
@@ -536,7 +537,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
               <div className="ch-pill">
                 <span>
                   {isRtl
-                    ? 'تأسست 2022 · المقر الرئيسي في قوانغجو بالقرب من معرض كانتون'
+                    ? 'تأسست 2022 · المقر الرئيسي في جوانزو بالقرب من معرض كانتون'
                     : 'Founded 2022 · Guangzhou HQ Steps from the Canton Fair'}
                 </span>
               </div>
@@ -548,9 +549,9 @@ export const SubPages: React.FC<SubPagesProps> = ({
                   ? 'انتشار عالمي، وأثر محلي — مكتب مشترياتك الخاص في الصين'
                   : 'Global Reach. Local Impact. — Your Private Purchasing Office in China'}
               </p>
-              <p className="text-[15px] sm:text-base text-[#3D4654] leading-[1.85]">
+              <p className="text-base text-[#3D4654] leading-[1.85]">
                 {isRtl
-                  ? `تأسست حول العالم للاستيراد والتصدير عام 2022 في مدينة قوانغجو (على بُعد دقائق من معرض كانتون الدولي) بإشراف المدير التنفيذي ${CONTACT.ceoAr} لتكون الذراع الميدانية الموثوقة للتجّار والمقاولين وأصحاب المشاريع الجادة في السعودية والإمارات واليمن والمغرب والجزائر. نعمل بفريق يتحدث العربية والصينية والإنجليزية لحماية صفقاتك من المصنع حتى مستودعك.`
+                  ? `تأسست حول العالم للاستيراد والتصدير عام 2022 في مدينة جوانزو (على بُعد دقائق من معرض كانتون الدولي) بإشراف المدير التنفيذي ${CONTACT.ceoAr} لتكون الذراع الميدانية الموثوقة للتجّار والمقاولين وأصحاب المشاريع الجادة في السعودية والإمارات واليمن والمغرب والجزائر. نعمل بفريق يتحدث العربية والصينية والإنجليزية لحماية صفقاتك من المصنع حتى مستودعك.`
                   : `Founded in 2022 in Guangzhou (minutes from the Canton Fair) and led by CEO ${CONTACT.ceoEn}, Around Global operates as a private on-the-ground purchasing office for serious traders, contractors, and institutional buyers across Saudi Arabia, the UAE, Yemen, Morocco, and Algeria—backed by a trilingual Arabic, Chinese, and English team.`}
               </p>
 
@@ -565,18 +566,18 @@ export const SubPages: React.FC<SubPagesProps> = ({
                 </div>
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0E7C86]">
                   <MapPin className="w-4 h-4 shrink-0" />
-                  <span>{isRtl ? 'قوانغجو، الصين' : 'Guangzhou, China'}</span>
+                  <span>{isRtl ? 'جوانزو، الصين' : 'Guangzhou, China'}</span>
                 </span>
               </div>
             </div>
 
             <div className="xl:col-span-6">
               <div className="rounded-[28px] xl:rounded-[34px] overflow-hidden border border-[#E3E8EE] card-shadow bg-[#F4F6F9]">
-                <img
+                <img loading="lazy" decoding="async"
                   src={ASSETS.guangzhouOffice}
                   alt={
                     isRtl
-                      ? 'مكتب حول العالم الخاص للمشتريات في قوانغجو بالقرب من برج كانتون'
+                      ? 'مكتب حول العالم الخاص للمشتريات في جوانزو بالقرب من برج كانتون'
                       : 'Around Global private purchasing office in Guangzhou near Canton Tower'
                   }
                   className="w-full h-full object-cover aspect-[3/2]"
@@ -610,7 +611,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
               <h2 className="text-xl font-black text-[#0B2D61]">
                 {isRtl ? 'رؤيتنا' : 'Our Vision'}
               </h2>
-              <p className="text-sm sm:text-base text-[#3D4654] leading-[1.8]">
+              <p className="text-base text-[#3D4654] leading-[1.8]">
                 {isRtl
                   ? 'أن نكون المرجع الأول والأكثر موثوقية للتاجر والمستثمر العربي في الصين — عبر تحويل الاستيراد من مخاطرة عن بُعد إلى عملية هندسية محمية وشفافة.'
                   : 'To be the premier private purchasing benchmark for Arab traders and investors in China—transforming cross-border sourcing from remote risk into an engineered, protected discipline.'}
@@ -624,7 +625,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
               <h2 className="text-xl font-black text-[#0B2D61]">
                 {isRtl ? 'رسالتنا' : 'Our Mission'}
               </h2>
-              <p className="text-sm sm:text-base text-[#3D4654] leading-[1.8]">
+              <p className="text-base text-[#3D4654] leading-[1.8]">
                 {isRtl
                   ? 'تمكين الشركات وأصحاب المشاريع من الوصول المباشر للمصانع الصينية الحقيقية، مع ضمان مطابقة الجودة والشهادات الجمركية وحماية سرية المورّدين والصفقات بنسبة 100%.'
                   : 'Empowering commercial buyers and project owners with direct access to audited Chinese factories while guaranteeing field-verified quality, pre-sailing customs compliance, and 100% supplier confidentiality.'}
@@ -650,7 +651,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#0E7C86] hover:bg-[#0A5C6B] text-white text-sm font-extrabold transition-colors cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4 shrink-0" />
-                <span>{isRtl ? 'تواصل مع فريق قوانغجو' : 'Connect with Guangzhou Team'}</span>
+                <span>{isRtl ? 'تواصل مع فريق جوانزو' : 'Connect with Guangzhou Team'}</span>
               </button>
             </div>
 
@@ -661,7 +662,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
                   className="rounded-2xl bg-white/[0.07] border border-white/12 p-5 space-y-2"
                 >
                   <h3 className="text-lg font-extrabold text-[#8ED1CE]">{v.title[lang]}</h3>
-                  <p className="text-sm text-white/82 leading-relaxed">{v.desc[lang]}</p>
+                  <p className="text-base sm:text-sm text-white/82 leading-relaxed">{v.desc[lang]}</p>
                 </div>
               ))}
             </div>
@@ -717,7 +718,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
               />
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="ch-pill">
-                  <span>{isRtl ? 'مكتب قوانغجو المباشر' : 'Direct Guangzhou Deal Desk'}</span>
+                  <span>{isRtl ? 'مكتب جوانزو المباشر' : 'Direct Guangzhou Deal Desk'}</span>
                 </span>
                 <span
                   className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4F6F9] border border-[#E3E8EE] text-xs font-bold text-[#0B2D61] font-latin tabular-nums"
@@ -743,9 +744,9 @@ export const SubPages: React.FC<SubPagesProps> = ({
                 )}
               </h1>
 
-              <p className="text-[15px] sm:text-base text-[#3D4654] leading-[1.8]">
+              <p className="text-base text-[#3D4654] leading-[1.8]">
                 {isRtl
-                  ? 'أسرع طريقة لبدء صفقتك هي عبر واتساب المباشر مع فريقنا العربي في قوانغجو — أو عبر البريد الرسمي لإرسال كراسات الشروط والمخططات الهندسية.'
+                  ? 'أسرع طريقة لبدء صفقتك هي عبر واتساب المباشر مع فريقنا العربي في جوانزو — أو عبر البريد الرسمي لإرسال كراسات الشروط والمخططات الهندسية.'
                   : 'The fastest way to kick off a sourcing or QC brief is WhatsApp with our Arabic/English desk in Guangzhou—or official email for formal BOQs and AutoCAD drawings.'}
               </p>
 
@@ -801,9 +802,9 @@ export const SubPages: React.FC<SubPagesProps> = ({
 
             <div className="xl:col-span-6 space-y-4">
               <div className="rounded-[28px] xl:rounded-[34px] overflow-hidden border border-[#E3E8EE] card-shadow bg-[#F4F6F9]">
-                <img
+                <img loading="lazy" decoding="async"
                   src={ASSETS.guangzhouOffice}
-                  alt={isRtl ? 'مكتب حول العالم في قوانغجو' : 'Around Global Guangzhou Office'}
+                  alt={isRtl ? 'مكتب حول العالم في جوانزو' : 'Around Global Guangzhou Office'}
                   className="w-full h-full object-cover aspect-[3/2]"
                   referrerPolicy="no-referrer"
                 />
@@ -813,7 +814,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
                   <MapPin className="w-4 h-4 text-[#0E7C86]" />
                   <span>
                     {isRtl
-                      ? 'قوانغجو، مقاطعة قوانغدونغ، الصين (بالقرب من معرض كانتون)'
+                      ? 'جوانزو، مقاطعة قوانغدونغ، الصين (بالقرب من معرض كانتون)'
                       : 'Guangzhou, Guangdong, China (Canton Fair District)'}
                   </span>
                 </span>
@@ -828,137 +829,26 @@ export const SubPages: React.FC<SubPagesProps> = ({
             <div className="lg:col-span-8 rounded-[28px] bg-[#F4F6F9] border border-[#E3E8EE] p-6 sm:p-8 space-y-5">
               <div className="space-y-1.5">
                 <h2 className="text-xl sm:text-2xl font-black text-[#0B2D61]">
-                  {isRtl ? 'نموذج تجهيز ملخص الصفقة' : 'Structured Deal Brief Form'}
+                  {isRtl ? 'اطلب عرض سعر' : 'Request a quote'}
                 </h2>
-                <p className="text-xs sm:text-sm text-[#3D4654]">
+                <p className="text-base text-[#3D4654]">
                   {isRtl
-                    ? 'املأ البيانات السريعة لتوليد ملخص صفقة منسّق جاهز للإرسال الفوري عبر واتساب أو البريد الرسمي.'
-                    : 'Fill in a few quick details to prepare a structured brief for instant WhatsApp or official email dispatch.'}
+                    ? 'املأ النموذج القصير، وبعد الإرسال يفتح واتساب بإجاباتك وتصلنا نسخة على البريد الرسمي.'
+                    : 'Fill in the short form. WhatsApp opens with your answers and a copy reaches our official email.'}
                 </p>
               </div>
 
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setFormReady(true);
-                }}
-                className="space-y-4"
-              >
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <label className="block space-y-1.5">
-                    <span className="text-xs font-extrabold text-[#0B2D61]">
-                      {isRtl ? 'الاسم أو اسم الشركة (اختياري)' : 'Your Name or Company (Optional)'}
-                    </span>
-                    <input
-                      type="text"
-                      value={formName}
-                      onChange={(e) => {
-                        setFormName(e.target.value);
-                        setFormReady(false);
-                      }}
-                      placeholder={isRtl ? 'مثال: مؤسسة الخليج للتجارة' : 'e.g., Gulf Trading Co.'}
-                      className="w-full px-4 py-3 rounded-2xl bg-white border border-[#E3E8EE] focus:border-[#0E7C86] focus:outline-none text-sm text-[#0B2D61]"
-                    />
-                  </label>
-
-                  <label className="block space-y-1.5">
-                    <span className="text-xs font-extrabold text-[#0B2D61]">
-                      {isRtl ? 'بلد / ميناء الوصول' : 'Destination Country / Port'}
-                    </span>
-                    <select
-                      value={formDest}
-                      onChange={(e) => {
-                        setFormDest(e.target.value);
-                        setFormReady(false);
-                      }}
-                      className="w-full px-4 py-3 rounded-2xl bg-white border border-[#E3E8EE] focus:border-[#0E7C86] focus:outline-none text-sm font-bold text-[#0B2D61]"
-                    >
-                      {DESTINATIONS.map((d) => (
-                        <option key={d.id} value={d.id}>
-                          {d[lang]}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                </div>
-
-                <label className="block space-y-1.5">
-                  <span className="text-xs font-extrabold text-[#0B2D61]">
-                    {isRtl ? 'نوع المشروع أو الخدمة المطلوبة' : 'Project or Service Scope'}
-                  </span>
-                  <select
-                    value={formProject}
-                    onChange={(e) => {
-                      setFormProject(e.target.value);
-                      setFormReady(false);
-                    }}
-                    className="w-full px-4 py-3 rounded-2xl bg-white border border-[#E3E8EE] focus:border-[#0E7C86] focus:outline-none text-sm font-bold text-[#0B2D61]"
-                  >
-                    {PROJECT_TYPES.map((p) => (
-                      <option key={p.id} value={p.id}>
-                        {p[lang]}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-
-                <label className="block space-y-1.5">
-                  <span className="text-xs font-extrabold text-[#0B2D61]">
-                    {isRtl ? 'وصف مختصر للبضاعة أو الكمية التقريبية' : 'Brief Product Description or Approximate Scale'}
-                  </span>
-                  <textarea
-                    rows={3}
-                    value={formNotes}
-                    onChange={(e) => {
-                      setFormNotes(e.target.value);
-                      setFormReady(false);
-                    }}
-                    placeholder={
-                      isRtl
-                        ? 'مثال: توريد بورسلان وأبواب لفيلا بالرياض — حاوية 40ft HQ'
-                        : 'e.g., Sourcing porcelain slabs & doors for a Riyadh villa — 1× 40ft HQ'
-                    }
-                    className="w-full px-4 py-3 rounded-2xl bg-white border border-[#E3E8EE] focus:border-[#0E7C86] focus:outline-none text-sm text-[#0B2D61]"
-                  />
-                </label>
-
-                <div className="flex flex-col sm:flex-row gap-3 pt-1">
-                  <a
-                    href={composedWaUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#0E7C86] hover:bg-[#0A5C6B] text-white text-sm font-extrabold transition-colors text-center"
-                  >
-                    <MessageCircle className="w-4 h-4 shrink-0" />
-                    <span>{isRtl ? 'إرسال الملخص عبر واتساب ←' : 'Send Brief via WhatsApp →'}</span>
-                  </a>
-                  <a
-                    href={`mailto:${CONTACT.email}?subject=${mailSubject}&body=${mailBody}`}
-                    className="sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-[#0B2D61] text-[#0B2D61] hover:text-white border border-[#E3E8EE] text-sm font-bold transition-colors text-center"
-                  >
-                    <Send className="w-4 h-4 shrink-0" />
-                    <span>{isRtl ? 'إرسال عبر البريد' : 'Send via Email'}</span>
-                  </a>
-                </div>
-
-                {formReady && (
-                  <p className="text-xs font-bold text-[#0E7C86]">
-                    {isRtl
-                      ? 'تم تجهيز ملخص صفقتك — اضغط على زر واتساب أو البريد أعلاه للإرسال الفوري بسرية NDA.'
-                      : 'Your deal brief is ready—select WhatsApp or Email above to dispatch under default NDA.'}
-                  </p>
-                )}
-              </form>
+              <QuoteForm lang={lang} />
             </div>
 
             {/* WeChat QR & Office Verification Card */}
-            <div className="lg:col-span-4 rounded-[28px] bg-white border border-[#E3E8EE] card-shadow p-6 sm:p-7 space-y-5">
+            <div data-track-view="wechat_qr_view" className="lg:col-span-4 rounded-[28px] bg-white border border-[#E3E8EE] card-shadow p-6 sm:p-7 space-y-5">
               <div className="flex items-center gap-2.5">
                 <div className="w-10 h-10 rounded-xl bg-[#E3F3F2] text-[#0E7C86] flex items-center justify-center shrink-0">
                   <QrCode className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-[#0E7C86]">WeChat · قوانغجو</p>
+                  <p className="text-xs font-bold text-[#0E7C86]">WeChat · جوانزو</p>
                   <h3 className="text-base font-black text-[#0B2D61]">
                     {isRtl ? 'التواصل عبر وي شات (WeChat)' : 'Connect on WeChat'}
                   </h3>
@@ -1010,7 +900,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
                 </p>
                 <p>
                   {isRtl
-                    ? 'يمكنك طلب مكالمة فيديو مباشرة من داخل مكتبنا في قوانغجو قبل بدء أي إجراءات.'
+                    ? 'يمكنك طلب مكالمة فيديو مباشرة من داخل مكتبنا في جوانزو قبل بدء أي إجراءات.'
                     : 'Request a live video call from our Guangzhou office before starting any order.'}
                 </p>
               </div>
@@ -1040,9 +930,9 @@ export const SubPages: React.FC<SubPagesProps> = ({
             : 'This Page Could Not Be Located'}
         </h1>
 
-        <p className="text-[15px] sm:text-base text-[#3D4654] max-w-[560px] mx-auto leading-relaxed">
+        <p className="text-base text-[#3D4654] max-w-[560px] mx-auto leading-relaxed">
           {isRtl
-            ? 'ربما تغيّر الرابط أو كُتب بشكل غير صحيح. يمكنك العودة للرئيسية، أو استعراض خدماتنا التسع في قوانغجو، أو التواصل مباشرة عبر واتساب.'
+            ? 'ربما تغيّر الرابط أو كُتب بشكل غير صحيح. يمكنك العودة للرئيسية، أو استعراض خدماتنا التسع في جوانزو، أو التواصل مباشرة عبر واتساب.'
             : 'The link may have moved or been mistyped. Return to our 14-chapter home page, browse all 9 Guangzhou services, or message our desk directly on WhatsApp.'}
         </p>
 

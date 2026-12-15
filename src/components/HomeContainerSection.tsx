@@ -30,16 +30,12 @@ export const HomeContainerSection: React.FC<HomeContainerSectionProps> = ({
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-10 items-center">
           {/* Copy & Room Filter Chips Column */}
           <div className="xl:col-span-5 space-y-5 sm:space-y-6">
-            <div className="ch-pill">
-              <span>{copy.pill}</span>
-            </div>
-
-            <h2 className="text-[28px] sm:text-4xl xl:text-[42px] font-black text-[#0B2D61] leading-[1.18] text-balance">
+            <h2 className="section-title text-[#0B2D61]">
               {copy.h2Start}
               <span className="text-[#0E7C86]">{copy.h2Accent}</span>
             </h2>
 
-            <p className="text-[15px] sm:text-base text-[#3D4654] leading-[1.75]">{copy.sub}</p>
+            <p className="section-lead text-[#3D4654]">{copy.sub}</p>
 
             {/* Interactive Room Category Chips */}
             <div className="flex flex-wrap gap-2 pt-1">
@@ -80,7 +76,7 @@ export const HomeContainerSection: React.FC<HomeContainerSectionProps> = ({
               <h3 className="text-base sm:text-lg font-extrabold text-[#0B2D61]">
                 {activeZone.title[lang]}
               </h3>
-              <p className="text-sm text-[#3D4654] leading-relaxed">{activeZone.summary[lang]}</p>
+              <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed">{activeZone.summary[lang]}</p>
               <div className="pt-2 flex items-start sm:items-center gap-2 text-xs font-bold text-[#0B2D61]">
                 <CheckCircle2 className="w-4 h-4 text-[#0E7C86] shrink-0 mt-0.5 sm:mt-0" />
                 <span>{activeZone.containerNote[lang]}</span>
@@ -125,7 +121,7 @@ export const HomeContainerSection: React.FC<HomeContainerSectionProps> = ({
           <div className="xl:col-span-7 space-y-3">
             <div className="relative rounded-[24px] xl:rounded-[36px] overflow-hidden border border-[#E3E8EE] card-shadow bg-white">
               <div className="relative aspect-[16/10] w-full">
-                <img
+                <img loading="lazy" decoding="async"
                   src={ASSETS.homeContainer}
                   alt={
                     lang === 'ar'
@@ -162,7 +158,7 @@ export const HomeContainerSection: React.FC<HomeContainerSectionProps> = ({
                 <div className="hidden xl:flex absolute inset-x-6 bottom-5 rounded-2xl bg-white/94 backdrop-blur-md border border-white p-4 pill-shadow items-center justify-between gap-2">
                   <div>
                     <p className="text-xs font-bold text-[#0E7C86]">{copy.badgeTitle}</p>
-                    <p className="text-sm font-extrabold text-[#0B2D61]">
+                    <p className="text-base sm:text-sm font-extrabold text-[#0B2D61]">
                       {activeZone.title[lang]}
                     </p>
                   </div>

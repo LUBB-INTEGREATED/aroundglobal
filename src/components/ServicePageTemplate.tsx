@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { Breadcrumbs } from './Breadcrumbs.tsx';
 import { buildWhatsAppUrl, CONTACT } from '../data/assets.ts';
+import { TenderForm } from './LeadForms.tsx';
 import { DOSSIERS, type Lang } from '../data/content.ts';
 import { getPillarGuideBySlug, type PillarGuide } from '../data/guides.ts';
 import {
@@ -99,7 +100,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
                 {service.badge
                   ? service.badge[lang]
                   : isRtl
-                    ? `الخدمة ${service.code} · مكتب قوانغجو`
+                    ? `الخدمة ${service.code} · مكتب جوانزو`
                     : `Service ${service.code} · Guangzhou Office`}
               </span>
             </div>
@@ -112,33 +113,42 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
               {service.subtitle[lang]}
             </p>
 
-            <p className="text-[15px] sm:text-base text-[#3D4654] leading-[1.8]">
+            <p className="text-base text-[#3D4654] leading-[1.8]">
               {service.heroLead[lang]}
             </p>
 
             <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-2">
-              <a
-                href={primaryWhatsAppHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-[#0E7C86] hover:bg-[#0A5C6B] text-white text-sm font-extrabold transition-colors pill-shadow text-center"
-              >
-                <MessageCircle className="w-4 h-4 shrink-0" />
-                <span>{service.ctaLabel[lang]}</span>
-                <ForwardIcon className="w-4 h-4 shrink-0" />
-              </a>
+              {service.isGovTender ? (
+                <a
+                  href="#tender-form"
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-[#0E7C86] hover:bg-[#0A5C6B] text-white text-sm font-extrabold transition-colors pill-shadow text-center"
+                >
+                  <Mail className="w-4 h-4 shrink-0" />
+                  <span>{isRtl ? 'أرسل كراسة الشروط' : 'Send tender documents'}</span>
+                  <ForwardIcon className="w-4 h-4 shrink-0" />
+                </a>
+              ) : (
+                <a
+                  href={primaryWhatsAppHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-[#0E7C86] hover:bg-[#0A5C6B] text-white text-sm font-extrabold transition-colors pill-shadow text-center"
+                >
+                  <MessageCircle className="w-4 h-4 shrink-0" />
+                  <span>{service.ctaLabel[lang]}</span>
+                  <ForwardIcon className="w-4 h-4 shrink-0" />
+                </a>
+              )}
 
               {service.isGovTender ? (
                 <a
-                  href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(
-                    isRtl ? 'كراسة شروط ومناقصة للتسعير الرسمي' : 'Formal Tender RFP Submittal'
-                  )}`}
+                  href={primaryWhatsAppHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-full bg-[#F4F6F9] hover:bg-[#E3F3F2] text-[#0B2D61] text-sm font-bold border border-[#E3E8EE] transition-colors"
                 >
-                  <Mail className="w-4 h-4 text-[#0E7C86] shrink-0" />
-                  <span className="font-latin text-xs sm:text-sm" dir="ltr">
-                    {CONTACT.email}
-                  </span>
+                  <MessageCircle className="w-4 h-4 text-[#0E7C86] shrink-0" />
+                  <span>{isRtl ? 'أو تواصل عبر واتساب' : 'Or contact us on WhatsApp'}</span>
                 </a>
               ) : (
                 <button
@@ -157,7 +167,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
 
           <div className="xl:col-span-6">
             <div className="rounded-[28px] xl:rounded-[36px] overflow-hidden border border-[#E3E8EE] card-shadow bg-[#F4F6F9]">
-              <img
+              <img loading="lazy" decoding="async"
                 src={service.image}
                 alt={service.title[lang]}
                 className="w-full h-full object-cover aspect-[16/10]"
@@ -166,6 +176,24 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
             </div>
           </div>
         </section>
+
+        {service.isGovTender && (
+          <section id="tender-form" className="scroll-mt-28 grid grid-cols-1 xl:grid-cols-12 gap-6 xl:gap-10 rounded-[28px] bg-[#F4F6F9] border border-[#E3E8EE] p-5 sm:p-8 xl:p-10">
+            <div className="xl:col-span-4 space-y-3">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#0B2D61] leading-tight text-balance">
+                {isRtl ? 'أرسل كراسة الشروط للدراسة والعرض الرسمي' : 'Send your tender documents for a formal offer'}
+              </h2>
+              <p className="text-base text-[#3D4654] leading-[1.8]">
+                {isRtl
+                  ? 'ارفع الكراسة والمواصفات. تصل مباشرة إلى بريدنا الرسمي ونرد في نفس اليوم.'
+                  : 'Upload the documents and specifications. They go straight to our official email and we reply the same day.'}
+              </p>
+            </div>
+            <div className="xl:col-span-8 rounded-2xl bg-white border border-[#E3E8EE] p-5 sm:p-6">
+              <TenderForm lang={lang} />
+            </div>
+          </section>
+        )}
 
         {/* 3 Key Highlights */}
         <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -178,7 +206,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
               <h2 className="text-lg font-extrabold text-[#0B2D61] leading-snug">
                 {h.title[lang]}
               </h2>
-              <p className="text-sm text-[#3D4654] leading-relaxed">{h.desc[lang]}</p>
+              <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed">{h.desc[lang]}</p>
             </div>
           ))}
         </section>
@@ -306,10 +334,10 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
                 </div>
                 <h3 className="text-xl font-black text-[#0B2D61]">
                   {isRtl
-                    ? 'الخيار الأول: زيارتك الشخصية لمصانع فوشان وقوانغجو'
+                    ? 'الخيار الأول: زيارتك الشخصية لمصانع فوشان وجوانزو'
                     : 'Option 1: In-Person Visit to Foshan & Guangzhou Factories'}
                 </h3>
-                <p className="text-sm text-[#3D4654] leading-relaxed">
+                <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed">
                   {isRtl
                     ? 'نرتّب خطاب الدعوة والاستقبال والمواصلات، ونرافقك بمختص عربي-صيني في أكبر مدن ومعارض مواد البناء والأثاث في فوشان لاختيار الخامات بيدك، ثم نتولى المتابعة والفحص والتجميع والشحن بعد عودتك.'
                     : 'We arrange invitation letters, pickup, and private transport—accompanying you through Foshan’s top building-materials and furniture factories so you choose finishes firsthand, while we execute QC and shipping after you fly home.'}
@@ -335,7 +363,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
                     ? 'الخيار الثاني: التوريد الكامل عن بُعد من مخططات AutoCAD / PDF'
                     : 'Option 2: 100% Remote Sourcing from Your AutoCAD / PDF Plans'}
                 </h3>
-                <p className="text-sm text-[#3D4654] leading-relaxed">
+                <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed">
                   {isRtl
                     ? 'أرسل مخططات فيلتك وجدول الكميات (BOQ) من مكتبك أو بيتك؛ نقوم بالبحث في فوشان، تصوير الخيارات بالفيديو عالي الدقة، شحن عيّنات الخامات إليك للاعتماد، ثم التصنيع والفحص والتجميع في حاوية واحدة.'
                     : 'Send your villa drawings and BOQ from home—we shortlist Foshan factories, send HD video walkthroughs and physical swatches for sign-off, then oversee production, QC, and single-container shipping.'}
@@ -392,7 +420,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
                 >
                   <span className="font-latin text-xs font-bold text-[#8ED1CE]">{item.code}</span>
                   <h3 className="text-base font-extrabold text-white">{item.title[lang]}</h3>
-                  <p className="text-sm text-white/78 leading-relaxed">{item.desc[lang]}</p>
+                  <p className="text-base sm:text-sm text-white/78 leading-relaxed">{item.desc[lang]}</p>
                 </div>
               ))}
             </div>
@@ -403,7 +431,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
         <section className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
           <div className="xl:col-span-7 space-y-5">
             <h2 className="text-2xl sm:text-3xl font-black text-[#0B2D61]">
-              {isRtl ? 'آلية العمل خطوة بخطوة في قوانغجو' : 'Step-by-Step Execution in Guangzhou'}
+              {isRtl ? 'آلية العمل خطوة بخطوة في جوانزو' : 'Step-by-Step Execution in Guangzhou'}
             </h2>
             <div className="space-y-3.5">
               {service.steps.map((step) => (
@@ -416,7 +444,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
                   </div>
                   <div className="space-y-1">
                     <h3 className="text-base font-extrabold text-[#0B2D61]">{step.title[lang]}</h3>
-                    <p className="text-sm text-[#3D4654] leading-relaxed">{step.desc[lang]}</p>
+                    <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed">{step.desc[lang]}</p>
                   </div>
                 </div>
               ))}
@@ -481,9 +509,9 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
                     ? 'صفقتك ومورّدوك محميون تلقائياً بميثاق NDA'
                     : 'Your Deal & Factories Stay Protected Under Default NDA'}
                 </h3>
-                <p className="text-sm text-white/78 leading-relaxed">
+                <p className="text-base sm:text-sm text-white/78 leading-relaxed">
                   {isRtl
-                    ? 'لا ننشر أسماء عملائنا ولا نشارك مصانعهم، وتتم جميع التحويلات عبر حساب الشركة الرسمي فقط مع تحقق مرئي مباشر من مكتب قوانغجو.'
+                    ? 'لا ننشر أسماء عملائنا ولا نشارك مصانعهم، وتتم جميع التحويلات عبر حساب الشركة الرسمي فقط مع تحقق مرئي مباشر من مكتب جوانزو.'
                     : 'We never disclose client identities or verified factories, route payments strictly through our corporate account, and welcome live Guangzhou video calls.'}
                 </p>
               </div>
@@ -503,7 +531,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
             {/* 1 Anonymized Case Dossier Internal Link */}
             <div className="lg:col-span-7 rounded-[26px] border border-[#E3E8EE] bg-[#F4F6F9] overflow-hidden grid grid-cols-1 sm:grid-cols-12">
               <div className="sm:col-span-5 h-48 sm:h-auto bg-[#0B2D61]">
-                <img
+                <img loading="lazy" decoding="async"
                   src={relatedDossier.image}
                   alt={relatedDossier.title[lang]}
                   className="w-full h-full object-cover"
@@ -521,7 +549,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
                   <h3 className="text-lg font-extrabold text-[#0B2D61]">
                     {relatedDossier.title[lang]}
                   </h3>
-                  <p className="text-sm text-[#3D4654] leading-relaxed">
+                  <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed">
                     {relatedDossier.summary[lang]}
                   </p>
                 </div>

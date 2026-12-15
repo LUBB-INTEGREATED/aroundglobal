@@ -75,7 +75,7 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
       num: '04',
       title: { ar: 'متابعة الإنتاج على أرض المصنع', en: 'On-Site Production Follow-Up' },
       desc: {
-        ar: 'نتابع مراحل التصنيع في فوشان وقوانغجو والمدن الصناعية لضمان الالتزام بالخامات ودرجات اللون والموعد المحدد دون مفاجآت.',
+        ar: 'نتابع مراحل التصنيع في فوشان وجوانزو والمدن الصناعية لضمان الالتزام بالخامات ودرجات اللون والموعد المحدد دون مفاجآت.',
         en: 'Our Guangzhou team tracks manufacturing milestones across Foshan and industrial hubs to catch material or shade deviations early.',
       },
       deliverable: {
@@ -99,7 +99,7 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
       num: '06',
       title: { ar: 'تجميع المستودع والشحن حتى مستودعك', en: 'Guangzhou Consolidation & Delivery' },
       desc: {
-        ar: 'نستقبل البضائع من عدة مصانع في مستودعنا المركزي بقوانغجو، نعيد تدعيم التغليف، نُشرف على تحميل الحاوية وختمها، ونتابع حتى وصولها إلى ميناء بلدك.',
+        ar: 'نستقبل البضائع من عدة مصانع في مستودعنا المركزي بجوانزو، نعيد تدعيم التغليف، نُشرف على تحميل الحاوية وختمها، ونتابع حتى وصولها إلى ميناء بلدك.',
         en: 'We consolidate multi-factory orders at our Guangzhou hub, reinforce export packing, supervise container sealing, and track transit through arrival.',
       },
       deliverable: {
@@ -146,7 +146,7 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
         en: 'Receive compliant, verified cargo at your destination port or warehouse',
       },
       weDo: {
-        ar: 'التجميع في مستودع قوانغجو، الإشراف على التحميل، والشحن البحري أو الجوي',
+        ar: 'التجميع في مستودع جوانزو، الإشراف على التحميل، والشحن البحري أو الجوي',
         en: 'Guangzhou hub consolidation, engineered container loading, and sea/air dispatch',
       },
     },
@@ -199,7 +199,7 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
             <div className="ch-pill">
               <span>
                 {isRtl
-                  ? 'منهجية العمل · 6 محطات محمية من قوانغجو'
+                  ? 'منهجية العمل · 6 محطات محمية من جوانزو'
                   : 'Execution Methodology · 6 Protected Guangzhou Stages'}
               </span>
             </div>
@@ -216,7 +216,7 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
                 </>
               )}
             </h1>
-            <p className="text-[15px] sm:text-base text-[#3D4654] leading-[1.8]">
+            <p className="text-base text-[#3D4654] leading-[1.8]">
               {isRtl
                 ? 'نعمل كمكتب مشترياتك الخاص على أرض الصين — خطوات موثّقة بمخرجات واضحة في كل محطة، مع حجز الرصيد النهائي حتى مطابقة البضاعة للعيّنة وإصدار الشهادات الجمركية قبل إبحار الحاوية.'
                 : 'We operate as your private purchasing office on the ground in China—every stage delivers verifiable evidence, holding final factory balances until field QC passes and certificates are issued.'}
@@ -246,9 +246,9 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
 
           <div className="xl:col-span-6">
             <div className="rounded-[28px] xl:rounded-[34px] overflow-hidden border border-[#E3E8EE] card-shadow bg-[#F4F6F9]">
-              <img
+              <img loading="lazy" decoding="async"
                 src={ASSETS.journeyPath}
-                alt={isRtl ? 'مسار العمل الميداني في قوانغجو' : 'Guangzhou protected import workflow'}
+                alt={isRtl ? 'مسار العمل الميداني في جوانزو' : 'Guangzhou protected import workflow'}
                 className="w-full h-full object-cover aspect-[16/10]"
                 referrerPolicy="no-referrer"
               />
@@ -281,7 +281,7 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
                     <FileCheck2 className="w-4 h-4 text-[#0E7C86]" />
                   </div>
                   <h3 className="text-lg font-extrabold text-[#0B2D61]">{st.title[lang]}</h3>
-                  <p className="text-sm text-[#3D4654] leading-relaxed">{st.desc[lang]}</p>
+                  <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed">{st.desc[lang]}</p>
                 </div>
                 <div className="rounded-xl bg-[#F4F6F9] border border-[#E3E8EE] px-3.5 py-2.5 text-xs font-bold text-[#0B2D61]">
                   <span className="text-[#0E7C86] me-1">{isRtl ? 'تستلم:' : 'Deliverable:'}</span>
@@ -297,10 +297,10 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
           <div className="space-y-2">
             <h2 className="text-2xl sm:text-3xl font-black text-[#0B2D61]">
               {isRtl
-                ? 'مصفوفة المسؤوليات: ماذا تفعل أنت مقابل ماذا يتولى مكتبنا في قوانغجو؟'
+                ? 'مصفوفة المسؤوليات: ماذا تفعل أنت مقابل ماذا يتولى مكتبنا في جوانزو؟'
                 : 'Responsibility Matrix: What You Do vs. What Around Global Handles'}
             </h2>
-            <p className="text-sm sm:text-base text-[#3D4654]">
+            <p className="text-base text-[#3D4654]">
               {isRtl
                 ? 'تركّز أنت على قرارات الشراء والمبيعات، ونتولى نحن التنفيذ الميداني الكامل داخل الصين.'
                 : 'You stay focused on commercial decisions and growth while our Guangzhou team manages every on-the-ground step.'}
@@ -317,7 +317,7 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
                   <span className="inline-block text-[11px] font-extrabold text-[#7A8699]">
                     {isRtl ? `الخطوة 0${idx + 1} · دورك أنت` : `Step 0${idx + 1} · Your Role`}
                   </span>
-                  <p className="text-sm font-bold text-[#0B2D61] leading-relaxed">
+                  <p className="text-base sm:text-sm font-bold text-[#0B2D61] leading-relaxed">
                     {row.youDo[lang]}
                   </p>
                 </div>
@@ -326,7 +326,7 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>{isRtl ? 'يتولاه فريق حول العالم في الصين' : 'Handled by Around Global in China'}</span>
                   </span>
-                  <p className="text-sm font-semibold text-[#3D4654] leading-relaxed">
+                  <p className="text-base sm:text-sm font-semibold text-[#3D4654] leading-relaxed">
                     {row.weDo[lang]}
                   </p>
                 </div>
@@ -347,7 +347,7 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
                 ? 'كيف نحتسب أتعاب المكتب بشفافية تامة؟'
                 : 'How We Structure Our Office Fees Transparently'}
             </h2>
-            <p className="text-sm sm:text-base text-white/82 leading-[1.85]">
+            <p className="text-base text-white/82 leading-[1.85]">
               {isRtl
                 ? 'لأن كل صفقة ومشروع له طبيعته (بضاعة جملة، تجهيز فيلا متعددة المصانع، تصنيع OEM، أو مناقصة حكومية)، لا ننشر قوائم أسعار عامة أو عمولات نمطية. بعد مراجعة طلبك، نقدم لك اتفاقية خدمة واضحة ومكتوبة تحدد الأتعاب بناءً على نطاق العمل المطلوب وحجم الإرسالية — مع التزام صارم بعدم أخذ أي عمولات خفية من المصانع، وحصر كافة المدفوعات في حساب الشركة البنكي الرسمي فقط.'
                 : 'Because every serious deal differs in complexity—wholesale replenishment, multi-factory villa containers, OEM production, or B2G tenders—we do not publish generic fee tables or minimums. Once we review your scope, you receive a clear written agreement aligned to deliverables and scale, with zero hidden factory commissions and all settlements strictly through our official corporate bank account.'}
@@ -393,7 +393,7 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? -1 : idx)}
                     aria-expanded={isOpen}
-                    className="w-full px-5 py-4 flex items-center justify-between gap-4 text-start font-extrabold text-sm sm:text-base text-[#0B2D61] cursor-pointer"
+                    className="w-full px-5 py-4 flex items-center justify-between gap-4 text-start font-extrabold text-base text-[#0B2D61] cursor-pointer"
                   >
                     <span>{item.q[lang]}</span>
                     <ChevronDown
@@ -438,7 +438,7 @@ export const WhoWeServePage: React.FC<TrustPageProps> = ({ lang, onNavigate, onO
         ar: [
           'فرز المصانع الأصلية عن الوسطاء وتأمين أسعار المصنع المباشرة',
           'فحص الجودة قطعةً بقطعة قبل إطلاق الرصيد النهائي',
-          'تجميع طلبات عدة مصانع في مستودع قوانغجو داخل حاوية واحدة',
+          'تجميع طلبات عدة مصانع في مستودع جوانزو داخل حاوية واحدة',
         ],
         en: [
           'Direct USCC-audited factories instead of layered trading middlemen',
@@ -458,7 +458,7 @@ export const WhoWeServePage: React.FC<TrustPageProps> = ({ lang, onNavigate, onO
       icon: Building2,
       title: { ar: 'المقاولون وأصحاب الفلل والمصمّمون', en: 'Contractors, Designers & Villa Owners' },
       subtitle: {
-        ar: 'توريد كافة مواد التشطيب والتأثيث من فوشان وقوانغجو في حاوية واحدة مفحوصة حسب مخططك الهندسي.',
+        ar: 'توريد كافة مواد التشطيب والتأثيث من فوشان وجوانزو في حاوية واحدة مفحوصة حسب مخططك الهندسي.',
         en: 'Sourcing complete villa finishing and furniture from Foshan & Guangzhou in one inspected container tailored to your AutoCAD/PDF plans.',
       },
       highlights: {
@@ -567,7 +567,7 @@ export const WhoWeServePage: React.FC<TrustPageProps> = ({ lang, onNavigate, onO
                 </>
               )}
             </h1>
-            <p className="text-[15px] sm:text-base text-[#3D4654] leading-[1.8]">
+            <p className="text-base text-[#3D4654] leading-[1.8]">
               {isRtl
                 ? 'سواء كنت تاجر جملة، مقاولاً يجهّز مشروعاً سكنياً، صاحب علامة تجارية خاصة OEM، أو مورّد مناقصات حكومية — نُخصّص لك آلية فحص وتعاقد وشحن تناسب طبيعة مشروعك بسرية كاملة.'
                 : 'Whether you are a wholesale distributor, villa contractor, private-label OEM founder, or B2G tender supplier—our Guangzhou team aligns factory audits, QC, certificates, and shipping to your exact model.'}
@@ -576,7 +576,7 @@ export const WhoWeServePage: React.FC<TrustPageProps> = ({ lang, onNavigate, onO
 
           <div className="xl:col-span-6">
             <div className="rounded-[28px] xl:rounded-[34px] overflow-hidden border border-[#E3E8EE] card-shadow bg-[#F4F6F9]">
-              <img
+              <img loading="lazy" decoding="async"
                 src={ASSETS.fourTracks}
                 alt={
                   isRtl
@@ -613,7 +613,7 @@ export const WhoWeServePage: React.FC<TrustPageProps> = ({ lang, onNavigate, onO
                   <h2 className="text-xl sm:text-2xl font-black text-[#0B2D61] leading-snug">
                     {p.title[lang]}
                   </h2>
-                  <p className="text-sm text-[#3D4654] leading-relaxed">{p.subtitle[lang]}</p>
+                  <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed">{p.subtitle[lang]}</p>
 
                   <ul className="space-y-2.5 pt-1">
                     {p.highlights[lang].map((item, idx) => (
@@ -685,7 +685,7 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
     {
       label: { ar: 'اسم المصنع الفعلي وعنوان خط الإنتاج', en: 'Verified Factory Name & Production Line' },
       lockedText: { ar: 'سري حصرياً للعميل', en: 'CONFIDENTIAL · CLIENT-EXCLUSIVE' },
-      unlockedPreview: { ar: 'مصنع موثّق في فوشان / قوانغجو', en: 'Audited Factory in Foshan / Guangzhou' },
+      unlockedPreview: { ar: 'مصنع موثّق في فوشان / جوانزو', en: 'Audited Factory in Foshan / Guangzhou' },
     },
     {
       label: { ar: 'أسعار الوحدة والقوالب والتصاميم الخاصة OEM', en: 'Unit Pricing, Molds & OEM Blueprints' },
@@ -721,9 +721,9 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
     },
     {
       icon: Video,
-      title: { ar: '4. تحقّق مرئي مباشر من مكتب قوانغجو', en: '4. Live Video Verification from Guangzhou' },
+      title: { ar: '4. تحقّق مرئي مباشر من مكتب جوانزو', en: '4. Live Video Verification from Guangzhou' },
       desc: {
-        ar: 'قبل أي التزام أو تحويل، يمكنك جدولة مكالمة فيديو مباشرة معنا من داخل مكتبنا أو مستودع التجميع في قوانغجو لتطمئن على وجودنا الميداني وفريقنا.',
+        ar: 'قبل أي التزام أو تحويل، يمكنك جدولة مكالمة فيديو مباشرة معنا من داخل مكتبنا أو مستودع التجميع في جوانزو لتطمئن على وجودنا الميداني وفريقنا.',
         en: 'Before any commitment or transfer, schedule a live video walkthrough of our Guangzhou office and consolidation warehouse to verify our on-ground team.',
       },
     },
@@ -746,7 +746,7 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
         en: 'How can I verify that payment instructions belong to your official corporate account?',
       },
       a: {
-        ar: 'تصدر بيانات التحويل حصراً على مطبوعات وفواتير الشركة الرسمية المطابقة لاسم شركة حول العالم للاستيراد والتصدير، ويمكن تأكيدها صوتياً ومرئياً مباشرة عبر مكالمة فيديو من مكتب قوانغجو.',
+        ar: 'تصدر بيانات التحويل حصراً على مطبوعات وفواتير الشركة الرسمية المطابقة لاسم شركة حول العالم للاستيراد والتصدير، ويمكن تأكيدها صوتياً ومرئياً مباشرة عبر مكالمة فيديو من مكتب جوانزو.',
         en: 'Bank coordinates are issued strictly on official Around Global corporate invoices matching our registered legal entity and can be confirmed live on video with our Guangzhou desk.',
       },
     },
@@ -759,11 +759,11 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
         className="pt-24 sm:pt-28 xl:pt-32 pb-16 sm:pb-20 text-white relative overflow-hidden"
         style={{ background: 'linear-gradient(180deg, #0B2D61 0%, #061938 100%)' }}
       >
-        <img
+        <img loading="lazy" decoding="async"
           src={ASSETS.markMint}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none select-none absolute -bottom-24 -end-24 w-[320px] h-[320px] object-contain opacity-[0.06]"
+          className="hidden sm:block pointer-events-none select-none absolute -bottom-24 -end-24 w-[320px] h-[320px] object-contain opacity-[0.06]"
           referrerPolicy="no-referrer"
         />
 
@@ -801,9 +801,9 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
                 )}
               </h1>
 
-              <p className="text-[15px] sm:text-base text-white/80 leading-[1.8]">
+              <p className="text-base text-white/80 leading-[1.8]">
                 {isRtl
-                  ? 'نعمل كمكتبك الخاص في قوانغجو لا كوسيط يبيع بيانات السوق: حماية كاملة لمورّديك وقوالبك، وتحويلات محصورة في حساب الشركة البنكي الرسمي فقط، مع تحقق مرئي مباشر قبل أي التزام.'
+                  ? 'نعمل كمكتبك الخاص في جوانزو لا كوسيط يبيع بيانات السوق: حماية كاملة لمورّديك وقوالبك، وتحويلات محصورة في حساب الشركة البنكي الرسمي فقط، مع تحقق مرئي مباشر قبل أي التزام.'
                   : 'We operate strictly as your private Guangzhou office—locking down your supplier identities and OEM molds, accepting payments only via our official corporate bank account, and offering live office video verification.'}
               </p>
 
@@ -857,7 +857,7 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
 
             <div className="xl:col-span-6">
               <div className="rounded-[28px] xl:rounded-[34px] overflow-hidden border border-white/15 shadow-2xl bg-[#061938]">
-                <img
+                <img loading="lazy" decoding="async"
                   src={ASSETS.securityVault}
                   alt={isRtl ? 'خزينة السرية والأمان المالي في حول العالم' : 'Around Global confidentiality and financial safety vault'}
                   className="w-full h-full object-cover aspect-[16/10]"
@@ -897,7 +897,7 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
                   <h3 className="text-lg sm:text-xl font-extrabold text-[#0B2D61]">
                     {pillar.title[lang]}
                   </h3>
-                  <p className="text-sm text-[#3D4654] leading-[1.8]">{pillar.desc[lang]}</p>
+                  <p className="text-base sm:text-sm text-[#3D4654] leading-[1.8]">{pillar.desc[lang]}</p>
                 </div>
               );
             })}
@@ -922,7 +922,7 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
                       type="button"
                       onClick={() => setOpenFaq(isOpen ? -1 : idx)}
                       aria-expanded={isOpen}
-                      className="w-full px-5 py-4 flex items-center justify-between gap-4 text-start font-extrabold text-sm sm:text-base text-[#0B2D61] cursor-pointer"
+                      className="w-full px-5 py-4 flex items-center justify-between gap-4 text-start font-extrabold text-base text-[#0B2D61] cursor-pointer"
                     >
                       <span>{item.q[lang]}</span>
                       <ChevronDown
@@ -944,9 +944,9 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
 
           <div className="lg:col-span-5 rounded-[26px] bg-[#E3F3F2] border border-[#8ED1CE] p-6 sm:p-7 space-y-4">
             <h3 className="text-lg font-black text-[#0B2D61]">
-              {isRtl ? 'اطلب مكالمة فيديو مباشرة من مكتب قوانغجو' : 'Book a Live Video Call from Guangzhou'}
+              {isRtl ? 'اطلب مكالمة فيديو مباشرة من مكتب جوانزو' : 'Book a Live Video Call from Guangzhou'}
             </h3>
-            <p className="text-sm text-[#3D4654] leading-relaxed">
+            <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed">
               {isRtl
                 ? 'تواصل معنا الآن لجدولة مكالمة مرئية من مكتبنا ومستودعنا أو لطلب توقيع اتفاقية سرية NDA قبل مشاركة تفاصيل صفقتك.'
                 : 'Message our desk to schedule a live office walkthrough or execute a formal NDA before sharing your product drawings.'}
@@ -956,7 +956,7 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
                 href={buildWhatsAppUrl({
                   lang,
                   notes: isRtl
-                    ? 'أرغب بجدولة مكالمة فيديو مباشرة من مكتب قوانغجو / توقيع NDA'
+                    ? 'أرغب بجدولة مكالمة فيديو مباشرة من مكتب جوانزو / توقيع NDA'
                     : 'Requesting a live Guangzhou office video verification / NDA',
                   source: 'confidentiality_page',
                 })}

@@ -98,16 +98,16 @@ export const IndustrialHubsPage: React.FC<TradeUtilityProps> = ({ lang, onNaviga
               )}
             </h1>
 
-            <p className="text-[15px] sm:text-base text-[#3D4654] leading-[1.78]">
+            <p className="text-base text-[#3D4654] leading-[1.78]">
               {isRtl
-                ? 'في الصين تتجمّع المصانع المتخصصة جغرافياً حسب المدينة — معرفة المدينة الصحيحة لمنتجك تختصر عليك الوسطاء وتمنحك السعر الحقيقي من المصنع مباشرة. استكشف أهم 8 مدن صناعية نغطيها ميدانياً من مكتبنا في قوانغجو.'
+                ? 'في الصين تتجمّع المصانع المتخصصة جغرافياً حسب المدينة — معرفة المدينة الصحيحة لمنتجك تختصر عليك الوسطاء وتمنحك السعر الحقيقي من المصنع مباشرة. استكشف أهم 8 مدن صناعية نغطيها ميدانياً من مكتبنا في جوانزو.'
                 : 'In China, specialized factories cluster by city. Sourcing from the right industrial hub cuts out trading middlemen and unlocks direct-factory pricing. Explore the 8 manufacturing hubs we audit directly from our Guangzhou headquarters.'}
             </p>
           </div>
 
           <div className="xl:col-span-5">
             <div className="rounded-[28px] overflow-hidden border border-[#E3E8EE] card-shadow bg-white">
-              <img
+              <img loading="lazy" decoding="async"
                 src={ASSETS.fourTracks}
                 alt={
                   isRtl
@@ -161,7 +161,7 @@ export const IndustrialHubsPage: React.FC<TradeUtilityProps> = ({ lang, onNaviga
                 </span>
               </div>
 
-              <p className="text-sm sm:text-base text-[#3D4654] leading-[1.8]">
+              <p className="text-base text-[#3D4654] leading-[1.8]">
                 {activeHub.specialty[lang]}
               </p>
 
@@ -213,7 +213,7 @@ export const IndustrialHubsPage: React.FC<TradeUtilityProps> = ({ lang, onNaviga
                   <p className="text-xs font-bold text-[#8ED1CE]">
                     {isRtl ? 'لمن تناسب هذه المدينة؟' : 'Best Suited For'}
                   </p>
-                  <p className="text-sm text-white/88 leading-relaxed">
+                  <p className="text-base sm:text-sm text-white/88 leading-relaxed">
                     {activeHub.bestFor[lang]}
                   </p>
                 </div>
@@ -244,7 +244,7 @@ export const IndustrialHubsPage: React.FC<TradeUtilityProps> = ({ lang, onNaviga
                 </a>
                 <p className="text-center text-[11px] text-white/65">
                   {isRtl
-                    ? 'زيارة ميدانية وتدقيق USCC وتجميع في مستودع قوانغجو'
+                    ? 'زيارة ميدانية وتدقيق USCC وتجميع في مستودع جوانزو'
                     : 'On-site USCC audit & consolidation at our Guangzhou hub'}
                 </p>
               </div>
@@ -543,7 +543,7 @@ export const ShippingCbmPage: React.FC<TradeUtilityProps> = ({ lang, onNavigate 
               <Ship className="w-3.5 h-3.5" />
               <span>
                 {isRtl
-                  ? 'حاسبة الحجم والحاوية + مؤشر الخطوط البحرية من قوانغجو'
+                  ? 'حاسبة الحجم والحاوية + مؤشر الخطوط البحرية من جوانزو'
                   : 'Multi-Carton CBM Calculator + Guangzhou Ocean Lanes Tracker'}
               </span>
             </div>
@@ -562,16 +562,16 @@ export const ShippingCbmPage: React.FC<TradeUtilityProps> = ({ lang, onNavigate 
               )}
             </h1>
 
-            <p className="text-[15px] sm:text-base text-[#3D4654] leading-[1.78]">
+            <p className="text-base text-[#3D4654] leading-[1.78]">
               {isRtl
-                ? 'أدخل أبعاد الكراتين بالسنتيمتر والوزن والكمية لحساب الحجم الفعلي (CBM) وتحديد ما إذا كانت شحنتك تحتاج شحناً جزئياً (LCL) أو حاوية 20ft أو 40ft HQ، مع متابعة أحدث أزمنة الإبحار من قوانغجو ونينغبو إلى موانئ الخليج واليمن والمغرب العربي.'
+                ? 'أدخل أبعاد الكراتين بالسنتيمتر والوزن والكمية لحساب الحجم الفعلي (CBM) وتحديد ما إذا كانت شحنتك تحتاج شحناً جزئياً (LCL) أو حاوية 20ft أو 40ft HQ، مع متابعة أحدث أزمنة الإبحار من جوانزو ونينغبو إلى موانئ الخليج واليمن والمغرب العربي.'
                 : 'Enter your carton dimensions (cm), gross weight, and quantities to compute exact CBM, air volumetric weight, and optimal container sizing (LCL vs. 20ft GP vs. 40ft HQ)—plus live Guangzhou-to-GCC & North Africa maritime lane timings.'}
             </p>
           </div>
 
           <div className="xl:col-span-5">
             <div className="rounded-[28px] overflow-hidden border border-[#E3E8EE] card-shadow bg-white">
-              <img
+              <img loading="lazy" decoding="async"
                 src={ASSETS.seaAirRoutes}
                 alt={
                   isRtl
@@ -776,7 +776,7 @@ export const ShippingCbmPage: React.FC<TradeUtilityProps> = ({ lang, onNavigate 
               <Box className="w-4 h-4 text-[#8ED1CE] shrink-0 mt-0.5" />
               <p className="text-xs text-white/82 leading-relaxed">
                 {isRtl
-                  ? 'قاعدة ذهبية من مستودعنا في قوانغجو: عند تجاوز حجم الشحنة 14 CBM يصبح حجز حاوية كاملة 20ft GP غالباً أوفر وأكثر أماناً من الشحن الجزئي LCL ويحميك من رسوم التفريغ المرتفعة في ميناء الوصول.'
+                  ? 'قاعدة ذهبية من مستودعنا في جوانزو: عند تجاوز حجم الشحنة 14 CBM يصبح حجز حاوية كاملة 20ft GP غالباً أوفر وأكثر أماناً من الشحن الجزئي LCL ويحميك من رسوم التفريغ المرتفعة في ميناء الوصول.'
                   : 'Guangzhou Hub Rule of Thumb: Once consolidated volume crosses ~14 CBM, booking a dedicated 20ft GP container is typically safer and more cost-effective than LCL destination deconsolidation fees.'}
               </p>
             </div>
@@ -904,10 +904,10 @@ export const ShippingCbmPage: React.FC<TradeUtilityProps> = ({ lang, onNavigate 
    6. CHINA BUSINESS TRIP & FIELD SUPPORT PLANNER (/tools/china-trip-planner)
    ============================================================================ */
 const TRIP_GOALS = [
-  { id: 'canton', ar: 'زيارة معرض كانتون (قوانغجو)', en: 'Canton Fair Visit (Guangzhou)' },
+  { id: 'canton', ar: 'زيارة معرض كانتون (جوانزو)', en: 'Canton Fair Visit (Guangzhou)' },
   { id: 'foshan-villa', ar: 'شراء مواد بناء وأثاث فيلا (فوشان)', en: 'Villa Materials & Furniture (Foshan)' },
   { id: 'factory-tour', ar: 'جولة فحص وتعاقد مصانع (قوانغدونغ)', en: 'Factory Audit & Sourcing Tour' },
-  { id: 'multi-city', ar: 'رحلة متعددة المدن (قوانغجو + إيوو / شينزين)', en: 'Multi-City Sourcing (GZ + Shenzhen/Yiwu)' },
+  { id: 'multi-city', ar: 'رحلة متعددة المدن (جوانزو + إيوو / شينزين)', en: 'Multi-City Sourcing (GZ + Shenzhen/Yiwu)' },
 ] as const;
 
 const TRIP_DURATIONS = [
@@ -922,13 +922,13 @@ const SUPPORT_MODULES = [
     icon: FileText,
     ar: 'خطاب دعوة تجارية رسمي لتأشيرة الصين',
     en: 'Official Business Invitation Letter for China Visa',
-    descAr: 'صادر من شركتنا المسجّلة في قوانغجو لتسهيل إجراءات التأشيرة.',
+    descAr: 'صادر من شركتنا المسجّلة في جوانزو لتسهيل إجراءات التأشيرة.',
     descEn: 'Issued by our registered Guangzhou company for smooth visa filing.',
   },
   {
     id: 'airport',
     icon: Plane,
-    ar: 'استقبال مطار قوانغجو باييون (CAN) والتوصيل للفندق',
+    ar: 'استقبال مطار جوانزو باييون (CAN) والتوصيل للفندق',
     en: 'Guangzhou Baiyun Airport (CAN) VIP Pickup',
     descAr: 'سائق ومندوب ينتظرك بالاسم فور الوصول بدون عناء المواصلات.',
     descEn: 'Meet-and-greet pickup directly at arrivals with zero language friction.',
@@ -936,7 +936,7 @@ const SUPPORT_MODULES = [
   {
     id: 'driver',
     icon: Car,
-    ar: 'سيارة خاصة مع سائق (قوانغجو ↔ فوشان ↔ غوجين)',
+    ar: 'سيارة خاصة مع سائق (جوانزو ↔ فوشان ↔ غوجين)',
     en: 'Private Car & Driver (Guangzhou ↔ Foshan ↔ Guzhen)',
     descAr: 'تنقل يومي مريح بين أسواق اللوفر والسيراميك والمصانع ومجمع باتشو.',
     descEn: 'Dedicated daily vehicle between Pazhou, Louvre, Foshan mills & factories.',
@@ -960,7 +960,7 @@ const SUPPORT_MODULES = [
   {
     id: 'samples',
     icon: Layers,
-    ar: 'تجميع العيّنات والكتالوجات في مستودعنا بقوانغجو',
+    ar: 'تجميع العيّنات والكتالوجات في مستودعنا بجوانزو',
     en: 'Sample & Catalog Consolidation at Our Guangzhou Hub',
     descAr: 'لا تحمل العيّنات الثقيلة في حقيبتك — نجمعها ونشحنها لك معاً.',
     descEn: 'Skip carrying heavy tile/hardware samples—we collect and ship them together.',
@@ -1002,11 +1002,11 @@ export const ChinaTripPlannerPage: React.FC<TradeUtilityProps> = ({ lang, onNavi
 
   const hotelZones = [
     {
-      zone: { ar: 'حي باتشو / هايتشو (قوانغجو)', en: 'Pazhou / Haizhu District (Guangzhou)' },
+      zone: { ar: 'حي باتشو / هايتشو (جوانزو)', en: 'Pazhou / Haizhu District (Guangzhou)' },
       best: { ar: 'الأقرب لمعرض كانتون ومعارض CIFF وCBD وGILE', en: 'Walkable to Canton Fair, CIFF, CBD & GILE halls' },
     },
     {
-      zone: { ar: 'حي تيانهي / يويشيو (وسط قوانغجو)', en: 'Tianhe / Yuexiu (Central Guangzhou)' },
+      zone: { ar: 'حي تيانهي / يويشيو (وسط جوانزو)', en: 'Tianhe / Yuexiu (Central Guangzhou)' },
       best: { ar: 'قريب من المطاعم العربية والحلال، أسواق الملابس، وسهل الوصول لباتشو', en: 'Best access to Halal dining, wholesale markets & metro to Pazhou' },
     },
     {
@@ -1034,7 +1034,7 @@ export const ChinaTripPlannerPage: React.FC<TradeUtilityProps> = ({ lang, onNavi
               <Plane className="w-3.5 h-3.5" />
               <span>
                 {isRtl
-                  ? 'خدمات رجال الأعمال والزيارات الميدانية · قوانغجو وفوشان'
+                  ? 'خدمات رجال الأعمال والزيارات الميدانية · جوانزو وفوشان'
                   : 'Executive Sourcing Trip Logistics · Guangzhou & Foshan'}
               </span>
             </div>
@@ -1053,20 +1053,20 @@ export const ChinaTripPlannerPage: React.FC<TradeUtilityProps> = ({ lang, onNavi
               )}
             </h1>
 
-            <p className="text-[15px] sm:text-base text-[#3D4654] leading-[1.78]">
+            <p className="text-base text-[#3D4654] leading-[1.78]">
               {isRtl
-                ? 'سواء كنت قادماً لمعرض كانتون، أو لتأثيث فيلتك من فوشان، أو لتفقد مصانعك في قوانغدونغ — اختر احتياجات رحلتك لنجهّز لك جدول الزيارات، السائق والسيارة الخاصة، والمترجم التجاري قبل وصولك إلى مطار قوانغجو.'
+                ? 'سواء كنت قادماً لمعرض كانتون، أو لتأثيث فيلتك من فوشان، أو لتفقد مصانعك في قوانغدونغ — اختر احتياجات رحلتك لنجهّز لك جدول الزيارات، السائق والسيارة الخاصة، والمترجم التجاري قبل وصولك إلى مطار جوانزو.'
                 : 'Whether you are flying in for the Canton Fair, furnishing a villa in Foshan, or auditing Guangdong factories—configure your visit modules below so our Guangzhou team arranges your invitation, private car, bilingual interpreter, and factory schedule before you land.'}
             </p>
           </div>
 
           <div className="xl:col-span-5">
             <div className="rounded-[28px] overflow-hidden border border-[#E3E8EE] card-shadow bg-white">
-              <img
+              <img loading="lazy" decoding="async"
                 src={ASSETS.guangzhouOffice}
                 alt={
                   isRtl
-                    ? 'مكتب حول العالم في قوانغجو واستقبال رحلات رجال الأعمال'
+                    ? 'مكتب حول العالم في جوانزو واستقبال رحلات رجال الأعمال'
                     : 'Around Global Guangzhou headquarters and business visitor reception'
                 }
                 className="w-full h-full object-cover aspect-[16/10]"
@@ -1240,7 +1240,7 @@ export const ChinaTripPlannerPage: React.FC<TradeUtilityProps> = ({ lang, onNavi
                   <MessageCircle className="w-5 h-5 shrink-0" />
                   <span>
                     {isRtl
-                      ? 'أرسل خطة رحلتك لمكتب قوانغجو عبر واتساب'
+                      ? 'أرسل خطة رحلتك لمكتب جوانزو عبر واتساب'
                       : 'Send Trip Plan to Guangzhou via WhatsApp'}
                   </span>
                   <ForwardIcon className="w-4 h-4 shrink-0" />

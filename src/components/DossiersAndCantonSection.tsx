@@ -22,15 +22,12 @@ export const DossiersAndCantonSection: React.FC<DossiersAndCantonSectionProps> =
       <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6">
-          <div className="max-w-[720px] space-y-3.5 sm:space-y-4">
-            <div className="ch-pill">
-              <span>{copy.pill}</span>
-            </div>
-            <h2 className="text-[28px] sm:text-4xl xl:text-[42px] font-black text-[#0B2D61] leading-[1.18] text-balance">
+          <div className="max-w-[720px] space-y-4">
+            <h2 className="section-title text-[#0B2D61]">
               {copy.h2Start}
               <span className="text-[#0E7C86]">{copy.h2Accent}</span>
             </h2>
-            <p className="text-[15px] sm:text-base text-[#3D4654] leading-relaxed">{copy.sub}</p>
+            <p className="section-lead text-[#3D4654]">{copy.sub}</p>
           </div>
 
           <button
@@ -60,7 +57,7 @@ export const DossiersAndCantonSection: React.FC<DossiersAndCantonSectionProps> =
                 <div>
                   {/* Documentary Visual Header */}
                   <div className="relative h-48 sm:h-52 overflow-hidden bg-[#0B2D61]">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={dossier.image}
                       alt={dossier.title[lang]}
                       className="w-full h-full object-cover"
@@ -87,7 +84,7 @@ export const DossiersAndCantonSection: React.FC<DossiersAndCantonSectionProps> =
                     <h3 className="text-lg sm:text-xl font-extrabold text-[#0B2D61] leading-snug">
                       {dossier.title[lang]}
                     </h3>
-                    <p className="text-sm text-[#3D4654] leading-relaxed">
+                    <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed">
                       {dossier.summary[lang]}
                     </p>
                   </div>
@@ -104,7 +101,7 @@ export const DossiersAndCantonSection: React.FC<DossiersAndCantonSectionProps> =
                         >
                           {m.value}
                         </p>
-                        <p className="text-[10.5px] sm:text-[11px] font-semibold text-[#7A8699] leading-tight">
+                        <p className="text-xs font-semibold text-[#7A8699] leading-tight">
                           {m.label[lang]}
                         </p>
                       </div>

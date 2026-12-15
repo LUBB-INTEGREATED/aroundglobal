@@ -50,7 +50,7 @@ export const ServicesHubPage: React.FC<ServicesHubPageProps> = ({
           <div className="ch-pill">
             <span>
               {isRtl
-                ? 'مركز الخدمات المتكامل · 9 خدمات متخصصة من قوانغجو'
+                ? 'مركز الخدمات المتكامل · 9 خدمات متخصصة من جوانزو'
                 : 'Complete Services Hub · 9 Specialized Guangzhou Services'}
             </span>
           </div>
@@ -119,7 +119,7 @@ export const ServicesHubPage: React.FC<ServicesHubPageProps> = ({
                   }}
                   className="block relative aspect-[16/10] bg-[#F4F6F9] overflow-hidden"
                 >
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={svc.image}
                     alt={svc.title[lang]}
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
@@ -149,7 +149,7 @@ export const ServicesHubPage: React.FC<ServicesHubPageProps> = ({
                     </a>
                   </h2>
 
-                  <p className="text-sm text-[#3D4654] leading-relaxed">{svc.subtitle[lang]}</p>
+                  <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed">{svc.subtitle[lang]}</p>
                 </div>
               </div>
 
@@ -184,9 +184,9 @@ export const ServicesHubPage: React.FC<ServicesHubPageProps> = ({
                   ? 'حاسبة جاهزية الشحنة والحاوية حتى مستودعك'
                   : 'Import & Container Readiness Planner'}
               </h2>
-              <p className="text-sm sm:text-base text-white/80 leading-relaxed">
+              <p className="text-base text-white/80 leading-relaxed">
                 {isRtl
-                  ? 'حدّد نوع مشروعك وحجم الشحنة وبلد الوصول لتحصل فوراً على نمط الشحن الأنسب، قائمة الشهادات الإلزامية، والجدول الزمني الواقعي من قوانغجو حتى مستودعك.'
+                  ? 'حدّد نوع مشروعك وحجم الشحنة وبلد الوصول لتحصل فوراً على نمط الشحن الأنسب، قائمة الشهادات الإلزامية، والجدول الزمني الواقعي من جوانزو حتى مستودعك.'
                   : 'Select your project type, container volume, and destination country to get your tailored shipping strategy, mandatory certificates checklist, and realistic phase timeline.'}
               </p>
             </div>

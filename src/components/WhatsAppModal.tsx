@@ -96,7 +96,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({
             <h3 id="wa-modal-title" className="text-xl sm:text-2xl font-extrabold leading-snug">
               {copy.title}
             </h3>
-            <p className="text-sm text-white/80 leading-relaxed">{copy.sub}</p>
+            <p className="text-base sm:text-sm text-white/80 leading-relaxed">{copy.sub}</p>
           </div>
           <button
             type="button"

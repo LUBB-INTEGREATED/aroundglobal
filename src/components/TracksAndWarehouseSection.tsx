@@ -30,17 +30,14 @@ export const TracksAndWarehouseSection: React.FC<TracksAndWarehouseSectionProps>
 
   return (
     <section id="chapter-06" className="py-16 sm:py-20 xl:py-28 bg-white">
-      <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-14">
+      <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
         {/* Section Header */}
-        <div className="max-w-[760px] space-y-3.5 sm:space-y-4">
-          <div className="ch-pill">
-            <span>{copy.pill}</span>
-          </div>
-          <h2 className="text-[28px] sm:text-4xl xl:text-[44px] font-black text-[#0B2D61] leading-[1.16] text-balance">
+        <div className="max-w-[760px] space-y-4">
+          <h2 className="section-title text-[#0B2D61]">
             {copy.h2Start}
             <span className="text-[#0E7C86]">{copy.h2Accent}</span>
           </h2>
-          <p className="text-[15px] sm:text-[17px] text-[#3D4654] leading-relaxed">{copy.sub}</p>
+          <p className="section-lead text-[#3D4654]">{copy.sub}</p>
         </div>
 
         {/* Chapter 06: 4 Interactive Persona Track Cards */}
@@ -62,7 +59,7 @@ export const TracksAndWarehouseSection: React.FC<TracksAndWarehouseSectionProps>
                   <h3 className="text-lg font-extrabold text-[#0B2D61] leading-snug">
                     {track.title}
                   </h3>
-                  <p className="text-sm text-[#3D4654] leading-relaxed">{track.desc}</p>
+                  <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed">{track.desc}</p>
                 </div>
 
                 <div className="pt-5 mt-4 border-t border-[#E3E8EE]">
@@ -91,7 +88,7 @@ export const TracksAndWarehouseSection: React.FC<TracksAndWarehouseSectionProps>
               <h3 className="text-2xl sm:text-3xl xl:text-[34px] font-black text-[#0B2D61] leading-[1.2] text-balance">
                 {copy.whTitle}
               </h3>
-              <p className="text-sm sm:text-base text-[#3D4654] leading-[1.75]">{copy.whDesc}</p>
+              <p className="text-base text-[#3D4654] leading-[1.75]">{copy.whDesc}</p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
@@ -119,11 +116,11 @@ export const TracksAndWarehouseSection: React.FC<TracksAndWarehouseSectionProps>
           </div>
 
           <div className="xl:col-span-6 relative aspect-[16/10] xl:aspect-auto xl:min-h-full bg-white">
-            <img
+            <img loading="lazy" decoding="async"
               src={ASSETS.warehouseHub}
               alt={
                 lang === 'ar'
-                  ? 'مجسم ثلاثي الأبعاد لمستودع التجميع المركزي لحول العالم في قوانغجو'
+                  ? 'مجسم ثلاثي الأبعاد لمستودع التجميع المركزي لحول العالم في جوانزو'
                   : '3D isometric cutaway of Around Global Guangzhou multi-factory consolidation warehouse'
               }
               className="w-full h-full object-cover"

@@ -50,7 +50,7 @@ export const GuidesHubPage: React.FC<GuidesHubPageProps> = ({
           <div className="ch-pill">
             <span>
               {isRtl
-                ? 'مركز المعرفة الميدانية · 8 أدلة عملية من قوانغجو'
+                ? 'مركز المعرفة الميدانية · 8 أدلة عملية من جوانزو'
                 : 'Field Intelligence SEO Hub · 8 Practical Guangzhou Guides'}
             </span>
           </div>
@@ -69,9 +69,9 @@ export const GuidesHubPage: React.FC<GuidesHubPageProps> = ({
             )}
           </h1>
 
-          <p className="text-[15px] sm:text-lg text-[#3D4654] leading-relaxed">
+          <p className="text-base sm:text-lg text-[#3D4654] leading-relaxed">
             {isRtl
-              ? 'خلاصة فحص وشحن أكثر من 370 حاوية منذ 2022 — أدلة عملية منظّمة بجداول مقارنة، وقوائم تحقق، وملاحظات حقيقية من أرض المصانع في فوشان وقوانغجو.'
+              ? 'خلاصة فحص وشحن أكثر من 370 حاوية منذ 2022 — أدلة عملية منظّمة بجداول مقارنة، وقوائم تحقق، وملاحظات حقيقية من أرض المصانع في فوشان وجوانزو.'
               : 'Distilled from 370+ inspected containers since 2022 — structured field guides featuring quick answers, comparison tables, checklists, and live Guangzhou notes.'}
           </p>
         </div>
@@ -115,7 +115,7 @@ export const GuidesHubPage: React.FC<GuidesHubPageProps> = ({
                   }}
                   className="block relative aspect-[16/10] bg-[#F4F6F9] overflow-hidden"
                 >
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={guide.image}
                     alt={guide.title[lang]}
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
@@ -146,7 +146,7 @@ export const GuidesHubPage: React.FC<GuidesHubPageProps> = ({
                     </a>
                   </h2>
 
-                  <p className="text-sm text-[#3D4654] leading-relaxed line-clamp-3">
+                  <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed line-clamp-3">
                     {guide.excerpt[lang]}
                   </p>
                 </div>
@@ -184,9 +184,9 @@ export const GuidesHubPage: React.FC<GuidesHubPageProps> = ({
                 ? 'استخرج خطة الشهادات ونمط الحاوية الأنسب لصفقتك في 60 ثانية'
                 : 'Map Your Mandatory Certificates & Container Plan in 60 Seconds'}
             </h2>
-            <p className="text-sm sm:text-base text-[#3D4654] leading-relaxed">
+            <p className="text-base text-[#3D4654] leading-relaxed">
               {isRtl
-                ? 'استخدم حاسبة جاهزية الاستيراد المجانية أو تواصل مباشرة مع مكتبنا في قوانغجو بسرية تامة — للصفقات والمشاريع الجادة.'
+                ? 'استخدم حاسبة جاهزية الاستيراد المجانية أو تواصل مباشرة مع مكتبنا في جوانزو بسرية تامة — للصفقات والمشاريع الجادة.'
                 : 'Run our free Import Readiness Calculator or message our Guangzhou purchasing office directly under default NDA.'}
             </p>
           </div>
@@ -212,7 +212,7 @@ export const GuidesHubPage: React.FC<GuidesHubPageProps> = ({
               className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white hover:bg-[#E3F3F2] text-[#0B2D61] border border-[#E3E8EE] text-sm font-bold transition-colors cursor-pointer"
             >
               <Lock className="w-4 h-4 text-[#0E7C86] shrink-0" />
-              <span>{isRtl ? 'تواصل مع مكتب قوانغجو' : 'Message Guangzhou Desk'}</span>
+              <span>{isRtl ? 'تواصل مع مكتب جوانزو' : 'Message Guangzhou Desk'}</span>
             </button>
           </div>
         </div>

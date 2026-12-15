@@ -61,7 +61,7 @@ export const TradeHubPage: React.FC<TradePageProps> = ({ lang, onNavigate, onOpe
         en: 'Canton Fair Verified Factory Finder',
       },
       summary: {
-        ar: 'تصفّح وابحث في فئات المصانع المباشرة ومصنّعي OEM عبر المراحل الثلاث لمعرض كانتون، ابنِ قائمة مرشّحة وصدّرها بصيغة CSV أو أرسلها لفريق قوانغجو للفحص والعيّنات.',
+        ar: 'تصفّح وابحث في فئات المصانع المباشرة ومصنّعي OEM عبر المراحل الثلاث لمعرض كانتون، ابنِ قائمة مرشّحة وصدّرها بصيغة CSV أو أرسلها لفريق جوانزو للفحص والعيّنات.',
         en: 'Filter vetted direct factories and OEM manufacturers across Phases 1–3, build a custom shortlist, export CSV, or dispatch directly to our Guangzhou audit team.',
       },
       meta: { ar: 'المراحل 1–3 · تصدير CSV · تدقيق USCC', en: 'Phases 1–3 · CSV Export · USCC Audit' },
@@ -76,7 +76,7 @@ export const TradeHubPage: React.FC<TradePageProps> = ({ lang, onNavigate, onOpe
         en: 'China Trade Shows Calendar & Chinese Taxi Addresses',
       },
       summary: {
-        ar: 'تقويم 14 معرضاً محورياً في قوانغجو وفوشان وشنغهاي وشينزين وإيوو ونينغبو مع المواعيد والقاعات وعنوان كل معرض بالصينية للنسخ بضغطة واحدة.',
+        ar: 'تقويم 14 معرضاً محورياً في جوانزو وفوشان وشنغهاي وشينزين وإيوو ونينغبو مع المواعيد والقاعات وعنوان كل معرض بالصينية للنسخ بضغطة واحدة.',
         en: '14 flagship trade fairs across Guangzhou, Foshan, Shanghai, Shenzhen, Yiwu & Ningbo with dates, halls, and 1-click copy Chinese taxi addresses.',
       },
       meta: { ar: '14 معرضاً · 6 مدن · عنوان 中文 للنسخ', en: '14 Fairs · 6 Cities · 1-Click 中文 Address' },
@@ -91,7 +91,7 @@ export const TradeHubPage: React.FC<TradePageProps> = ({ lang, onNavigate, onOpe
         en: 'China Industrial Hubs & Sourcing Sectors Map',
       },
       summary: {
-        ar: 'أين يُصنع منتجك فعلياً في الصين؟ دليل ميداني لأهم 8 مدن صناعية (فوشان، قوانغجو، شينزين، غوجين، شويتو، إيوو، نينغبو، شنغهاي) وأقرب ميناء ومعايير المطابقة.',
+        ar: 'أين يُصنع منتجك فعلياً في الصين؟ دليل ميداني لأهم 8 مدن صناعية (فوشان، جوانزو، شينزين، غوجين، شويتو، إيوو، نينغبو، شنغهاي) وأقرب ميناء ومعايير المطابقة.',
         en: 'Field map of China’s 8 core manufacturing clusters (Foshan, Guangzhou, Shenzhen, Guzhen, Shuitou, Yiwu, Ningbo, Shanghai), ports, and compliance standards.',
       },
       meta: { ar: '8 مدن صناعية · 6 قطاعات كبرى', en: '8 Manufacturing Hubs · 6 Core Sectors' },
@@ -136,10 +136,10 @@ export const TradeHubPage: React.FC<TradePageProps> = ({ lang, onNavigate, onOpe
         en: 'China Business Trip & Field Support Planner',
       },
       summary: {
-        ar: 'خطّط لزيارتك إلى قوانغجو وفوشان ومعرض كانتون: خطاب دعوة، استقبال مطار، سيارة خاصة مع سائق، مترجم تجاري/فني عربي صيني، وجدول جولات المصانع.',
+        ar: 'خطّط لزيارتك إلى جوانزو وفوشان ومعرض كانتون: خطاب دعوة، استقبال مطار، سيارة خاصة مع سائق، مترجم تجاري/فني عربي صيني، وجدول جولات المصانع.',
         en: 'Configure your Guangzhou, Foshan & Canton Fair business visit: invitation letter, airport pickup, private car + driver, bilingual interpreter, and factory tour.',
       },
-      meta: { ar: 'قوانغجو · فوشان · استقبال ومرافقة', en: 'Guangzhou · Foshan · Escort & Transport' },
+      meta: { ar: 'جوانزو · فوشان · استقبال ومرافقة', en: 'Guangzhou · Foshan · Escort & Transport' },
     },
   ];
 
@@ -178,16 +178,16 @@ export const TradeHubPage: React.FC<TradePageProps> = ({ lang, onNavigate, onOpe
               )}
             </h1>
 
-            <p className="text-[15px] sm:text-base text-[#3D4654] leading-[1.8] max-w-[650px]">
+            <p className="text-base text-[#3D4654] leading-[1.8] max-w-[650px]">
               {isRtl
-                ? 'كل ما يحتاجه التاجر والمقاول وصاحب المشروع قبل السفر أو تحويل ريال واحد: دليل مصانع ومعرض كانتون، تقويم المعارض الصينية بعناوين التاكسي الصينية، خريطة المدن الصناعية، حاسبة CBM، ومنظّم رحلتك إلى قوانغجو وفوشان.'
+                ? 'كل ما يحتاجه التاجر والمقاول وصاحب المشروع قبل السفر أو تحويل ريال واحد: دليل مصانع ومعرض كانتون، تقويم المعارض الصينية بعناوين التاكسي الصينية، خريطة المدن الصناعية، حاسبة CBM، ومنظّم رحلتك إلى جوانزو وفوشان.'
                 : 'Everything a serious Gulf or Arab importer needs before booking a flight or wiring a deposit: Canton Fair factory finder, China exhibitions calendar with Chinese taxi addresses, industrial city maps, CBM calculator, and Guangzhou/Foshan field trip planner.'}
             </p>
           </div>
 
           <div className="xl:col-span-5">
             <div className="rounded-[28px] xl:rounded-[34px] overflow-hidden border border-[#E3E8EE] card-shadow bg-white">
-              <img
+              <img loading="lazy" decoding="async"
                 src={ASSETS.gulfPortsHub}
                 alt={
                   isRtl
@@ -211,7 +211,7 @@ export const TradeHubPage: React.FC<TradePageProps> = ({ lang, onNavigate, onOpe
                 className="group rounded-[26px] bg-white border border-[#E3E8EE] card-shadow overflow-hidden flex flex-col transition-all duration-200 hover:border-[#0E7C86]/60 hover:-translate-y-0.5"
               >
                 <div className="relative aspect-[16/10] bg-[#F4F6F9] overflow-hidden border-b border-[#E3E8EE]">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={tool.image}
                     alt={tool.title[lang]}
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
@@ -237,7 +237,7 @@ export const TradeHubPage: React.FC<TradePageProps> = ({ lang, onNavigate, onOpe
                         {tool.title[lang]}
                       </a>
                     </h2>
-                    <p className="text-sm text-[#3D4654] leading-relaxed">{tool.summary[lang]}</p>
+                    <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed">{tool.summary[lang]}</p>
                   </div>
 
                   <a
@@ -265,7 +265,7 @@ export const TradeHubPage: React.FC<TradePageProps> = ({ lang, onNavigate, onOpe
           <div className="space-y-2 max-w-[680px]">
             <p className="text-xs font-bold text-[#8ED1CE]">
               {isRtl
-                ? 'فريق قوانغجو الميداني · تواصل مباشر بدون وسطاء'
+                ? 'فريق جوانزو الميداني · تواصل مباشر بدون وسطاء'
                 : 'Guangzhou Field Team · Direct Execution'}
             </p>
             <h2 className="text-xl sm:text-2xl font-black leading-snug">
@@ -273,9 +273,9 @@ export const TradeHubPage: React.FC<TradePageProps> = ({ lang, onNavigate, onOpe
                 ? 'هل تبحث عن مصنع محدّد أو عرض سعر لخط شحن أو شهادة مطابقة؟'
                 : 'Need a specific factory audit, freight quote, or conformity check?'}
             </h2>
-            <p className="text-sm text-white/80 leading-relaxed">
+            <p className="text-base sm:text-sm text-white/80 leading-relaxed">
               {isRtl
-                ? 'أرسل مواصفات منتجك أو قائمة المعرض لفريقنا في قوانغجو — جميع طلباتك ومورّديك محميون بميثاق سرية NDA افتراضياً.'
+                ? 'أرسل مواصفات منتجك أو قائمة المعرض لفريقنا في جوانزو — جميع طلباتك ومورّديك محميون بميثاق سرية NDA افتراضياً.'
                 : 'Send your product specs or exhibition target list to our Guangzhou desk — all inquiries and suppliers stay strictly confidential under NDA.'}
             </p>
           </div>
@@ -292,7 +292,7 @@ export const TradeHubPage: React.FC<TradePageProps> = ({ lang, onNavigate, onOpe
             className="w-full lg:w-auto min-h-[48px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#0E7C86] hover:bg-[#0A5C6B] text-white text-sm font-extrabold transition-colors cursor-pointer shrink-0"
           >
             <MessageCircle className="w-4 h-4 shrink-0" />
-            <span>{isRtl ? 'تواصل مع مكتب قوانغجو' : 'Message Guangzhou Desk'}</span>
+            <span>{isRtl ? 'تواصل مع مكتب جوانزو' : 'Message Guangzhou Desk'}</span>
             <ForwardIcon className="w-4 h-4 shrink-0" />
           </button>
         </div>
@@ -315,7 +315,7 @@ export const ChinaExhibitionsPage: React.FC<TradePageProps> = ({ lang, onNavigat
 
   const cityOptions = [
     { id: 'all', ar: 'كل المدن', en: 'All Cities' },
-    { id: 'guangzhou', ar: 'قوانغجو', en: 'Guangzhou' },
+    { id: 'guangzhou', ar: 'جوانزو', en: 'Guangzhou' },
     { id: 'foshan', ar: 'فوشان', en: 'Foshan' },
     { id: 'shanghai', ar: 'شنغهاي', en: 'Shanghai' },
     { id: 'shenzhen', ar: 'شينزين', en: 'Shenzhen' },
@@ -393,16 +393,16 @@ export const ChinaExhibitionsPage: React.FC<TradePageProps> = ({ lang, onNavigat
               )}
             </h1>
 
-            <p className="text-[15px] sm:text-base text-[#3D4654] leading-[1.78]">
+            <p className="text-base text-[#3D4654] leading-[1.78]">
               {isRtl
-                ? 'أهم 14 معرضاً تجارياً وصناعياً في قوانغجو وفوشان وشنغهاي وشينزين وإيوو ونينغبو مع مواعيدها الموسمية، عنوان كل معرض باللغة الصينية (中文) لتقديمه لسائق التاكسي أو تطبيق DiDi بضغطة واحدة، وخيار حجز مترجم ومرافق ميداني من فريقنا.'
+                ? 'أهم 14 معرضاً تجارياً وصناعياً في جوانزو وفوشان وشنغهاي وشينزين وإيوو ونينغبو مع مواعيدها الموسمية، عنوان كل معرض باللغة الصينية (中文) لتقديمه لسائق التاكسي أو تطبيق DiDi بضغطة واحدة، وخيار حجز مترجم ومرافق ميداني من فريقنا.'
                 : 'Explore 14 flagship trade shows across Guangzhou, Foshan, Shanghai, Shenzhen, Yiwu, and Ningbo—complete with dates, venues, 1-click copy Chinese taxi/DiDi addresses, and direct WhatsApp booking for our bilingual interpreters.'}
             </p>
           </div>
 
           <div className="xl:col-span-5">
             <div className="rounded-[28px] overflow-hidden border border-[#E3E8EE] card-shadow bg-white">
-              <img
+              <img loading="lazy" decoding="async"
                 src={ASSETS.cantonFair}
                 alt={
                   isRtl
@@ -482,7 +482,7 @@ export const ChinaExhibitionsPage: React.FC<TradePageProps> = ({ lang, onNavigat
 
         {/* Results Count */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm font-extrabold text-[#0B2D61]">
+          <p className="text-base sm:text-sm font-extrabold text-[#0B2D61]">
             {isRtl
               ? `عرض ${filteredExhibitions.length} من أصل ${CHINA_EXHIBITIONS.length} معرضاً تجارياً`
               : `Showing ${filteredExhibitions.length} of ${CHINA_EXHIBITIONS.length} China Trade Shows`}
@@ -562,7 +562,7 @@ export const ChinaExhibitionsPage: React.FC<TradePageProps> = ({ lang, onNavigat
                       <span>{ex.venue[lang]}</span>
                     </p>
 
-                    <p className="text-sm text-[#3D4654] leading-relaxed">
+                    <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed">
                       {ex.highlights[lang]}
                     </p>
 
@@ -574,7 +574,7 @@ export const ChinaExhibitionsPage: React.FC<TradePageProps> = ({ lang, onNavigat
                             ? 'عنوان المعرض بالصينية (للتاكسـي / تطبيق DiDi)'
                             : 'Chinese Taxi / DiDi Address (中文地址)'}
                         </p>
-                        <p className="text-sm font-bold text-[#0B2D61] break-words" dir="ltr">
+                        <p className="text-base sm:text-sm font-bold text-[#0B2D61] break-words" dir="ltr">
                           {ex.chineseAddress}
                         </p>
                       </div>
@@ -759,7 +759,7 @@ export const CantonDirectoryPage: React.FC<TradePageProps> = ({ lang, onNavigate
   const cityFilters = [
     { id: 'all', ar: 'كل المدن', en: 'All Cities' },
     { id: 'foshan', ar: 'فوشان', en: 'Foshan' },
-    { id: 'guangzhou', ar: 'قوانغجو', en: 'Guangzhou' },
+    { id: 'guangzhou', ar: 'جوانزو', en: 'Guangzhou' },
     { id: 'shenzhen', ar: 'شينزين', en: 'Shenzhen' },
     { id: 'zhongshan', ar: 'تشونغشان', en: 'Zhongshan' },
     { id: 'ningbo', ar: 'نينغبو', en: 'Ningbo' },
@@ -805,9 +805,9 @@ export const CantonDirectoryPage: React.FC<TradePageProps> = ({ lang, onNavigate
               )}
             </h1>
 
-            <p className="text-[15px] sm:text-base text-[#3D4654] leading-[1.78]">
+            <p className="text-base text-[#3D4654] leading-[1.78]">
               {isRtl
-                ? 'فرز فوري لقاعات وفئات المصانع المباشرة ومصنّعي العلامات الخاصة (OEM) عبر المراحل الثلاث لمعرض كانتون. أضف الفئات التي تهمّك إلى قائمتك المرشّحة، صدّرها بصيغة CSV، أو أرسلها لفريق قوانغجو لفحص السجل التجاري الصيني (USCC) وجلب العيّنات.'
+                ? 'فرز فوري لقاعات وفئات المصانع المباشرة ومصنّعي العلامات الخاصة (OEM) عبر المراحل الثلاث لمعرض كانتون. أضف الفئات التي تهمّك إلى قائمتك المرشّحة، صدّرها بصيغة CSV، أو أرسلها لفريق جوانزو لفحص السجل التجاري الصيني (USCC) وجلب العيّنات.'
                 : 'Search curated direct-factory and OEM categories across Phases 1, 2, and 3 of the Canton Fair. Build your target shortlist, download CSV, or send it to our Guangzhou team for USCC license checks, factory visits, and sample consolidation.'}
             </p>
           </div>
@@ -821,7 +821,7 @@ export const CantonDirectoryPage: React.FC<TradePageProps> = ({ lang, onNavigate
                   {isRtl ? 'لماذا نعرض أكواداً مشفّرة بدون أسماء عملائنا؟' : 'Why NDA-Safe Factory Codes?'}
                 </span>
               </div>
-              <p className="text-sm text-white/85 leading-relaxed">
+              <p className="text-base sm:text-sm text-white/85 leading-relaxed">
                 {isRtl
                   ? 'نحمي خصوصية عملائنا ومورّديهم بميثاق NDA صارم؛ لذلك نعرض التخصص والقاعة والشهادات والمدينة الصناعية بكود مرجعي، وعند إرسال قائمتك المرشّحة نكشف لك ملفات المصانع المناسبة لصفقتك تحديداً مع التحقق الميداني.'
                   : 'We never expose our clients’ proprietary supplier lists publicly. Select the NDA-safe factory profiles matching your project, and our Guangzhou desk will match, verify USCC licenses, and arrange direct quotes exclusively for you.'}
@@ -952,7 +952,7 @@ export const CantonDirectoryPage: React.FC<TradePageProps> = ({ lang, onNavigate
             <span className="font-latin text-xs font-black px-3 py-1 rounded-full bg-[#0E7C86] text-white tabular-nums">
               {shortlistIds.length}
             </span>
-            <p className="text-sm font-bold">
+            <p className="text-base sm:text-sm font-bold">
               {shortlistIds.length > 0
                 ? isRtl
                   ? `قائمتك المرشّحة جاهزة (${shortlistIds.length} فئات مصانع محدّدة)`
@@ -999,7 +999,7 @@ export const CantonDirectoryPage: React.FC<TradePageProps> = ({ lang, onNavigate
             >
               <MessageCircle className="w-4 h-4 shrink-0" />
               <span>
-                {isRtl ? 'أرسل القائمة لفريق قوانغجو' : 'Send Shortlist to Guangzhou'}
+                {isRtl ? 'أرسل القائمة لفريق جوانزو' : 'Send Shortlist to Guangzhou'}
               </span>
             </a>
           </div>
@@ -1055,7 +1055,7 @@ export const CantonDirectoryPage: React.FC<TradePageProps> = ({ lang, onNavigate
                     </p>
                   </div>
 
-                  <p className="text-sm font-semibold text-[#0B2D61] leading-relaxed">
+                  <p className="text-base sm:text-sm font-semibold text-[#0B2D61] leading-relaxed">
                     {entry.specialty[lang]}
                   </p>
 

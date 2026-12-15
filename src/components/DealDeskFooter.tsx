@@ -60,27 +60,23 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
           }}
         >
           {/* Decorative Mint Mark */}
-          <img
+          <img loading="lazy" decoding="async"
             src={ASSETS.markMint}
             alt=""
             aria-hidden="true"
-            className="pointer-events-none select-none absolute -bottom-16 -start-16 w-[240px] sm:w-[300px] h-[240px] sm:h-[300px] object-contain opacity-[0.06]"
+            className="hidden sm:block pointer-events-none select-none absolute -bottom-16 -start-16 w-[240px] sm:w-[300px] h-[240px] sm:h-[300px] object-contain opacity-[0.06]"
             referrerPolicy="no-referrer"
           />
 
           <div className="relative z-10 grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-10 items-center">
             {/* Interactive Project Chip Selector */}
             <div className="xl:col-span-7 space-y-5 sm:space-y-6 min-w-0">
-              <div className="ch-pill-dark">
-                <span>{c14.eyebrow}</span>
-              </div>
-
-              <h2 className="text-[28px] sm:text-4xl xl:text-[42px] font-black leading-[1.18] text-balance">
+              <h2 className="section-title">
                 {c14.h2Start}
                 <span className="text-[#8ED1CE]">{c14.h2Accent}</span>
               </h2>
 
-              <p className="text-sm sm:text-base text-white/80 leading-relaxed max-w-[600px]">
+              <p className="section-lead text-white/80 max-w-[600px]">
                 {c14.sub}
               </p>
 
@@ -120,7 +116,7 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
                         key={d.id}
                         type="button"
                         onClick={() => setSelectedDestId(d.id)}
-                        className={`px-3 sm:px-3.5 py-2 rounded-full text-[11.5px] sm:text-xs font-bold transition-colors cursor-pointer border text-start ${
+                        className={`px-3 sm:px-3.5 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer border text-start ${
                           active
                             ? 'bg-white text-[#0B2D61] border-white'
                             : 'bg-white/6 text-white/80 border-white/15 hover:bg-white/12'
@@ -139,7 +135,7 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 sm:gap-3 px-5 sm:px-7 py-4 rounded-full bg-[#0E7C86] hover:bg-[#0A5C6B] text-white text-sm sm:text-base font-extrabold transition-all duration-150 shadow-lg hover:scale-[1.01] text-center"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 sm:gap-3 px-5 sm:px-7 py-4 rounded-full bg-[#0E7C86] hover:bg-[#0A5C6B] text-white text-base font-extrabold transition-all duration-150 shadow-lg hover:scale-[1.01] text-center"
                 >
                   <MessageCircle className="w-5 h-5 shrink-0" />
                   <span>{c14.cta}</span>
@@ -167,10 +163,10 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
                       <Phone className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-[11px] text-white/65">
+                      <p className="text-xs text-white/65">
                         {lang === 'ar' ? 'واتساب · هاتف · وي شات' : 'WhatsApp · Phone · WeChat'}
                       </p>
-                      <p className="font-latin text-sm sm:text-base font-bold" dir="ltr">
+                      <p className="font-latin text-base font-bold" dir="ltr">
                         {CONTACT.phoneDisplay}
                       </p>
                     </div>
@@ -184,7 +180,7 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
                       <Mail className="w-4 h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[11px] text-white/65">
+                      <p className="text-xs text-white/65">
                         {lang === 'ar' ? 'البريد الرسمي' : 'Official Email'}
                       </p>
                       <p className="font-latin text-xs sm:text-sm font-semibold break-all sm:break-normal" dir="ltr">
@@ -198,12 +194,12 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
                       <MapPin className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-[11px] text-white/65">
+                      <p className="text-xs text-white/65">
                         {lang === 'ar' ? 'المقر والمستودع المركزي' : 'Office & Consolidation Hub'}
                       </p>
                       <p className="text-xs sm:text-sm font-bold">
                         {lang === 'ar'
-                          ? 'قوانغجو، الصين · Guangzhou, China'
+                          ? 'جوانزو، الصين · Guangzhou, China'
                           : 'Guangzhou, China (Canton Fair District)'}
                       </p>
                     </div>
@@ -220,9 +216,9 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
       {/* Final 4-Column Midnight SEO Footer (#061938) */}
       <footer className="bg-[#061938] border-t border-white/10">
         <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10 sm:space-y-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10">
+          <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-9 sm:gap-10">
             {/* Col 1: Brand & Safety Seal */}
-            <div className="lg:col-span-4 space-y-4">
+            <div className="col-span-2 lg:col-span-4 space-y-4">
               <a
                 href={lang === 'en' ? '/en' : '/'}
                 onClick={(e) => {
@@ -231,13 +227,13 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
                 }}
                 className="inline-flex items-center gap-3"
               >
-                <img
+                <img loading="lazy" decoding="async"
                   src={ASSETS.markWhite}
                   alt="Around Global Mark"
                   className="h-8 sm:h-9 w-auto object-contain"
                   referrerPolicy="no-referrer"
                 />
-                <img
+                <img loading="lazy" decoding="async"
                   src={ASSETS.wordmarkWhite}
                   alt="Around Global"
                   className="h-6 sm:h-7 w-auto object-contain"
@@ -245,7 +241,7 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
                 />
               </a>
 
-              <p className="text-sm font-bold text-[#8ED1CE] leading-relaxed">
+              <p className="text-base sm:text-sm font-bold text-[#8ED1CE] leading-relaxed">
                 {isRtl
                   ? 'مكتب مشترياتك الخاص في الصين — صفقتك ومورّدوك سرّ بيننا'
                   : 'Your Private Purchasing Office in China — Your Deal & Suppliers Stay Strictly Between Us'}
@@ -256,7 +252,7 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
                   <MapPin className="w-3.5 h-3.5 text-[#8ED1CE] shrink-0" />
                   <span>
                     {isRtl
-                      ? 'المقر الرئيسي: قوانغجو، الصين (منذ 2022)'
+                      ? 'المقر الرئيسي: جوانزو، الصين (منذ 2022)'
                       : 'Headquarters: Guangzhou, China (Est. 2022)'}
                   </span>
                 </p>
@@ -298,7 +294,7 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
               <h3 className="text-sm font-extrabold text-white">
                 {isRtl ? 'الخدمات' : 'Services'}
               </h3>
-              <ul className="space-y-2 text-[13px] text-white/72">
+              <ul className="space-y-2 text-[13px] leading-snug text-white/72">
                 <li>
                   <a
                     href={lang === 'en' ? '/en/services' : '/services'}
@@ -337,7 +333,7 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
               <h3 className="text-sm font-extrabold text-white">
                 {isRtl ? 'الأسواق وأدوات التاجر' : 'Markets & Trade Tools'}
               </h3>
-              <ul className="space-y-2 text-[13px] text-white/72">
+              <ul className="space-y-2 text-[13px] leading-snug text-white/72">
                 {MARKETS_PAGES.map((m) => (
                   <li key={m.slug}>
                     <a
@@ -413,7 +409,7 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
             </div>
 
             {/* Col 4: Company & Guides */}
-            <div className="lg:col-span-2 space-y-3">
+            <div className="col-span-2 sm:col-span-1 lg:col-span-2 space-y-3">
               <h3 className="text-sm font-extrabold text-white">
                 {isRtl ? 'عن حول العالم' : 'About Around Global'}
               </h3>
@@ -447,7 +443,7 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
           {/* Bottom Bar: Copyright + AR/EN Switch + Crawl Endpoints */}
           <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60 text-center sm:text-start">
             <p className="font-latin" dir="ltr">
-              Copyright © 2026 Around Global Import &amp; Export
+              Copyright © 2026 Around Global Trading Co.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">

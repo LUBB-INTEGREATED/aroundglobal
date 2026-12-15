@@ -46,7 +46,7 @@ export const MARKETS_PAGES: MarketPageData[] = [
       en: 'From Chinese Factories to Saudi Arabian Ports — With SABER Issued Pre-Sailing',
     },
     heroLead: {
-      ar: 'نخدم تجّار الجملة، أصحاب الفلل، المقاولين، ومورّدي المشاريع في الرياض وجدة والدمام والمنطقة الشرقية. فريقنا في قوانغجو يجهّز شهادات سابر (PCoC & SCoC) وSASO وG-Mark وSFDA قبل تحميل الحاوية لضمان فسح جمركي سلس بلا أرضيات أو تأخير.',
+      ar: 'نخدم تجّار الجملة، أصحاب الفلل، المقاولين، ومورّدي المشاريع في الرياض وجدة والدمام والمنطقة الشرقية. فريقنا في جوانزو يجهّز شهادات سابر (PCoC & SCoC) وSASO وG-Mark وSFDA قبل تحميل الحاوية لضمان فسح جمركي سلس بلا أرضيات أو تأخير.',
       en: 'We serve wholesale traders, villa owners, contractors, and institutional suppliers across Riyadh, Jeddah, and Dammam. Our Guangzhou desk issues SABER (PCoC & SCoC), SASO, G-Mark, and SFDA approvals before loading so your container clears Saudi customs without demurrage.',
     },
     seoTitle: {
@@ -54,7 +54,7 @@ export const MARKETS_PAGES: MarketPageData[] = [
       en: 'Import & Shipping from China to Saudi Arabia (SABER / SASO) | Around Global',
     },
     seoDesc: {
-      ar: 'مكتب مشترياتك في قوانغجو للشحن إلى ميناء جدة والدمام والميناء الجاف بالرياض مع إصدار شهادات سابر PCoC وSCoC وSASO وG-Mark وSFDA قبل الإبحار.',
+      ar: 'مكتب مشترياتك في جوانزو للشحن إلى ميناء جدة والدمام والميناء الجاف بالرياض مع إصدار شهادات سابر PCoC وSCoC وSASO وG-Mark وSFDA قبل الإبحار.',
       en: 'Guangzhou purchasing office shipping to Jeddah, Dammam & Riyadh Dry Port with pre-sailing SABER (PCoC & SCoC), SASO, G-Mark, SFDA & Certificate of Origin.',
     },
     primaryImage: ASSETS.seaAirRoutes,
@@ -101,13 +101,13 @@ export const MARKETS_PAGES: MarketPageData[] = [
     shippingModes: [
       {
         mode: 'FCL 20ft / 40ft HQ',
-        title: { ar: 'حاويات كاملة من قوانغجو', en: 'Full Container Load from Guangzhou' },
+        title: { ar: 'حاويات كاملة من جوانزو', en: 'Full Container Load from Guangzhou' },
         desc: { ar: 'مثالية لتجّار الجملة ومواد بناء وتأثيث الفلل والمشاريع الكبرى.', en: 'Ideal for wholesale replenishment, full villa furnishing & project BOQs.' },
       },
       {
         mode: 'LCL',
         title: { ar: 'تجميع وشحن جزئي أسبوعي', en: 'Weekly Consolidated LCL' },
-        desc: { ar: 'تجميع عدة مصانع في مستودعنا بقوانغجو وشحنها بحجمها الفعلي بأمان.', en: 'Multi-factory consolidation at our Guangzhou hub for smaller shipments.' },
+        desc: { ar: 'تجميع عدة مصانع في مستودعنا بجوانزو وشحنها بحجمها الفعلي بأمان.', en: 'Multi-factory consolidation at our Guangzhou hub for smaller shipments.' },
       },
       {
         mode: 'Air / DDP',
@@ -142,11 +142,11 @@ export const MARKETS_PAGES: MarketPageData[] = [
     title: { ar: 'الاستيراد والشحن من الصين إلى الإمارات', en: 'Importing & Shipping from China to the UAE' },
     shortName: { ar: 'الإمارات', en: 'UAE' },
     heroTitle: {
-      ar: 'خط توريد وتجميع مباشر من قوانغجو إلى جبل علي وخليفة ومطارات دبي والشارقة',
+      ar: 'خط توريد وتجميع مباشر من جوانزو إلى جبل علي وخليفة ومطارات دبي والشارقة',
       en: 'Direct Guangzhou Sourcing & Consolidation into Jebel Ali, Khalifa Port & Dubai/Sharjah Air',
     },
     heroLead: {
-      ar: 'سواء كنت تستورد لتجارة الجملة في دبي، أو لمشروع فيلا وتشطيب في أبوظبي والشارقة، أو لإعادة التصدير عبر المنطقة الحرة، يدير مكتبنا في قوانغجو تجميع المصانع، فحص الجودة، وشهادات ECAS وEQM وG-Mark لتصل حاويتك جاهزة للفسح السريع.',
+      ar: 'سواء كنت تستورد لتجارة الجملة في دبي، أو لمشروع فيلا وتشطيب في أبوظبي والشارقة، أو لإعادة التصدير عبر المنطقة الحرة، يدير مكتبنا في جوانزو تجميع المصانع، فحص الجودة، وشهادات ECAS وEQM وG-Mark لتصل حاويتك جاهزة للفسح السريع.',
       en: 'Whether importing for Dubai wholesale trade, Abu Dhabi villa projects, or Jebel Ali free-zone re-export, our Guangzhou office manages multi-factory consolidation, field QC, and ECAS / EQM / G-Mark conformity for fast port clearance.',
     },
     seoTitle: {
@@ -154,7 +154,7 @@ export const MARKETS_PAGES: MarketPageData[] = [
       en: 'Import & Shipping from China to UAE (Jebel Ali & Dubai) | Around Global',
     },
     seoDesc: {
-      ar: 'تجميع وشحن من قوانغجو إلى ميناء جبل علي وخليفة ومطارات دبي والشارقة مع شهادات ECAS وEQM وG-Mark وفحص الجودة قبل الشحن.',
+      ar: 'تجميع وشحن من جوانزو إلى ميناء جبل علي وخليفة ومطارات دبي والشارقة مع شهادات ECAS وEQM وG-Mark وفحص الجودة قبل الشحن.',
       en: 'Guangzhou consolidation & shipping to Jebel Ali, Khalifa Port & Dubai/Sharjah Air Cargo with ECAS, EQM, G-Mark & pre-shipment field QC.',
     },
     primaryImage: ASSETS.gulfPortsHub,
@@ -163,7 +163,7 @@ export const MARKETS_PAGES: MarketPageData[] = [
       {
         name: { ar: 'ميناء جبل علي (دبي)', en: 'Jebel Ali Port (Dubai)' },
         type: { ar: 'بحري · مركز إقليمي ومنطقة حرة', en: 'Ocean · Regional Hub & Free Zone' },
-        note: { ar: 'أسرع حركة حاويات منتظمة من قوانغجو لتجارة الجملة وإعادة التصدير.', en: 'High-frequency Guangzhou sailings for wholesale distribution & re-export.' },
+        note: { ar: 'أسرع حركة حاويات منتظمة من جوانزو لتجارة الجملة وإعادة التصدير.', en: 'High-frequency Guangzhou sailings for wholesale distribution & re-export.' },
       },
       {
         name: { ar: 'ميناء خليفة (أبوظبي)', en: 'Khalifa Port (Abu Dhabi)' },
@@ -202,7 +202,7 @@ export const MARKETS_PAGES: MarketPageData[] = [
       {
         mode: 'FCL 20ft / 40ft HQ',
         title: { ar: 'حاويات مباشرة إلى جبل علي وخليفة', en: 'Direct FCL to Jebel Ali & Khalifa' },
-        desc: { ar: 'تجميع حتى 10 مصانع في مستودعنا بقوانغجو وشحنها في حاوية واحدة محكمة.', en: 'Consolidate up to 10 Chinese factories into one inspected container.' },
+        desc: { ar: 'تجميع حتى 10 مصانع في مستودعنا بجوانزو وشحنها في حاوية واحدة محكمة.', en: 'Consolidate up to 10 Chinese factories into one inspected container.' },
       },
       {
         mode: 'LCL',
@@ -242,11 +242,11 @@ export const MARKETS_PAGES: MarketPageData[] = [
     title: { ar: 'الاستيراد والشحن من الصين إلى اليمن', en: 'Importing & Shipping from China to Yemen' },
     shortName: { ar: 'اليمن', en: 'Yemen' },
     heroTitle: {
-      ar: 'شريكك الموثوق في قوانغجو لتجميع وفحص وشحن حاوياتك إلى عدن والحديدة والمكلا',
+      ar: 'شريكك الموثوق في جوانزو لتجميع وفحص وشحن حاوياتك إلى عدن والحديدة والمكلا',
       en: 'Your Trusted Guangzhou Partner for Verified Container Shipping to Aden, Hodeidah & Mukalla',
     },
     heroLead: {
-      ar: 'نُدرك تماماً حساسية خطوط الملاحة وتدقيق المستندات وقيمة كل حاوية تصل إلى الموانئ اليمنية. يتولى مكتبنا في قوانغجو التحقق من المصانع الحقيقية، الفحص الميداني قطعةً بقطعة قبل أي دفعة نهائية، تجميع البضائع بأمان، واختيار خطوط ملاحية منتظمة مع مستندات دقيقة ومعتمدة.',
+      ar: 'نُدرك تماماً حساسية خطوط الملاحة وتدقيق المستندات وقيمة كل حاوية تصل إلى الموانئ اليمنية. يتولى مكتبنا في جوانزو التحقق من المصانع الحقيقية، الفحص الميداني قطعةً بقطعة قبل أي دفعة نهائية، تجميع البضائع بأمان، واختيار خطوط ملاحية منتظمة مع مستندات دقيقة ومعتمدة.',
       en: 'We deeply understand maritime line reliability, strict documentation, and the capital protected inside every container headed to Yemeni ports. Our Guangzhou team verifies direct factories, runs piece-by-piece QC before final payment, consolidates cargo safely, and books dependable carriers.',
     },
     seoTitle: {
@@ -254,7 +254,7 @@ export const MARKETS_PAGES: MarketPageData[] = [
       en: 'Import & Shipping from China to Yemen (Aden, Hodeidah, Mukalla) | Around Global',
     },
     seoDesc: {
-      ar: 'تجميع وفحص قبل الشحن وتصدير من قوانغجو إلى ميناء عدن والحديدة والمكلا بخطوط ملاحية موثوقة ومستندات دقيقة وشهادة منشأ.',
+      ar: 'تجميع وفحص قبل الشحن وتصدير من جوانزو إلى ميناء عدن والحديدة والمكلا بخطوط ملاحية موثوقة ومستندات دقيقة وشهادة منشأ.',
       en: 'Direct Guangzhou sourcing, field QC, consolidation & reliable ocean shipping to Aden, Hodeidah, and Mukalla with certified packing lists and origin docs.',
     },
     primaryImage: ASSETS.seaAirRoutes,
@@ -301,7 +301,7 @@ export const MARKETS_PAGES: MarketPageData[] = [
       },
       {
         mode: 'Consolidation',
-        title: { ar: 'تجميع متعدد المصانع في قوانغجو', en: 'Multi-Factory Guangzhou Consolidation' },
+        title: { ar: 'تجميع متعدد المصانع في جوانزو', en: 'Multi-Factory Guangzhou Consolidation' },
         desc: { ar: 'اشترِ أصنافاً متنوعة من عدة مدن صينية واجمعها في حاوية واحدة موثّقة.', en: 'Combine multi-category orders from several Chinese cities into one verified container.' },
       },
       {
@@ -337,7 +337,7 @@ export const MARKETS_PAGES: MarketPageData[] = [
     title: { ar: 'الاستيراد والشحن من الصين إلى المغرب والجزائر', en: 'Importing & Shipping from China to Morocco & Algeria' },
     shortName: { ar: 'المغرب والجزائر', en: 'Morocco & Algeria' },
     heroTitle: {
-      ar: 'توريد وفحص وشهادات COC وCE من قوانغجو إلى الدار البيضاء وطنجة المتوسط والجزائر ووهران',
+      ar: 'توريد وفحص وشهادات COC وCE من جوانزو إلى الدار البيضاء وطنجة المتوسط والجزائر ووهران',
       en: 'Direct Sourcing, QC & COC/CE Compliance from Guangzhou to Casablanca, Tanger-Med, Algiers & Oran',
     },
     heroLead: {
@@ -349,7 +349,7 @@ export const MARKETS_PAGES: MarketPageData[] = [
       en: 'Import & Shipping from China to Morocco & Algeria (COC / CE) | Around Global',
     },
     seoDesc: {
-      ar: 'استيراد وشحن من قوانغجو إلى موانئ الدار البيضاء وطنجة المتوسط والجزائر ووهران مع شهادات COC وCE وفحص قبل الشحن وشهادة المنشأ.',
+      ar: 'استيراد وشحن من جوانزو إلى موانئ الدار البيضاء وطنجة المتوسط والجزائر ووهران مع شهادات COC وCE وفحص قبل الشحن وشهادة المنشأ.',
       en: 'Guangzhou sourcing & container shipping to Casablanca, Tanger-Med, Algiers & Oran with COC, CE, pre-shipment QC & Certificate of Origin.',
     },
     primaryImage: ASSETS.gulfPortsHub,
@@ -396,7 +396,7 @@ export const MARKETS_PAGES: MarketPageData[] = [
       },
       {
         mode: 'LCL',
-        title: { ar: 'شحن جزئي وتجميع في قوانغجو', en: 'Consolidated LCL from Guangzhou' },
+        title: { ar: 'شحن جزئي وتجميع في جوانزو', en: 'Consolidated LCL from Guangzhou' },
         desc: { ar: 'حل مرن للطلبيات المتوسطة مع فحص وتغليف محكم في مستودعنا.', en: 'Flexible consolidation for mid-size commercial orders with full intake QC.' },
       },
       {
