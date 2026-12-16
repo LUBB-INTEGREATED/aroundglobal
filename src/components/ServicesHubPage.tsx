@@ -37,68 +37,73 @@ export const ServicesHubPage: React.FC<ServicesHubPageProps> = ({
       : FULL_SERVICES.filter((s) => s.category === activeCat);
 
   return (
-    <main className="pt-24 sm:pt-28 xl:pt-32 pb-20 bg-white overflow-x-clip">
-      <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
-        {/* Top Header */}
-        <div className="space-y-5 max-w-[820px]">
-          <Breadcrumbs
-            lang={lang}
-            items={[{ label: isRtl ? 'الخدمات' : 'Services' }]}
-            onNavigate={onNavigate}
-          />
+    <main className="pb-20 bg-white overflow-x-clip">
+      <div className="bg-navy pt-24 sm:pt-28 xl:pt-32 pb-12 sm:pb-16 xl:pb-20">
+        <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Top Header */}
+          <div className="space-y-5 max-w-[820px]">
+            <Breadcrumbs
+              lang={lang}
+              items={[{ label: isRtl ? 'الخدمات' : 'Services' }]}
+              onNavigate={onNavigate}
+              tone="dark"
+            />
 
-          <div className="ch-pill">
-            <span>
+            <div className="ch-pill-dark">
+              <span>
+                {isRtl
+                  ? 'مركز الخدمات المتكامل · 9 خدمات متخصصة من جوانزو'
+                  : 'Complete Services Hub · 9 Specialized Guangzhou Services'}
+              </span>
+            </div>
+
+            <h1 className="text-[32px] sm:text-4xl xl:text-[48px] font-black text-white leading-[1.14] text-balance">
+              {isRtl ? (
+                <>
+                  كل ما تحتاجه صفقتك في الصين،{' '}
+                  <span className="text-mint">بمعيار مكتب مشتريات خاص</span>
+                </>
+              ) : (
+                <>
+                  Every China Sourcing Capability,{' '}
+                  <span className="text-mint">Under One Private Office</span>
+                </>
+              )}
+            </h1>
+
+            <p className="text-base sm:text-lg text-white/80 leading-[1.75]">
               {isRtl
-                ? 'مركز الخدمات المتكامل · 9 خدمات متخصصة من جوانزو'
-                : 'Complete Services Hub · 9 Specialized Guangzhou Services'}
-            </span>
-          </div>
+                ? 'اختر الخدمة المناسبة لمرحلة مشروعك — سواء كنت تبدأ من الصفر بالحل المتكامل، أو تحتاج فحصاً ميدانياً لشحنة جاهزة، أو توريد كامل مواد فيلتك، أو التجهيز لمناقصة حكومية.'
+                : 'Select the service matching your deal stage—from turnkey A-to-Z sourcing and field QC to full villa container furnishing, OEM protection, or institutional government tenders.'}
+            </p>
 
-          <h1 className="text-[32px] sm:text-4xl xl:text-[48px] font-black text-[#0B2D61] leading-[1.14] text-balance">
-            {isRtl ? (
-              <>
-                كل ما تحتاجه صفقتك في الصين،{' '}
-                <span className="text-[#0E7C86]">بمعيار مكتب مشتريات خاص</span>
-              </>
-            ) : (
-              <>
-                Every China Sourcing Capability,{' '}
-                <span className="text-[#0E7C86]">Under One Private Office</span>
-              </>
-            )}
-          </h1>
-
-          <p className="text-base sm:text-lg text-[#3D4654] leading-[1.75]">
-            {isRtl
-              ? 'اختر الخدمة المناسبة لمرحلة مشروعك — سواء كنت تبدأ من الصفر بالحل المتكامل، أو تحتاج فحصاً ميدانياً لشحنة جاهزة، أو توريد كامل مواد فيلتك، أو التجهيز لمناقصة حكومية.'
-              : 'Select the service matching your deal stage—from turnkey A-to-Z sourcing and field QC to full villa container furnishing, OEM protection, or institutional government tenders.'}
-          </p>
-
-          {/* Interactive Category Filter */}
-          <div className="flex flex-wrap gap-2 pt-2" role="tablist">
-            {SERVICE_CATEGORIES.map((cat) => {
-              const active = cat.id === activeCat;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setActiveCat(cat.id)}
-                  className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer border ${
-                    active
-                      ? 'bg-[#0B2D61] text-white border-[#0B2D61] shadow-sm'
-                      : 'bg-[#F4F6F9] text-[#3D4654] border-[#E3E8EE] hover:border-[#0E7C86]/50 hover:text-[#0B2D61]'
-                  }`}
-                >
-                  {cat[lang]}
-                </button>
-              );
-            })}
+            {/* Interactive Category Filter */}
+            <div className="flex flex-wrap gap-2 pt-2" role="tablist">
+              {SERVICE_CATEGORIES.map((cat) => {
+                const active = cat.id === activeCat;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setActiveCat(cat.id)}
+                    className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer border ${
+                      active
+                        ? 'bg-white text-navy border-white shadow-sm'
+                        : 'bg-transparent text-white border-white/25 hover:bg-white/10'
+                    }`}
+                  >
+                    {cat[lang]}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
+      </div>
 
+      <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 space-y-12 sm:space-y-16">
         {/* All 9 Services Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {filtered.map((svc) => (
@@ -106,8 +111,8 @@ export const ServicesHubPage: React.FC<ServicesHubPageProps> = ({
               key={svc.slug}
               className={`group rounded-[26px] border overflow-hidden flex flex-col justify-between bg-white transition-all duration-200 hover:shadow-xl hover:-translate-y-0.5 ${
                 svc.isVillaFlagship || svc.isGovTender
-                  ? 'border-[#0E7C86]/55 ring-1 ring-[#0E7C86]/15'
-                  : 'border-[#E3E8EE] hover:border-[#0E7C86]/50'
+                  ? 'border-navy/40 ring-1 ring-navy/10'
+                  : 'border-hair hover:border-navy/40'
               }`}
             >
               <div>
@@ -117,7 +122,7 @@ export const ServicesHubPage: React.FC<ServicesHubPageProps> = ({
                     e.preventDefault();
                     onNavigate(`/services/${svc.slug}`);
                   }}
-                  className="block relative aspect-[16/10] bg-[#F4F6F9] overflow-hidden"
+                  className="block relative aspect-[16/10] bg-fog overflow-hidden"
                 >
                   <img loading="lazy" decoding="async"
                     src={svc.image}
@@ -129,15 +134,15 @@ export const ServicesHubPage: React.FC<ServicesHubPageProps> = ({
 
                 <div className="p-5 sm:p-6 space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
-                    <span className="font-latin text-[#0E7C86]">{svc.code}</span>
+                    <span className="font-latin text-accent">{svc.code}</span>
                     {svc.badge && (
-                      <span className="text-[#0B2D61] bg-[#E3F3F2] px-2.5 py-0.5 rounded-full text-[11px]">
+                      <span className="text-navy bg-accent-tint px-2.5 py-0.5 rounded-full text-[11px]">
                         {svc.badge[lang]}
                       </span>
                     )}
                   </div>
 
-                  <h2 className="text-lg sm:text-xl font-extrabold text-[#0B2D61] leading-snug group-hover:text-[#0E7C86] transition-colors">
+                  <h2 className="text-lg sm:text-xl font-extrabold text-navy leading-snug underline-offset-4 group-hover:underline">
                     <a
                       href={lang === 'en' ? `/en/services/${svc.slug}` : `/services/${svc.slug}`}
                       onClick={(e) => {
@@ -149,18 +154,18 @@ export const ServicesHubPage: React.FC<ServicesHubPageProps> = ({
                     </a>
                   </h2>
 
-                  <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed">{svc.subtitle[lang]}</p>
+                  <p className="text-base sm:text-sm text-ink leading-relaxed">{svc.subtitle[lang]}</p>
                 </div>
               </div>
 
-              <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-3 border-t border-[#E3E8EE]/70 flex items-center justify-between gap-3">
+              <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-3 border-t border-hair/70 flex items-center justify-between gap-3">
                 <a
                   href={lang === 'en' ? `/en/services/${svc.slug}` : `/services/${svc.slug}`}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate(`/services/${svc.slug}`);
                   }}
-                  className="inline-flex items-center gap-2 text-sm font-extrabold text-[#0E7C86] hover:text-[#0B2D61] transition-colors"
+                  className="inline-flex items-center gap-2 text-sm font-extrabold text-navy underline-offset-4 hover:underline"
                 >
                   <span>{isRtl ? 'استعراض التفاصيل الكاملة' : 'Explore Full Service'}</span>
                   <ForwardIcon className="w-4 h-4" />
@@ -173,9 +178,9 @@ export const ServicesHubPage: React.FC<ServicesHubPageProps> = ({
         {/* Readiness Calculator & Markets Cross-Navigation Strip */}
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
           {/* Interactive Readiness Planner Promo */}
-          <div className="xl:col-span-7 rounded-[28px] bg-gradient-to-br from-[#0B2D61] to-[#061938] text-white p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div className="xl:col-span-7 rounded-[28px] bg-gradient-to-br from-navy to-midnight text-white p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 text-xs font-bold text-[#8ED1CE]">
+              <div className="inline-flex items-center gap-2 text-xs font-bold text-mint">
                 <Calculator className="w-4 h-4" />
                 <span>{isRtl ? 'أداة تفاعلية مجانية · 4 خطوات' : 'Interactive 4-Step Tool'}</span>
               </div>
@@ -194,7 +199,7 @@ export const ServicesHubPage: React.FC<ServicesHubPageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('/tools/import-readiness-calculator')}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#0E7C86] hover:bg-[#0A5C6B] text-white text-sm font-bold transition-colors cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-bold transition-colors cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>{isRtl ? 'جرّب حاسبة الجاهزية الآن' : 'Launch Readiness Planner'}</span>
@@ -204,13 +209,13 @@ export const ServicesHubPage: React.FC<ServicesHubPageProps> = ({
           </div>
 
           {/* 4 Market Pages Quick Hub */}
-          <div className="xl:col-span-5 rounded-[28px] bg-[#F4F6F9] border border-[#E3E8EE] p-6 sm:p-8 flex flex-col justify-between gap-5">
+          <div className="xl:col-span-5 rounded-[28px] bg-fog border border-hair p-6 sm:p-8 flex flex-col justify-between gap-5">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 text-xs font-bold text-[#0E7C86]">
+              <div className="inline-flex items-center gap-2 text-xs font-bold text-accent">
                 <Compass className="w-4 h-4" />
                 <span>{isRtl ? 'أدلة الموانئ والجمارك حسب بلدك' : 'Destination Ports & Customs Guides'}</span>
               </div>
-              <h2 className="text-xl font-extrabold text-[#0B2D61]">
+              <h2 className="text-xl font-extrabold text-navy">
                 {isRtl ? 'الأسواق والموانئ التي نشحن إليها يومياً' : 'Markets & Ports We Ship to Daily'}
               </h2>
             </div>
@@ -224,7 +229,7 @@ export const ServicesHubPage: React.FC<ServicesHubPageProps> = ({
                     e.preventDefault();
                     onNavigate(`/markets/${m.slug}`);
                   }}
-                  className="flex items-center justify-between gap-2 px-4 py-3 rounded-2xl bg-white border border-[#E3E8EE] hover:border-[#0E7C86] text-sm font-extrabold text-[#0B2D61] hover:text-[#0E7C86] transition-colors"
+                  className="flex items-center justify-between gap-2 px-4 py-3 rounded-2xl bg-white border border-hair hover:border-navy text-sm font-extrabold text-navy transition-colors"
                 >
                   <span>{m.shortName[lang]}</span>
                   <ForwardIcon className="w-4 h-4 shrink-0" />
@@ -232,15 +237,15 @@ export const ServicesHubPage: React.FC<ServicesHubPageProps> = ({
               ))}
             </div>
 
-            <div className="pt-2 border-t border-[#E3E8EE] flex items-center justify-between gap-3 text-xs font-bold text-[#7A8699]">
+            <div className="pt-2 border-t border-hair flex items-center justify-between gap-3 text-xs font-bold text-meta">
               <span className="inline-flex items-center gap-1.5">
-                <Lock className="w-3.5 h-3.5 text-[#0E7C86]" />
+                <Lock className="w-3.5 h-3.5 text-verified" />
                 <span>{isRtl ? 'للصفقات والمشاريع الجادة · سرية تامة' : 'Serious deals & projects · Default NDA'}</span>
               </span>
               <button
                 type="button"
                 onClick={() => onOpenModal({ source: 'services_hub_cta' })}
-                className="text-[#0E7C86] hover:text-[#0B2D61] cursor-pointer"
+                className="text-navy underline-offset-4 hover:underline cursor-pointer"
               >
                 {isRtl ? 'تواصل معنا' : 'Contact Us'}
               </button>

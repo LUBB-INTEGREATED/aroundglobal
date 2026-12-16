@@ -1,20 +1,80 @@
 @import "tailwindcss";
 
+/*
+ * Color roles. Every color has one job:
+ *   navy / midnight   structure: headings, nav, dark surfaces, selected state
+ *   action            the one button color (saffron, navy label), max one per screen
+ *   verified          "checked or protected by Around Global" and nothing else
+ *   risk              warnings, errors, money-at-risk moments
+ *   sand / paper      warm section surfaces (markets, guides); clay is the markets accent
+ * Neutrals: ink (body), meta (small grey text, 5.4:1 on white), hair/edge/line (borders), fog (cool surface).
+ */
+@theme {
+  --color-navy: #0B2D61;
+  --color-navy-deep: #08224A;
+  --color-midnight: #061938;
+
+  --color-action: #F0B429;
+  --color-action-hover: #E0A11B;
+  --color-on-action: #0B2D61;
+
+  --color-verified: #0E7C86;
+  --color-verified-deep: #0A5C6B;
+  --color-verified-tint: #E3F3F2;
+  --color-mint: #8ED1CE;
+
+  --color-risk: #B42318;
+  --color-risk-tint: #FEF3F2;
+  --color-risk-line: #F4C7C3;
+  --color-risk-soft: #FDA29B;
+
+  --color-sand: #F6EFE3;
+  --color-sand-deep: #EADFCB;
+  --color-paper: #FBF8F3;
+  --color-clay: #9A5B13;
+
+  --color-ink: #3D4654;
+  --color-meta: #5E6B7E;
+  --color-line: #C9D1DB;
+  --color-edge: #D9E0EA;
+  --color-hair: #E3E8EE;
+  --color-fog: #F4F6F9;
+
+  --color-whatsapp: #25D366;
+}
+
+/* Section accent: inline so utilities read the per-section variable where they are used */
+@theme inline {
+  --color-accent: var(--section-accent);
+  --color-accent-tint: var(--section-accent-tint);
+  --color-section-close: var(--section-close);
+}
+
 :root {
-  --navy: #0B2D61;
-  --midnight: #061938;
-  --teal: #0E7C86;
-  --teal-deep: #0A5C6B;
-  --mint: #8ED1CE;
-  --ink: #3D4654;
-  --muted: #7A8699;
-  --line: #C9D1DB;
-  --hair: #E3E8EE;
-  --fog: #F4F6F9;
-  --mint-tint: #E3F3F2;
-  --paper: #FFFFFF;
   --pill-shadow: 0 22px 55px -16px rgb(11 45 97 / 0.18), 0 4px 14px -2px rgb(11 45 97 / 0.06);
   --card-shadow: 0 28px 65px -24px rgb(11 45 97 / 0.22);
+  --section-accent: var(--color-navy);
+  --section-accent-tint: var(--color-fog);
+  --section-close: var(--color-fog);
+}
+
+/* Section identity. The closing band before the footer follows the section's surface. */
+[data-section="markets"] {
+  --section-accent: var(--color-clay);
+  --section-accent-tint: var(--color-sand-deep);
+  --section-close: var(--color-sand);
+}
+[data-section="guides"] {
+  --section-accent-tint: #F1EBE0;
+  --section-close: var(--color-paper);
+}
+[data-section="trust"] {
+  --section-close: var(--color-verified-tint);
+}
+
+::selection {
+  background-color: rgb(240 180 41 / 0.35);
+  color: var(--color-navy);
 }
 
 html {
@@ -25,8 +85,8 @@ html {
 
 body {
   font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-  color: var(--ink);
-  background-color: var(--paper);
+  color: var(--color-ink);
+  background-color: #FFFFFF;
   overflow-x: clip;
   max-width: 100%;
 }
@@ -95,8 +155,8 @@ html[lang="ar"] button {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background-color: var(--mint-tint);
-  color: var(--teal);
+  background-color: var(--section-accent-tint);
+  color: var(--section-accent);
   font-weight: 700;
   font-size: 0.8125rem;
   padding: 0.4375rem 1rem;
@@ -109,7 +169,7 @@ html[lang="ar"] button {
   align-items: center;
   gap: 0.5rem;
   background-color: rgb(142 209 206 / 0.14);
-  color: var(--mint);
+  color: var(--color-mint);
   border: 1px solid rgb(142 209 206 / 0.24);
   font-weight: 700;
   font-size: 0.8125rem;
@@ -135,14 +195,14 @@ html[lang="ar"] button {
   position: absolute;
   inset: 0;
   border-radius: 9999px;
-  border: 2px solid var(--teal);
+  border: 2px solid var(--color-navy);
   animation: hotspot-ring 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
   pointer-events: none;
 }
 
 /* Redaction sweep bar */
 .redaction-bar {
-  background: linear-gradient(90deg, var(--mint) 0%, var(--teal) 100%);
+  background: linear-gradient(90deg, var(--color-mint) 0%, var(--color-verified) 100%);
   transform-origin: right center;
   transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -161,4 +221,14 @@ html[dir="ltr"] .redaction-bar {
   .redaction-bar {
     transition: none;
   }
+}
+
+/* Tools section hero: a quiet drafting grid on fog */
+.hero-grid {
+  background-color: var(--color-fog);
+  background-image:
+    linear-gradient(rgb(11 45 97 / 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(11 45 97 / 0.075) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: center top;
 }

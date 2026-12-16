@@ -24,18 +24,18 @@ export const HomeContainerSection: React.FC<HomeContainerSectionProps> = ({
   return (
     <section
       id="chapter-05"
-      className="py-16 sm:py-20 xl:py-28 bg-[#F4F6F9] border-y border-[#E3E8EE]"
+      className="py-16 sm:py-20 xl:py-28 bg-fog border-y border-hair"
     >
       <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-10 items-center">
           {/* Copy & Room Filter Chips Column */}
           <div className="xl:col-span-5 space-y-5 sm:space-y-6">
-            <h2 className="section-title text-[#0B2D61]">
+            <h2 className="section-title text-navy">
               {copy.h2Start}
-              <span className="text-[#0E7C86]">{copy.h2Accent}</span>
+              <span className="text-accent">{copy.h2Accent}</span>
             </h2>
 
-            <p className="section-lead text-[#3D4654]">{copy.sub}</p>
+            <p className="section-lead text-ink">{copy.sub}</p>
 
             {/* Interactive Room Category Chips */}
             <div className="flex flex-wrap gap-2 pt-1">
@@ -48,8 +48,8 @@ export const HomeContainerSection: React.FC<HomeContainerSectionProps> = ({
                     onClick={() => setSelectedId(zone.id)}
                     className={`px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-[13px] font-bold transition-all duration-150 cursor-pointer border ${
                       active
-                        ? 'bg-[#0E7C86] text-white border-[#0E7C86] shadow-sm'
-                        : 'bg-white text-[#0B2D61] border-[#E3E8EE] hover:border-[#0E7C86]/50'
+                        ? 'bg-navy text-white border-navy shadow-sm'
+                        : 'bg-white text-navy border-edge hover:border-navy'
                     }`}
                   >
                     {zone.chip[lang]}
@@ -59,26 +59,26 @@ export const HomeContainerSection: React.FC<HomeContainerSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedId(2)}
-                className="px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-[13px] font-bold bg-white text-[#3D4654] border border-[#E3E8EE] hover:border-[#0E7C86]/50 transition-colors cursor-pointer"
+                className="px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-[13px] font-bold bg-white text-navy border border-edge hover:border-navy transition-colors cursor-pointer"
               >
                 {EXTRA_VILLA_CHIP[lang]}
               </button>
             </div>
 
             {/* Active Zone Detail Card */}
-            <div className="rounded-2xl bg-white border border-[#E3E8EE] p-4 sm:p-5 space-y-2.5">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#0E7C86]">
+            <div className="rounded-2xl bg-white border border-hair p-4 sm:p-5 space-y-2.5">
+              <div className="flex items-center gap-2 text-xs font-bold text-accent">
                 <Layers className="w-4 h-4 shrink-0" />
                 <span>
                   {lang === 'ar' ? `النطاق 0${activeZone.id}` : `Zone 0${activeZone.id}`}
                 </span>
               </div>
-              <h3 className="text-base sm:text-lg font-extrabold text-[#0B2D61]">
+              <h3 className="text-base sm:text-lg font-extrabold text-navy">
                 {activeZone.title[lang]}
               </h3>
-              <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed">{activeZone.summary[lang]}</p>
-              <div className="pt-2 flex items-start sm:items-center gap-2 text-xs font-bold text-[#0B2D61]">
-                <CheckCircle2 className="w-4 h-4 text-[#0E7C86] shrink-0 mt-0.5 sm:mt-0" />
+              <p className="text-base sm:text-sm text-ink leading-relaxed">{activeZone.summary[lang]}</p>
+              <div className="pt-2 flex items-start sm:items-center gap-2 text-xs font-bold text-navy">
+                <CheckCircle2 className="w-4 h-4 text-verified shrink-0 mt-0.5 sm:mt-0" />
                 <span>{activeZone.containerNote[lang]}</span>
               </div>
             </div>
@@ -88,7 +88,7 @@ export const HomeContainerSection: React.FC<HomeContainerSectionProps> = ({
               <button
                 type="button"
                 onClick={() => onSendPlan(activeZone.title[lang])}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-[#0E7C86] xl:bg-[#0B2D61] hover:bg-[#0A5C6B] xl:hover:bg-[#0E7C86] text-white text-sm font-bold transition-colors pill-shadow cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-bold transition-colors pill-shadow cursor-pointer"
               >
                 <span>{copy.cta}</span>
                 <ArrowIcon className="w-4 h-4 shrink-0" />
@@ -104,7 +104,7 @@ export const HomeContainerSection: React.FC<HomeContainerSectionProps> = ({
                     e.preventDefault();
                     onOpenFlagship();
                   }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-extrabold text-[#0E7C86] hover:text-[#0B2D61] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-extrabold text-navy underline-offset-4 hover:underline"
                 >
                   <span>
                     {lang === 'ar'
@@ -119,7 +119,7 @@ export const HomeContainerSection: React.FC<HomeContainerSectionProps> = ({
 
           {/* 3D Villa & Container Cutaway with Clickable Hotspot Pins (1–4) */}
           <div className="xl:col-span-7 space-y-3">
-            <div className="relative rounded-[24px] xl:rounded-[36px] overflow-hidden border border-[#E3E8EE] card-shadow bg-white">
+            <div className="relative rounded-[24px] xl:rounded-[36px] overflow-hidden border border-hair card-shadow bg-white">
               <div className="relative aspect-[16/10] w-full">
                 <img loading="lazy" decoding="async"
                   src={ASSETS.homeContainer}
@@ -145,8 +145,8 @@ export const HomeContainerSection: React.FC<HomeContainerSectionProps> = ({
                       aria-pressed={active}
                       className={`absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 xl:w-11 xl:h-11 rounded-full font-latin text-xs sm:text-sm font-bold flex items-center justify-center transition-all duration-200 cursor-pointer z-20 ${
                         active
-                          ? 'bg-[#0E7C86] text-white ring-3 sm:ring-4 ring-white shadow-lg scale-110 hotspot-pulse'
-                          : 'bg-[#0B2D61]/92 text-white ring-2 sm:ring-3 ring-white/90 hover:bg-[#0E7C86] hover:scale-105'
+                          ? 'bg-navy text-white ring-3 sm:ring-4 ring-white shadow-lg scale-110 hotspot-pulse'
+                          : 'bg-white text-navy ring-2 sm:ring-3 ring-navy/25 shadow-md hover:ring-navy hover:scale-105'
                       }`}
                     >
                       {zone.pin}
@@ -157,31 +157,31 @@ export const HomeContainerSection: React.FC<HomeContainerSectionProps> = ({
                 {/* Desktop (>=1280px) Bottom Glass Spec Overlay */}
                 <div className="hidden xl:flex absolute inset-x-6 bottom-5 rounded-2xl bg-white/94 backdrop-blur-md border border-white p-4 pill-shadow items-center justify-between gap-2">
                   <div>
-                    <p className="text-xs font-bold text-[#0E7C86]">{copy.badgeTitle}</p>
-                    <p className="text-base sm:text-sm font-extrabold text-[#0B2D61]">
+                    <p className="text-xs font-bold text-accent">{copy.badgeTitle}</p>
+                    <p className="text-base sm:text-sm font-extrabold text-navy">
                       {activeZone.title[lang]}
                     </p>
                   </div>
-                  <p className="text-xs font-semibold text-[#3D4654] text-end max-w-[260px]">
+                  <p className="text-xs font-semibold text-ink text-end max-w-[260px]">
                     {activeZone.containerNote[lang]}
                   </p>
                 </div>
               </div>
 
               {/* Mobile & Tablet (<1280px) Clean Bottom Footer Tray (Zero Overlap Over Pins) */}
-              <div className="xl:hidden p-4 bg-white border-t border-[#E3E8EE] flex items-start gap-3">
-                <div className="w-9 h-9 rounded-full bg-[#E3F3F2] text-[#0E7C86] flex items-center justify-center shrink-0">
+              <div className="xl:hidden p-4 bg-white border-t border-hair flex items-start gap-3">
+                <div className="w-9 h-9 rounded-full bg-verified-tint text-verified flex items-center justify-center shrink-0">
                   <CheckCircle2 className="w-4 h-4" />
                 </div>
                 <div className="min-w-0 space-y-0.5">
-                  <p className="text-xs font-extrabold text-[#0B2D61]">{copy.badgeTitle}</p>
-                  <p className="text-xs font-semibold text-[#7A8699]">
+                  <p className="text-xs font-extrabold text-navy">{copy.badgeTitle}</p>
+                  <p className="text-xs font-semibold text-meta">
                     {activeZone.containerNote[lang]}
                   </p>
                 </div>
               </div>
             </div>
-            <p className="text-xs font-semibold text-[#7A8699] text-center">{copy.pinHint}</p>
+            <p className="text-xs font-semibold text-meta text-center">{copy.pinHint}</p>
           </div>
         </div>
       </div>

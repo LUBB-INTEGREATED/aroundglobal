@@ -186,83 +186,88 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
   ];
 
   return (
-    <main className="pt-24 sm:pt-28 xl:pt-32 pb-20 bg-white overflow-x-clip">
-      <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-20">
-        {/* Hero */}
-        <section className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-12 items-center">
-          <div className="xl:col-span-6 space-y-5">
-            <Breadcrumbs
-              lang={lang}
-              items={[{ label: isRtl ? 'كيف نعمل' : 'How We Work' }]}
-              onNavigate={onNavigate}
-            />
-            <div className="ch-pill">
-              <span>
-                {isRtl
-                  ? 'منهجية العمل · 6 محطات محمية من جوانزو'
-                  : 'Execution Methodology · 6 Protected Guangzhou Stages'}
-              </span>
-            </div>
-            <h1 className="text-[30px] sm:text-4xl xl:text-[46px] font-black text-[#0B2D61] leading-[1.15] text-balance">
-              {isRtl ? (
-                <>
-                  كيف تحمي حول العالم صفقتك{' '}
-                  <span className="text-[#0E7C86]">من الفكرة حتى المستودع</span>
-                </>
-              ) : (
-                <>
-                  How Around Global Protects Your Deal{' '}
-                  <span className="text-[#0E7C86]">from Brief to Warehouse</span>
-                </>
-              )}
-            </h1>
-            <p className="text-base text-[#3D4654] leading-[1.8]">
-              {isRtl
-                ? 'نعمل كمكتب مشترياتك الخاص على أرض الصين — خطوات موثّقة بمخرجات واضحة في كل محطة، مع حجز الرصيد النهائي حتى مطابقة البضاعة للعيّنة وإصدار الشهادات الجمركية قبل إبحار الحاوية.'
-                : 'We operate as your private purchasing office on the ground in China—every stage delivers verifiable evidence, holding final factory balances until field QC passes and certificates are issued.'}
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 pt-1">
-              <button
-                type="button"
-                onClick={() => onOpenModal({ source: 'how_we_work_hero' })}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-[#0E7C86] hover:bg-[#0A5C6B] text-white text-sm font-extrabold transition-colors cursor-pointer"
-              >
-                <MessageCircle className="w-4 h-4 shrink-0" />
-                <span>{isRtl ? 'ابدأ خطوتك الأولى عبر واتساب' : 'Start Step 01 on WhatsApp'}</span>
-                <ForwardIcon className="w-4 h-4 shrink-0" />
-              </button>
-              <a
-                href={lang === 'en' ? '/en/tools/import-readiness-calculator' : '/tools/import-readiness-calculator'}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/tools/import-readiness-calculator');
-                }}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-[#F4F6F9] hover:bg-[#E3F3F2] text-[#0B2D61] border border-[#E3E8EE] text-sm font-bold transition-colors"
-              >
-                <span>{isRtl ? 'جرّب حاسبة جاهزية الشحنة' : 'Try Readiness Calculator'}</span>
-              </a>
-            </div>
-          </div>
-
-          <div className="xl:col-span-6">
-            <div className="rounded-[28px] xl:rounded-[34px] overflow-hidden border border-[#E3E8EE] card-shadow bg-[#F4F6F9]">
-              <img loading="lazy" decoding="async"
-                src={ASSETS.journeyPath}
-                alt={isRtl ? 'مسار العمل الميداني في جوانزو' : 'Guangzhou protected import workflow'}
-                className="w-full h-full object-cover aspect-[16/10]"
-                referrerPolicy="no-referrer"
+    <main className="pb-20 bg-white overflow-x-clip">
+      <div className="bg-midnight pt-24 sm:pt-28 xl:pt-32 pb-12 sm:pb-16 xl:pb-20">
+        <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Hero */}
+          <section className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-12 items-center">
+            <div className="xl:col-span-6 space-y-5">
+              <Breadcrumbs
+                lang={lang}
+                items={[{ label: isRtl ? 'كيف نعمل' : 'How We Work' }]}
+                onNavigate={onNavigate}
+                tone="dark"
               />
+              <div className="ch-pill-dark">
+                <span>
+                  {isRtl
+                    ? 'منهجية العمل · 6 محطات محمية من جوانزو'
+                    : 'Execution Methodology · 6 Protected Guangzhou Stages'}
+                </span>
+              </div>
+              <h1 className="text-[30px] sm:text-4xl xl:text-[46px] font-black text-white leading-[1.15] text-balance">
+                {isRtl ? (
+                  <>
+                    كيف تحمي حول العالم صفقتك{' '}
+                    <span className="text-mint">من الفكرة حتى المستودع</span>
+                  </>
+                ) : (
+                  <>
+                    How Around Global Protects Your Deal{' '}
+                    <span className="text-mint">from Brief to Warehouse</span>
+                  </>
+                )}
+              </h1>
+              <p className="text-base text-white/80 leading-[1.8]">
+                {isRtl
+                  ? 'نعمل كمكتب مشترياتك الخاص على أرض الصين — خطوات موثّقة بمخرجات واضحة في كل محطة، مع حجز الرصيد النهائي حتى مطابقة البضاعة للعيّنة وإصدار الشهادات الجمركية قبل إبحار الحاوية.'
+                  : 'We operate as your private purchasing office on the ground in China—every stage delivers verifiable evidence, holding final factory balances until field QC passes and certificates are issued.'}
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => onOpenModal({ source: 'how_we_work_hero' })}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-extrabold transition-colors cursor-pointer"
+                >
+                  <MessageCircle className="w-4 h-4 shrink-0" />
+                  <span>{isRtl ? 'ابدأ خطوتك الأولى عبر واتساب' : 'Start Step 01 on WhatsApp'}</span>
+                  <ForwardIcon className="w-4 h-4 shrink-0" />
+                </button>
+                <a
+                  href={lang === 'en' ? '/en/tools/import-readiness-calculator' : '/tools/import-readiness-calculator'}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/tools/import-readiness-calculator');
+                  }}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full border border-white/25 text-white hover:bg-white/10 text-sm font-bold transition-colors"
+                >
+                  <span>{isRtl ? 'جرّب حاسبة جاهزية الشحنة' : 'Try Readiness Calculator'}</span>
+                </a>
+              </div>
             </div>
-          </div>
-        </section>
 
+            <div className="xl:col-span-6">
+              <div className="rounded-[28px] xl:rounded-[34px] overflow-hidden border border-white/10 card-shadow bg-white/5">
+                <img loading="lazy" decoding="async"
+                  src={ASSETS.journeyPath}
+                  alt={isRtl ? 'مسار العمل الميداني في جوانزو' : 'Guangzhou protected import workflow'}
+                  className="w-full h-full object-cover aspect-[16/10]"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 space-y-16 sm:space-y-20">
         {/* 6-Step Detailed Journey */}
         <section className="space-y-8">
           <div className="space-y-2 max-w-[740px]">
-            <p className="text-xs font-extrabold text-[#0E7C86]">
+            <p className="text-xs font-extrabold text-accent">
               {isRtl ? 'المسار التفصيلي الكامل' : 'DETAILED 6-STAGE EXECUTION'}
             </p>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0B2D61]">
+            <h2 className="text-2xl sm:text-3xl font-black text-navy">
               {isRtl ? 'ست محطات واضحة — لكل محطة مستند تستلمه' : 'Six Clear Stages — Every Stage Produces Proof'}
             </h2>
           </div>
@@ -271,20 +276,20 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
             {steps.map((st) => (
               <div
                 key={st.num}
-                className="rounded-[26px] border border-[#E3E8EE] bg-white p-6 flex flex-col justify-between gap-4 hover:border-[#0E7C86]/60 hover:shadow-lg transition-all"
+                className="rounded-[26px] border border-hair bg-white p-6 flex flex-col justify-between gap-4 hover:border-navy/40 hover:shadow-lg transition-all"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-[#E3F3F2] text-[#0E7C86] font-latin text-sm font-black">
+                    <span className="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-accent-tint text-accent font-latin text-sm font-black">
                       {st.num}
                     </span>
-                    <FileCheck2 className="w-4 h-4 text-[#0E7C86]" />
+                    <FileCheck2 className="w-4 h-4 text-accent" />
                   </div>
-                  <h3 className="text-lg font-extrabold text-[#0B2D61]">{st.title[lang]}</h3>
-                  <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed">{st.desc[lang]}</p>
+                  <h3 className="text-lg font-extrabold text-navy">{st.title[lang]}</h3>
+                  <p className="text-base sm:text-sm text-ink leading-relaxed">{st.desc[lang]}</p>
                 </div>
-                <div className="rounded-xl bg-[#F4F6F9] border border-[#E3E8EE] px-3.5 py-2.5 text-xs font-bold text-[#0B2D61]">
-                  <span className="text-[#0E7C86] me-1">{isRtl ? 'تستلم:' : 'Deliverable:'}</span>
+                <div className="rounded-xl bg-fog border border-hair px-3.5 py-2.5 text-xs font-bold text-navy">
+                  <span className="text-accent me-1">{isRtl ? 'تستلم:' : 'Deliverable:'}</span>
                   <span>{st.deliverable[lang]}</span>
                 </div>
               </div>
@@ -293,14 +298,14 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
         </section>
 
         {/* What You Do vs. What Around Global Does Matrix */}
-        <section className="rounded-[28px] xl:rounded-[34px] bg-[#F4F6F9] border border-[#E3E8EE] p-6 sm:p-8 xl:p-10 space-y-6">
+        <section className="rounded-[28px] xl:rounded-[34px] bg-fog border border-hair p-6 sm:p-8 xl:p-10 space-y-6">
           <div className="space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0B2D61]">
+            <h2 className="text-2xl sm:text-3xl font-black text-navy">
               {isRtl
                 ? 'مصفوفة المسؤوليات: ماذا تفعل أنت مقابل ماذا يتولى مكتبنا في جوانزو؟'
                 : 'Responsibility Matrix: What You Do vs. What Around Global Handles'}
             </h2>
-            <p className="text-base text-[#3D4654]">
+            <p className="text-base text-ink">
               {isRtl
                 ? 'تركّز أنت على قرارات الشراء والمبيعات، ونتولى نحن التنفيذ الميداني الكامل داخل الصين.'
                 : 'You stay focused on commercial decisions and growth while our Guangzhou team manages every on-the-ground step.'}
@@ -311,22 +316,22 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
             {matrixRows.map((row, idx) => (
               <div
                 key={idx}
-                className="grid grid-cols-1 lg:grid-cols-2 gap-3 rounded-2xl bg-white border border-[#E3E8EE] p-4 sm:p-5"
+                className="grid grid-cols-1 lg:grid-cols-2 gap-2 rounded-2xl bg-white border border-hair p-2 sm:p-2.5"
               >
-                <div className="space-y-1">
-                  <span className="inline-block text-[11px] font-extrabold text-[#7A8699]">
+                <div className="space-y-1 p-3 sm:p-3.5">
+                  <span className="inline-block text-[11px] font-extrabold text-meta">
                     {isRtl ? `الخطوة 0${idx + 1} · دورك أنت` : `Step 0${idx + 1} · Your Role`}
                   </span>
-                  <p className="text-base sm:text-sm font-bold text-[#0B2D61] leading-relaxed">
+                  <p className="text-base sm:text-sm font-bold text-navy leading-relaxed">
                     {row.youDo[lang]}
                   </p>
                 </div>
-                <div className="space-y-1 lg:border-s lg:border-[#E3E8EE] lg:ps-5">
-                  <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#0E7C86]">
+                <div className="space-y-1 rounded-xl bg-verified-tint p-3 sm:p-3.5">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-verified-deep">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>{isRtl ? 'يتولاه فريق حول العالم في الصين' : 'Handled by Around Global in China'}</span>
                   </span>
-                  <p className="text-base sm:text-sm font-semibold text-[#3D4654] leading-relaxed">
+                  <p className="text-base sm:text-sm font-semibold text-ink leading-relaxed">
                     {row.weDo[lang]}
                   </p>
                 </div>
@@ -336,7 +341,7 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
         </section>
 
         {/* How We Calculate Our Fees (Transparent in Words — Zero Published Numbers) */}
-        <section className="rounded-[28px] bg-[#0B2D61] text-white p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <section className="rounded-[28px] bg-navy text-white p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-8 space-y-3">
             <div className="ch-pill-dark">
               <ShieldCheck className="w-3.5 h-3.5" />
@@ -347,7 +352,7 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
                 ? 'كيف نحتسب أتعاب المكتب بشفافية تامة؟'
                 : 'How We Structure Our Office Fees Transparently'}
             </h2>
-            <p className="text-base text-white/82 leading-[1.85]">
+            <p className="text-base text-white/80 leading-[1.85]">
               {isRtl
                 ? 'لأن كل صفقة ومشروع له طبيعته (بضاعة جملة، تجهيز فيلا متعددة المصانع، تصنيع OEM، أو مناقصة حكومية)، لا ننشر قوائم أسعار عامة أو عمولات نمطية. بعد مراجعة طلبك، نقدم لك اتفاقية خدمة واضحة ومكتوبة تحدد الأتعاب بناءً على نطاق العمل المطلوب وحجم الإرسالية — مع التزام صارم بعدم أخذ أي عمولات خفية من المصانع، وحصر كافة المدفوعات في حساب الشركة البنكي الرسمي فقط.'
                 : 'Because every serious deal differs in complexity—wholesale replenishment, multi-factory villa containers, OEM production, or B2G tenders—we do not publish generic fee tables or minimums. Once we review your scope, you receive a clear written agreement aligned to deliverables and scale, with zero hidden factory commissions and all settlements strictly through our official corporate bank account.'}
@@ -357,7 +362,7 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
             <button
               type="button"
               onClick={() => onOpenModal({ source: 'how_we_work_fees_cta' })}
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-[#0E7C86] hover:bg-[#0A5C6B] text-white text-sm font-extrabold transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-extrabold transition-colors cursor-pointer"
             >
               <MessageCircle className="w-4 h-4 shrink-0" />
               <span>{isRtl ? 'ناقش نطاق صفقتك الآن' : 'Discuss Your Deal Scope'}</span>
@@ -368,9 +373,9 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
                 e.preventDefault();
                 onNavigate('/confidentiality');
               }}
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/18 text-[#8ED1CE] text-xs font-bold transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-white/25 text-white hover:bg-white/10 text-xs font-bold transition-colors"
             >
-              <Lock className="w-3.5 h-3.5 shrink-0" />
+              <Lock className="w-3.5 h-3.5 text-mint shrink-0" />
               <span>{isRtl ? 'اطّلع على ميثاق السرية والأمان المالي' : 'Read Confidentiality & Financial Safety'}</span>
             </a>
           </div>
@@ -378,7 +383,7 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
 
         {/* Dedicated FAQ Accordion */}
         <section className="space-y-6 max-w-[880px]">
-          <h2 className="text-2xl sm:text-3xl font-black text-[#0B2D61]">
+          <h2 className="text-2xl sm:text-3xl font-black text-navy">
             {isRtl ? 'أسئلة متكررة حول آلية العمل' : 'Frequently Asked Questions on Our Process'}
           </h2>
           <div className="space-y-3">
@@ -387,23 +392,23 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
               return (
                 <div
                   key={idx}
-                  className="rounded-2xl border border-[#E3E8EE] bg-white overflow-hidden"
+                  className="rounded-2xl border border-hair bg-white overflow-hidden"
                 >
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? -1 : idx)}
                     aria-expanded={isOpen}
-                    className="w-full px-5 py-4 flex items-center justify-between gap-4 text-start font-extrabold text-base text-[#0B2D61] cursor-pointer"
+                    className="w-full px-5 py-4 flex items-center justify-between gap-4 text-start font-extrabold text-base text-navy cursor-pointer"
                   >
                     <span>{item.q[lang]}</span>
                     <ChevronDown
-                      className={`w-4 h-4 text-[#0E7C86] shrink-0 transition-transform ${
+                      className={`w-4 h-4 text-accent shrink-0 transition-transform ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-5 pb-5 text-sm text-[#3D4654] leading-relaxed border-t border-[#E3E8EE]/70 pt-3">
+                    <div className="px-5 pb-5 text-sm text-ink leading-relaxed border-t border-hair/70 pt-3">
                       {item.a[lang]}
                     </div>
                   )}
@@ -536,60 +541,65 @@ export const WhoWeServePage: React.FC<TrustPageProps> = ({ lang, onNavigate, onO
   ];
 
   return (
-    <main className="pt-24 sm:pt-28 xl:pt-32 pb-20 bg-white overflow-x-clip">
-      <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 space-y-14 sm:space-y-18">
-        {/* Hero */}
-        <section className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-12 items-center">
-          <div className="xl:col-span-6 space-y-5">
-            <Breadcrumbs
-              lang={lang}
-              items={[{ label: isRtl ? 'لمن نعمل' : 'Who We Serve' }]}
-              onNavigate={onNavigate}
-            />
-            <div className="ch-pill">
-              <Layers className="w-3.5 h-3.5" />
-              <span>
-                {isRtl
-                  ? 'أربعة مسارات عمل · للصفقات والمشاريع الجادة'
-                  : 'Four Dedicated Tracks · Serious Deals & Projects'}
-              </span>
-            </div>
-            <h1 className="text-[30px] sm:text-4xl xl:text-[46px] font-black text-[#0B2D61] leading-[1.15] text-balance">
-              {isRtl ? (
-                <>
-                  مكتب مشتريات واحد في الصين،{' '}
-                  <span className="text-[#0E7C86]">بأربعة مسارات متخصصة</span>
-                </>
-              ) : (
-                <>
-                  One Private China Purchasing Office,{' '}
-                  <span className="text-[#0E7C86]">Four Specialized Tracks</span>
-                </>
-              )}
-            </h1>
-            <p className="text-base text-[#3D4654] leading-[1.8]">
-              {isRtl
-                ? 'سواء كنت تاجر جملة، مقاولاً يجهّز مشروعاً سكنياً، صاحب علامة تجارية خاصة OEM، أو مورّد مناقصات حكومية — نُخصّص لك آلية فحص وتعاقد وشحن تناسب طبيعة مشروعك بسرية كاملة.'
-                : 'Whether you are a wholesale distributor, villa contractor, private-label OEM founder, or B2G tender supplier—our Guangzhou team aligns factory audits, QC, certificates, and shipping to your exact model.'}
-            </p>
-          </div>
-
-          <div className="xl:col-span-6">
-            <div className="rounded-[28px] xl:rounded-[34px] overflow-hidden border border-[#E3E8EE] card-shadow bg-[#F4F6F9]">
-              <img loading="lazy" decoding="async"
-                src={ASSETS.fourTracks}
-                alt={
-                  isRtl
-                    ? 'أربعة مسارات استيراد متخصصة من الصين عبر مكتب حول العالم'
-                    : 'Four specialized China sourcing tracks connected through Around Global Guangzhou'
-                }
-                className="w-full h-full object-cover aspect-[3/2]"
-                referrerPolicy="no-referrer"
+    <main className="pb-20 bg-white overflow-x-clip">
+      <div className="bg-midnight pt-24 sm:pt-28 xl:pt-32 pb-12 sm:pb-16 xl:pb-20">
+        <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Hero */}
+          <section className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-12 items-center">
+            <div className="xl:col-span-6 space-y-5">
+              <Breadcrumbs
+                lang={lang}
+                items={[{ label: isRtl ? 'لمن نعمل' : 'Who We Serve' }]}
+                onNavigate={onNavigate}
+                tone="dark"
               />
+              <div className="ch-pill-dark">
+                <Layers className="w-3.5 h-3.5" />
+                <span>
+                  {isRtl
+                    ? 'أربعة مسارات عمل · للصفقات والمشاريع الجادة'
+                    : 'Four Dedicated Tracks · Serious Deals & Projects'}
+                </span>
+              </div>
+              <h1 className="text-[30px] sm:text-4xl xl:text-[46px] font-black text-white leading-[1.15] text-balance">
+                {isRtl ? (
+                  <>
+                    مكتب مشتريات واحد في الصين،{' '}
+                    <span className="text-mint">بأربعة مسارات متخصصة</span>
+                  </>
+                ) : (
+                  <>
+                    One Private China Purchasing Office,{' '}
+                    <span className="text-mint">Four Specialized Tracks</span>
+                  </>
+                )}
+              </h1>
+              <p className="text-base text-white/80 leading-[1.8]">
+                {isRtl
+                  ? 'سواء كنت تاجر جملة، مقاولاً يجهّز مشروعاً سكنياً، صاحب علامة تجارية خاصة OEM، أو مورّد مناقصات حكومية — نُخصّص لك آلية فحص وتعاقد وشحن تناسب طبيعة مشروعك بسرية كاملة.'
+                  : 'Whether you are a wholesale distributor, villa contractor, private-label OEM founder, or B2G tender supplier—our Guangzhou team aligns factory audits, QC, certificates, and shipping to your exact model.'}
+              </p>
             </div>
-          </div>
-        </section>
 
+            <div className="xl:col-span-6">
+              <div className="rounded-[28px] xl:rounded-[34px] overflow-hidden border border-white/10 card-shadow bg-white/5">
+                <img loading="lazy" decoding="async"
+                  src={ASSETS.fourTracks}
+                  alt={
+                    isRtl
+                      ? 'أربعة مسارات استيراد متخصصة من الصين عبر مكتب حول العالم'
+                      : 'Four specialized China sourcing tracks connected through Around Global Guangzhou'
+                  }
+                  className="w-full h-full object-cover aspect-[3/2]"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 space-y-14 sm:space-y-18">
         {/* 4 Deep Persona Cards */}
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {personas.map((p) => {
@@ -597,35 +607,35 @@ export const WhoWeServePage: React.FC<TrustPageProps> = ({ lang, onNavigate, onO
             return (
               <article
                 key={p.code}
-                className="rounded-[28px] border border-[#E3E8EE] bg-white p-6 sm:p-8 flex flex-col justify-between gap-6 hover:border-[#0E7C86]/60 hover:shadow-xl transition-all"
+                className="rounded-[28px] border border-hair bg-white p-6 sm:p-8 flex flex-col justify-between gap-6 hover:border-navy/40 hover:shadow-xl transition-all"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E3F3F2] text-[#0E7C86] font-latin text-xs font-extrabold">
+                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-tint text-accent font-latin text-xs font-extrabold">
                       <Icon className="w-3.5 h-3.5" />
                       <span>{p.code}</span>
                     </span>
-                    <span className="text-[11px] font-bold text-[#7A8699]">
+                    <span className="text-[11px] font-bold text-meta">
                       {isRtl ? 'ميثاق سرية NDA' : 'Default NDA'}
                     </span>
                   </div>
 
-                  <h2 className="text-xl sm:text-2xl font-black text-[#0B2D61] leading-snug">
+                  <h2 className="text-xl sm:text-2xl font-black text-navy leading-snug">
                     {p.title[lang]}
                   </h2>
-                  <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed">{p.subtitle[lang]}</p>
+                  <p className="text-base sm:text-sm text-ink leading-relaxed">{p.subtitle[lang]}</p>
 
                   <ul className="space-y-2.5 pt-1">
                     {p.highlights[lang].map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-2.5 text-sm text-[#3D4654]">
-                        <CheckCircle2 className="w-4 h-4 text-[#0E7C86] shrink-0 mt-0.5" />
+                      <li key={idx} className="flex items-start gap-2.5 text-sm text-ink">
+                        <CheckCircle2 className="w-4 h-4 text-verified shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="space-y-3 pt-4 border-t border-[#E3E8EE]">
+                <div className="space-y-3 pt-4 border-t border-hair">
                   <div className="flex flex-wrap gap-2">
                     {p.links.map((lnk) => (
                       <a
@@ -635,7 +645,7 @@ export const WhoWeServePage: React.FC<TrustPageProps> = ({ lang, onNavigate, onO
                           e.preventDefault();
                           onNavigate(lnk.path);
                         }}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F4F6F9] hover:bg-[#E3F3F2] text-[#0B2D61] hover:text-[#0E7C86] text-xs font-bold transition-colors border border-[#E3E8EE]"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-fog hover:bg-hair text-navy text-xs font-bold transition-colors border border-hair hover:border-navy"
                       >
                         <span>{lnk[lang]}</span>
                         <ForwardIcon className="w-3.5 h-3.5 shrink-0" />
@@ -648,7 +658,7 @@ export const WhoWeServePage: React.FC<TrustPageProps> = ({ lang, onNavigate, onO
                     onClick={() =>
                       onOpenModal({ projectId: p.projectId, source: `who_we_serve_${p.projectId}` })
                     }
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-[#0B2D61] hover:bg-[#0E7C86] text-white text-sm font-extrabold transition-colors cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-sm font-extrabold transition-colors cursor-pointer"
                   >
                     <MessageCircle className="w-4 h-4 shrink-0" />
                     <span>{p.cta[lang]}</span>
@@ -755,10 +765,7 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
   return (
     <main className="bg-white overflow-x-clip">
       {/* Signature Deep-Navy Confidentiality Vault Hero */}
-      <section
-        className="pt-24 sm:pt-28 xl:pt-32 pb-16 sm:pb-20 text-white relative overflow-hidden"
-        style={{ background: 'linear-gradient(180deg, #0B2D61 0%, #061938 100%)' }}
-      >
+      <section className="bg-midnight pt-24 sm:pt-28 xl:pt-32 pb-16 sm:pb-20 text-white relative overflow-hidden">
         <img loading="lazy" decoding="async"
           src={ASSETS.markMint}
           alt=""
@@ -768,13 +775,12 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
         />
 
         <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
-          <div className="[&_nav]:text-white/65 [&_a]:hover:text-[#8ED1CE] [&_span[aria-current]]:text-[#8ED1CE]">
-            <Breadcrumbs
-              lang={lang}
-              items={[{ label: isRtl ? 'السرية والأمان' : 'Confidentiality & Safety' }]}
-              onNavigate={onNavigate}
-            />
-          </div>
+          <Breadcrumbs
+            lang={lang}
+            items={[{ label: isRtl ? 'السرية والأمان' : 'Confidentiality & Safety' }]}
+            onNavigate={onNavigate}
+            tone="dark"
+          />
 
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-12 items-center">
             <div className="xl:col-span-6 space-y-5">
@@ -791,12 +797,12 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
                 {isRtl ? (
                   <>
                     صفقتك ومورّدوك{' '}
-                    <span className="text-[#8ED1CE]">سرّ بيننا — وأموالك محمية</span>
+                    <span className="text-mint">سرّ بيننا — وأموالك محمية</span>
                   </>
                 ) : (
                   <>
                     Your Deal & Suppliers{' '}
-                    <span className="text-[#8ED1CE]">Stay Private — Funds Protected</span>
+                    <span className="text-mint">Stay Private — Funds Protected</span>
                   </>
                 )}
               </h1>
@@ -810,7 +816,7 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
               {/* Interactive Animated Redaction Card */}
               <div className="rounded-[24px] bg-white/[0.07] backdrop-blur-md border border-white/15 p-5 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
-                  <span className="inline-flex items-center gap-2 text-xs font-extrabold text-[#8ED1CE]">
+                  <span className="inline-flex items-center gap-2 text-xs font-extrabold text-mint">
                     <Lock className="w-3.5 h-3.5" />
                     <span>
                       {isRtl
@@ -821,7 +827,7 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setVaultLocked((v) => !v)}
-                    className="px-3 py-1 rounded-full bg-white/10 hover:bg-[#0E7C86] text-[11px] font-bold text-white transition-colors cursor-pointer"
+                    className="px-3 py-1 rounded-full border border-white/25 hover:bg-white/10 text-[11px] font-bold text-white transition-colors cursor-pointer"
                   >
                     {vaultLocked
                       ? isRtl
@@ -837,14 +843,14 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
                   {redactedRows.map((row, i) => (
                     <div
                       key={i}
-                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-[#061938]/75 border border-white/10 px-4 py-3"
+                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-midnight/75 border border-white/10 px-4 py-3"
                     >
                       <span className="text-xs font-bold text-white/80">{row.label[lang]}</span>
                       <span
                         className={`inline-flex items-center justify-center px-3 py-1 rounded-lg text-[11px] font-extrabold transition-all duration-300 ${
                           vaultLocked
-                            ? 'bg-gradient-to-r from-[#8ED1CE] to-[#0E7C86] text-[#061938]'
-                            : 'bg-white/10 text-[#8ED1CE]'
+                            ? 'bg-mint text-midnight'
+                            : 'bg-white/10 text-mint'
                         }`}
                       >
                         {vaultLocked ? row.lockedText[lang] : row.unlockedPreview[lang]}
@@ -856,7 +862,7 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
             </div>
 
             <div className="xl:col-span-6">
-              <div className="rounded-[28px] xl:rounded-[34px] overflow-hidden border border-white/15 shadow-2xl bg-[#061938]">
+              <div className="rounded-[28px] xl:rounded-[34px] overflow-hidden border border-white/10 shadow-2xl bg-midnight">
                 <img loading="lazy" decoding="async"
                   src={ASSETS.securityVault}
                   alt={isRtl ? 'خزينة السرية والأمان المالي في حول العالم' : 'Around Global confidentiality and financial safety vault'}
@@ -873,10 +879,10 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
       <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 space-y-16">
         <section className="space-y-8">
           <div className="space-y-2 max-w-[760px]">
-            <p className="text-xs font-extrabold text-[#0E7C86]">
+            <p className="text-xs font-extrabold text-accent">
               {isRtl ? 'أربع ركائز غير قابلة للتنازل' : 'FOUR IRONCLAD PILLARS'}
             </p>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0B2D61]">
+            <h2 className="text-2xl sm:text-3xl font-black text-navy">
               {isRtl
                 ? 'كيف نحمي سرية تجارتك وأموالك عملياً على أرض الصين؟'
                 : 'How We Safeguard Your Commercial Privacy & Funds in Practice'}
@@ -889,15 +895,15 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
               return (
                 <div
                   key={idx}
-                  className="rounded-[26px] border border-[#E3E8EE] bg-[#F4F6F9]/75 p-6 sm:p-7 space-y-3"
+                  className="rounded-[26px] border border-hair bg-fog/75 p-6 sm:p-7 space-y-3"
                 >
-                  <div className="w-11 h-11 rounded-2xl bg-[#E3F3F2] text-[#0E7C86] flex items-center justify-center">
+                  <div className="w-11 h-11 rounded-2xl bg-verified-tint text-verified flex items-center justify-center">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="text-lg sm:text-xl font-extrabold text-[#0B2D61]">
+                  <h3 className="text-lg sm:text-xl font-extrabold text-navy">
                     {pillar.title[lang]}
                   </h3>
-                  <p className="text-base sm:text-sm text-[#3D4654] leading-[1.8]">{pillar.desc[lang]}</p>
+                  <p className="text-base sm:text-sm text-ink leading-[1.8]">{pillar.desc[lang]}</p>
                 </div>
               );
             })}
@@ -907,7 +913,7 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
         {/* FAQ & Privacy Link */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 space-y-4">
-            <h2 className="text-2xl font-black text-[#0B2D61]">
+            <h2 className="text-2xl font-black text-navy">
               {isRtl ? 'أسئلة شائعة حول السرية والتحويلات' : 'Confidentiality & Payment Safety FAQ'}
             </h2>
             <div className="space-y-3">
@@ -916,23 +922,23 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
                 return (
                   <div
                     key={idx}
-                    className="rounded-2xl border border-[#E3E8EE] bg-white overflow-hidden"
+                    className="rounded-2xl border border-hair bg-white overflow-hidden"
                   >
                     <button
                       type="button"
                       onClick={() => setOpenFaq(isOpen ? -1 : idx)}
                       aria-expanded={isOpen}
-                      className="w-full px-5 py-4 flex items-center justify-between gap-4 text-start font-extrabold text-base text-[#0B2D61] cursor-pointer"
+                      className="w-full px-5 py-4 flex items-center justify-between gap-4 text-start font-extrabold text-base text-navy cursor-pointer"
                     >
                       <span>{item.q[lang]}</span>
                       <ChevronDown
-                        className={`w-4 h-4 text-[#0E7C86] shrink-0 transition-transform ${
+                        className={`w-4 h-4 text-accent shrink-0 transition-transform ${
                           isOpen ? 'rotate-180' : ''
                         }`}
                       />
                     </button>
                     {isOpen && (
-                      <div className="px-5 pb-5 text-sm text-[#3D4654] leading-relaxed border-t border-[#E3E8EE]/70 pt-3">
+                      <div className="px-5 pb-5 text-sm text-ink leading-relaxed border-t border-hair/70 pt-3">
                         {item.a[lang]}
                       </div>
                     )}
@@ -942,11 +948,11 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
             </div>
           </div>
 
-          <div className="lg:col-span-5 rounded-[26px] bg-[#E3F3F2] border border-[#8ED1CE] p-6 sm:p-7 space-y-4">
-            <h3 className="text-lg font-black text-[#0B2D61]">
+          <div className="lg:col-span-5 rounded-[26px] bg-verified-tint border border-mint p-6 sm:p-7 space-y-4">
+            <h3 className="text-lg font-black text-navy">
               {isRtl ? 'اطلب مكالمة فيديو مباشرة من مكتب جوانزو' : 'Book a Live Video Call from Guangzhou'}
             </h3>
-            <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed">
+            <p className="text-base sm:text-sm text-ink leading-relaxed">
               {isRtl
                 ? 'تواصل معنا الآن لجدولة مكالمة مرئية من مكتبنا ومستودعنا أو لطلب توقيع اتفاقية سرية NDA قبل مشاركة تفاصيل صفقتك.'
                 : 'Message our desk to schedule a live office walkthrough or execute a formal NDA before sharing your product drawings.'}
@@ -962,7 +968,7 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
                 })}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-[#0E7C86] hover:bg-[#0A5C6B] text-white text-sm font-extrabold transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-extrabold transition-colors"
               >
                 <MessageCircle className="w-4 h-4 shrink-0" />
                 <span>{isRtl ? 'تواصل عبر واتساب الآن' : 'Message on WhatsApp'}</span>
@@ -970,7 +976,7 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('/privacy-policy')}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white hover:bg-[#0B2D61] text-[#0B2D61] hover:text-white border border-[#8ED1CE] text-xs font-extrabold transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-xs font-extrabold transition-colors cursor-pointer"
               >
                 <span>{isRtl ? 'اقرأ سياسة الخصوصية الكاملة' : 'Read Full Privacy Policy'}</span>
                 <ForwardIcon className="w-3.5 h-3.5 shrink-0" />

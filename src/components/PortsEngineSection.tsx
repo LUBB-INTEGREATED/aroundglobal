@@ -50,13 +50,13 @@ export const PortsEngineSection: React.FC<PortsEngineSectionProps> = ({ lang, on
   return (
     <section
       id="chapter-08"
-      className="py-16 sm:py-20 xl:py-28 bg-[#F4F6F9] border-y border-[#E3E8EE]"
+      className="py-16 sm:py-20 xl:py-28 bg-fog border-y border-hair"
     >
       <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-10 items-stretch">
           {/* 3D Sea & Air Diorama */}
           <div className="xl:col-span-5 flex flex-col">
-            <div className="relative flex-1 rounded-[24px] xl:rounded-[32px] overflow-hidden border border-[#E3E8EE] card-shadow bg-white flex flex-col">
+            <div className="relative flex-1 rounded-[24px] xl:rounded-[32px] overflow-hidden border border-hair card-shadow bg-white flex flex-col">
               <div className="relative aspect-[16/10] xl:aspect-auto xl:flex-1 w-full bg-white">
                 <img loading="lazy" decoding="async"
                   src={ASSETS.seaAirRoutes}
@@ -69,18 +69,18 @@ export const PortsEngineSection: React.FC<PortsEngineSectionProps> = ({ lang, on
                   referrerPolicy="no-referrer"
                 />
                 {/* Desktop Overlay Pill */}
-                <div className="hidden xl:flex absolute inset-x-4 bottom-4 rounded-2xl bg-[#0B2D61]/92 backdrop-blur-md text-white px-4 py-3 items-center justify-between gap-3">
-                  <span className="text-xs font-bold text-[#8ED1CE]">{market.label[lang]}</span>
-                  <span className="font-latin text-xs font-semibold text-white/90" dir="ltr">
+                <div className="hidden xl:flex absolute inset-x-4 bottom-4 rounded-2xl bg-navy/92 backdrop-blur-md text-white px-4 py-3 items-center justify-between gap-3">
+                  <span className="text-xs font-bold text-mint">{market.label[lang]}</span>
+                  <span className="font-latin text-xs font-semibold text-white" dir="ltr">
                     FCL · LCL · AIR · DDP
                   </span>
                 </div>
               </div>
 
               {/* Mobile & Tablet Bottom Bar */}
-              <div className="xl:hidden px-4 py-3 bg-[#0B2D61] text-white flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-bold text-[#8ED1CE]">{market.label[lang]}</span>
-                <span className="font-latin text-xs font-semibold text-white/90" dir="ltr">
+              <div className="xl:hidden px-4 py-3 bg-navy text-white flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-bold text-mint">{market.label[lang]}</span>
+                <span className="font-latin text-xs font-semibold text-white" dir="ltr">
                   FCL · LCL · AIR · DDP
                 </span>
               </div>
@@ -90,11 +90,11 @@ export const PortsEngineSection: React.FC<PortsEngineSectionProps> = ({ lang, on
           {/* Interactive Country Selector & 4 Spec Boxes */}
           <div className="xl:col-span-7 flex flex-col justify-between space-y-5 sm:space-y-6">
             <div className="space-y-4">
-              <h2 className="section-title text-[#0B2D61]">
+              <h2 className="section-title text-navy">
                 {copy.h2Start}
-                <span className="text-[#0E7C86]">{copy.h2Accent}</span>
+                <span className="text-accent">{copy.h2Accent}</span>
               </h2>
-              <p className="section-lead text-[#3D4654]">{copy.sub}</p>
+              <p className="section-lead text-ink">{copy.sub}</p>
             </div>
 
             {/* 4 Interactive Country Pills */}
@@ -110,8 +110,8 @@ export const PortsEngineSection: React.FC<PortsEngineSectionProps> = ({ lang, on
                     onClick={() => setActiveId(m.id)}
                     className={`px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-150 cursor-pointer border ${
                       active
-                        ? 'bg-[#0B2D61] xl:bg-[#0E7C86] text-white border-[#0B2D61] xl:border-[#0E7C86] shadow-sm'
-                        : 'bg-white text-[#0B2D61] border-[#E3E8EE] hover:border-[#0E7C86]/50'
+                        ? 'bg-navy text-white border-navy shadow-sm'
+                        : 'bg-white text-navy border-edge hover:border-navy'
                     }`}
                   >
                     {m.label[lang]}
@@ -127,17 +127,17 @@ export const PortsEngineSection: React.FC<PortsEngineSectionProps> = ({ lang, on
                 return (
                   <div
                     key={`${market.id}-${idx}`}
-                    className="rounded-2xl bg-white border border-[#E3E8EE] p-4 sm:p-5 space-y-2 transition-all duration-200 hover:border-[#0E7C86]/45"
+                    className="rounded-2xl bg-white border border-hair p-4 sm:p-5 space-y-2 transition-all duration-200 hover:border-navy/40"
                   >
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#E3F3F2] text-[#0E7C86] flex items-center justify-center shrink-0">
+                      <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-accent-tint text-accent flex items-center justify-center shrink-0">
                         <Icon className="w-4 h-4" />
                       </div>
-                      <h3 className="text-xs sm:text-[13px] font-extrabold text-[#7A8699]">
+                      <h3 className="text-xs sm:text-[13px] font-extrabold text-meta">
                         {box.label}
                       </h3>
                     </div>
-                    <p className="text-base sm:text-sm font-bold text-[#0B2D61] leading-relaxed">{box.value}</p>
+                    <p className="text-base sm:text-sm font-bold text-navy leading-relaxed">{box.value}</p>
                   </div>
                 );
               })}
@@ -151,7 +151,7 @@ export const PortsEngineSection: React.FC<PortsEngineSectionProps> = ({ lang, on
                     e.preventDefault();
                     onNavigate(`/markets/${marketSlug}`);
                   }}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0B2D61] hover:bg-[#0E7C86] text-white text-xs sm:text-sm font-bold transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-xs sm:text-sm font-bold transition-colors"
                 >
                   <span>
                     {lang === 'ar'
@@ -170,9 +170,9 @@ export const PortsEngineSection: React.FC<PortsEngineSectionProps> = ({ lang, on
                     e.preventDefault();
                     onNavigate('/tools/import-readiness-calculator');
                   }}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white hover:bg-[#E3F3F2] text-[#0B2D61] border border-[#E3E8EE] text-xs sm:text-sm font-bold transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-xs sm:text-sm font-bold transition-colors"
                 >
-                  <Calculator className="w-4 h-4 text-[#0E7C86] shrink-0" />
+                  <Calculator className="w-4 h-4 text-accent shrink-0" />
                   <span>
                     {lang === 'ar' ? 'حاسبة جاهزية الاستيراد' : 'Import Readiness Calculator'}
                   </span>

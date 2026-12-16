@@ -52,14 +52,14 @@ const StatCounter: React.FC<{
   return (
     <div className="space-y-1">
       <div
-        className="font-latin text-2xl sm:text-3xl xl:text-[34px] font-bold text-[#0B2D61] leading-none"
+        className="font-latin text-2xl sm:text-3xl xl:text-[34px] font-bold text-navy leading-none"
         dir="ltr"
       >
         {prefix}
         {animated.toLocaleString('en-US')}
         {suffix}
       </div>
-      <p className="text-xs xl:text-[13px] font-semibold text-[#7A8699] leading-snug">
+      <p className="text-xs xl:text-[13px] font-semibold text-meta leading-snug">
         {label}
       </p>
     </div>
@@ -108,23 +108,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onStartDeal }) =
           {/* Copy & Interactive Deal-Starter Column */}
           <div className="xl:col-span-6 w-full max-w-[620px] mx-auto xl:mx-0 space-y-5 sm:space-y-6 xl:space-y-7">
             <h1 className="text-[38px] sm:text-[52px] xl:text-[72px] font-black leading-[1.1] xl:leading-[1.08] text-balance">
-              <span className="block text-[#0B2D61]">{copy.h1Line1}</span>
-              <span className="block text-[#0E7C86]">{copy.h1Line2}</span>
+              <span className="block text-navy">{copy.h1Line1}</span>
+              <span className="block text-accent">{copy.h1Line2}</span>
             </h1>
 
             {/* Phones: headline, one line, one WhatsApp button (owner item 64) */}
-            <p className="sm:hidden text-base text-[#3D4654] leading-[1.75]">{copy.subShort}</p>
+            <p className="sm:hidden text-base text-ink leading-[1.75]">{copy.subShort}</p>
             <a
               href={homeWa.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="sm:hidden w-full min-h-12 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#0E7C86] active:bg-[#0A5C6B] text-white text-base font-extrabold pill-shadow"
+              className="sm:hidden w-full min-h-12 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-action hover:bg-action-hover active:bg-action-hover text-on-action text-base font-extrabold pill-shadow"
             >
               <MessageCircle className="w-5 h-5 shrink-0" />
               <span>{homeWa.label}</span>
             </a>
 
-            <p className="hidden sm:block text-base xl:text-[18px] text-[#3D4654] leading-[1.75] max-w-[560px]">
+            <p className="hidden sm:block text-base xl:text-[18px] text-ink leading-[1.75] max-w-[560px]">
               {copy.sub}
             </p>
 
@@ -134,17 +134,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onStartDeal }) =
                 e.preventDefault();
                 onStartDeal({ projectId, destId, source: 'hero_deal_starter' });
               }}
-              className="bg-white rounded-[24px] xl:rounded-full pill-shadow border border-[#E3E8EE] p-3.5 sm:p-4 xl:p-2.5 hidden sm:flex flex-col xl:flex-row items-stretch xl:items-center gap-3 xl:gap-2 w-full max-w-[620px]"
+              className="bg-white rounded-[24px] xl:rounded-full pill-shadow border border-hair p-3.5 sm:p-4 xl:p-2.5 hidden sm:flex flex-col xl:flex-row items-stretch xl:items-center gap-3 xl:gap-2 w-full max-w-[620px]"
             >
               {/* Field 1: Goods / Project */}
               <div className="flex-1 flex items-center gap-3 px-2 sm:px-3 xl:px-4 py-1 min-w-0">
-                <div className="w-10 h-10 rounded-xl xl:rounded-full bg-[#E3F3F2] text-[#0E7C86] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl xl:rounded-full bg-accent-tint text-accent flex items-center justify-center shrink-0">
                   <Box className="w-5 h-5" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <label
                     htmlFor="hero-project"
-                    className="block text-xs font-bold text-[#7A8699] truncate"
+                    className="block text-xs font-bold text-meta truncate"
                   >
                     {copy.field1Label}
                   </label>
@@ -152,7 +152,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onStartDeal }) =
                     id="hero-project"
                     value={projectId}
                     onChange={(e) => setProjectId(e.target.value)}
-                    className="w-full bg-transparent text-sm font-bold text-[#0B2D61] focus:outline-none cursor-pointer truncate"
+                    className="w-full bg-transparent text-sm font-bold text-navy focus:outline-none cursor-pointer truncate"
                   >
                     {PROJECT_TYPES.map((p) => (
                       <option key={p.id} value={p.id}>
@@ -163,17 +163,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onStartDeal }) =
                 </div>
               </div>
 
-              <div className="h-px xl:h-10 xl:w-px bg-[#E3E8EE] shrink-0" />
+              <div className="h-px xl:h-10 xl:w-px bg-hair shrink-0" />
 
               {/* Field 2: Destination */}
               <div className="flex-1 flex items-center gap-3 px-2 sm:px-3 xl:px-4 py-1 min-w-0">
-                <div className="w-10 h-10 rounded-xl xl:rounded-full bg-[#F4F6F9] text-[#0B2D61] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl xl:rounded-full bg-fog text-navy flex items-center justify-center shrink-0">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <label
                     htmlFor="hero-dest"
-                    className="block text-xs font-bold text-[#7A8699] truncate"
+                    className="block text-xs font-bold text-meta truncate"
                   >
                     {copy.field2Label}
                   </label>
@@ -181,7 +181,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onStartDeal }) =
                     id="hero-dest"
                     value={destId}
                     onChange={(e) => setDestId(e.target.value)}
-                    className="w-full bg-transparent text-sm font-bold text-[#0B2D61] focus:outline-none cursor-pointer truncate"
+                    className="w-full bg-transparent text-sm font-bold text-navy focus:outline-none cursor-pointer truncate"
                   >
                     {DESTINATIONS.map((d) => (
                       <option key={d.id} value={d.id}>
@@ -192,11 +192,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onStartDeal }) =
                 </div>
               </div>
 
-              {/* Submit Button: Full-Width Teal Pill on Mobile/Tablet, Circular Teal Button on Desktop */}
+              {/* Submit Button: Full-Width Action Pill on Mobile/Tablet, Circular Action Button on Desktop */}
               <button
                 type="submit"
                 aria-label={copy.submitAria}
-                className="h-12 sm:h-13 xl:w-[58px] xl:h-[58px] px-5 xl:px-0 rounded-full bg-[#0E7C86] hover:bg-[#0A5C6B] text-white flex items-center justify-center gap-2 shrink-0 transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] cursor-pointer shadow-md"
+                className="h-12 sm:h-13 xl:w-[58px] xl:h-[58px] px-5 xl:px-0 rounded-full bg-action hover:bg-action-hover text-on-action flex items-center justify-center gap-2 shrink-0 transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] cursor-pointer shadow-md"
               >
                 <span className="xl:hidden text-sm font-extrabold whitespace-nowrap">
                   {copy.submitAria}
@@ -206,8 +206,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onStartDeal }) =
             </form>
 
             {/* Mobile & Tablet (<1280px) Clean Framed 3D Hero Card + Stacked Telemetry Strips */}
-            <div className="xl:hidden rounded-[24px] overflow-hidden border border-[#E3E8EE] card-shadow bg-white">
-              <div className="aspect-[16/11] w-full overflow-hidden bg-[#F4F6F9]">
+            <div className="xl:hidden rounded-[24px] overflow-hidden border border-hair card-shadow bg-white">
+              <div className="aspect-[16/11] w-full overflow-hidden bg-fog">
                 <img
                   src={ASSETS.heroClean}
                   alt={
@@ -219,16 +219,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onStartDeal }) =
                   referrerPolicy="no-referrer"
                 />
               </div>
-              <div className="p-3.5 sm:p-4 bg-[#F4F6F9]/85 border-t border-[#E3E8EE] grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div className="flex items-center gap-2.5 bg-white rounded-xl px-3.5 py-2.5 border border-[#E3E8EE]">
-                  <ShieldCheck className="w-4 h-4 text-[#0E7C86] shrink-0" />
-                  <span className="text-xs font-extrabold text-[#0B2D61] leading-snug">
+              <div className="p-3.5 sm:p-4 bg-fog/85 border-t border-hair grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div className="flex items-center gap-2.5 bg-white rounded-xl px-3.5 py-2.5 border border-hair">
+                  <ShieldCheck className="w-4 h-4 text-verified shrink-0" />
+                  <span className="text-xs font-extrabold text-navy leading-snug">
                     {copy.badge1Title}
                   </span>
                 </div>
-                <div className="flex items-center gap-2.5 bg-white rounded-xl px-3.5 py-2.5 border border-[#E3E8EE]">
-                  <Truck className="w-4 h-4 text-[#0B2D61] shrink-0" />
-                  <span className="text-xs font-extrabold text-[#0B2D61] leading-snug">
+                <div className="flex items-center gap-2.5 bg-white rounded-xl px-3.5 py-2.5 border border-hair">
+                  <Truck className="w-4 h-4 text-navy shrink-0" />
+                  <span className="text-xs font-extrabold text-navy leading-snug">
                     {copy.badge2Title}
                   </span>
                 </div>
@@ -240,8 +240,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onStartDeal }) =
               {copy.stats.map((st, idx) => (
                 <div
                   key={idx}
-                  className={`rounded-2xl xl:rounded-none bg-[#F4F6F9]/80 xl:bg-transparent border border-[#E3E8EE] xl:border-0 p-3 sm:p-4 xl:p-0 text-center xl:text-start ${
-                    idx > 0 ? 'xl:border-s xl:border-[#E3E8EE] xl:ps-6' : ''
+                  className={`rounded-2xl xl:rounded-none bg-fog/80 xl:bg-transparent border border-hair xl:border-0 p-3 sm:p-4 xl:p-0 text-center xl:text-start ${
+                    idx > 0 ? 'xl:border-s xl:border-hair xl:ps-6' : ''
                   }`}
                 >
                   <StatCounter
@@ -259,29 +259,29 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onStartDeal }) =
           <div className="hidden xl:flex xl:col-span-6 relative min-h-[540px] flex-col justify-between items-end pointer-events-none">
             {/* Badge 1: Over the glowing teal inspection portal */}
             <div className="pointer-events-auto bg-white/88 backdrop-blur-md border border-white/90 rounded-2xl pill-shadow px-4 py-3.5 max-w-[295px] flex items-center gap-3 mt-16 me-12">
-              <div className="w-10 h-10 rounded-xl bg-[#E3F3F2] text-[#0E7C86] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-verified-tint text-verified flex items-center justify-center shrink-0">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <p className="text-xs font-extrabold text-[#0B2D61] leading-snug">
+                <p className="text-xs font-extrabold text-navy leading-snug">
                   {copy.badge1Title}
                 </p>
-                <p className="text-xs font-semibold text-[#7A8699] leading-snug mt-0.5">
+                <p className="text-xs font-semibold text-meta leading-snug mt-0.5">
                   {copy.badge1Sub}
                 </p>
               </div>
             </div>
 
             {/* Badge 2: Over the 40ft container truck */}
-            <div className="pointer-events-auto bg-[#0B2D61]/92 backdrop-blur-md border border-white/15 rounded-2xl card-shadow px-4 py-3.5 max-w-[325px] flex items-center gap-3 mb-10 self-start">
-              <div className="w-10 h-10 rounded-xl bg-[#0E7C86] text-white flex items-center justify-center shrink-0">
+            <div className="pointer-events-auto bg-navy/92 backdrop-blur-md border border-white/15 rounded-2xl card-shadow px-4 py-3.5 max-w-[325px] flex items-center gap-3 mb-10 self-start">
+              <div className="w-10 h-10 rounded-xl bg-white/10 text-mint flex items-center justify-center shrink-0">
                 <Truck className="w-5 h-5" />
               </div>
               <div className="min-w-0">
                 <p className="text-xs font-extrabold text-white leading-snug">
                   {copy.badge2Title}
                 </p>
-                <p className="text-xs font-medium text-[#8ED1CE] leading-snug mt-0.5">
+                <p className="text-xs font-medium text-mint leading-snug mt-0.5">
                   {copy.badge2Sub}
                 </p>
               </div>
@@ -291,23 +291,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onStartDeal }) =
       </div>
 
       {/* Certificates Strip Below Hero */}
-      <div className="border-y border-[#E3E8EE] bg-white">
+      <div className="border-y border-hair bg-white">
         <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 md:gap-4">
-          <p className="text-xs sm:text-sm font-bold text-[#0B2D61] shrink-0">
+          <p className="text-xs sm:text-sm font-bold text-navy shrink-0">
             {copy.certsTitle}
           </p>
           <div
-            className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1.5 text-xs sm:text-[13px] font-latin font-bold text-[#7A8699]"
+            className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1.5 text-xs sm:text-[13px] font-latin font-bold text-meta"
             dir="ltr"
           >
             {CERTIFICATES.map((cert, i) => (
               <React.Fragment key={cert}>
                 {i > 0 && (
-                  <span className="hidden sm:inline text-[#C9D1DB]" aria-hidden="true">
+                  <span className="hidden sm:inline text-line" aria-hidden="true">
                     ·
                   </span>
                 )}
-                <span className="text-[#0B2D61]/85">{cert}</span>
+                <span className="text-navy/85">{cert}</span>
               </React.Fragment>
             ))}
           </div>

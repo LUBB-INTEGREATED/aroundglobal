@@ -40,7 +40,7 @@ import {
 
 type Navigate = (basePath: string, hash?: string) => void;
 
-const NAVY = 'text-[#0B2D61]';
+const NAVY = 'text-navy';
 
 /* ---------------------------------------------------------------------------
    Shared bits
@@ -77,10 +77,10 @@ function SupplierLink({
 
 function VerifiedBadge({ lang, on }: { lang: Lang; on?: string | null }) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-[#E6F4F1] px-2.5 py-1 text-xs font-bold text-[#0E7C86]">
+    <span className="inline-flex items-center gap-1 rounded-full bg-verified-tint px-2.5 py-1 text-xs font-bold text-verified-deep">
       <BadgeCheck className="h-3.5 w-3.5" aria-hidden />
       {lang === 'ar' ? 'زاره فريقنا' : 'Visited by our team'}
-      {on ? <span className="font-semibold opacity-80">· {on}</span> : null}
+      {on ? <span className="font-semibold">· {on}</span> : null}
     </span>
   );
 }
@@ -98,9 +98,9 @@ function metaLine(s: SupplierCard, lang: Lang): string {
 function SupplierCardView({ s, lang, onNavigate }: { s: SupplierCard; lang: Lang; onNavigate: Navigate }) {
   const products = lang === 'ar' ? s.productsAr || s.productsEn : s.productsEn || s.productsAr;
   return (
-    <li className="flex flex-col rounded-2xl border border-[#E3E8EF] bg-white p-5 transition-shadow hover:shadow-[0_8px_24px_rgba(11,45,97,0.08)]">
+    <li className="flex flex-col rounded-2xl border border-hair bg-white p-5 transition-shadow hover:shadow-[0_8px_24px_rgba(11,45,97,0.08)]">
       <div className="flex items-start gap-3">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#F1F4F8] text-[#0B2D61]">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-fog text-navy">
           {s.photo ? (
             <img src={s.photo} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
           ) : (
@@ -114,23 +114,23 @@ function SupplierCardView({ s, lang, onNavigate }: { s: SupplierCard; lang: Lang
             </SupplierLink>
           </h2>
           {s.nameZh ? (
-            <p lang="zh" className="mt-0.5 truncate text-sm text-[#7A8699]">
+            <p lang="zh" className="mt-0.5 truncate text-sm text-meta">
               {s.nameZh}
             </p>
           ) : null}
         </div>
       </div>
 
-      <p className="mt-3 text-sm font-semibold text-[#4A5568]">{metaLine(s, lang)}</p>
-      {products ? <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#4A5568]">{products}</p> : null}
+      <p className="mt-3 text-sm font-semibold text-ink">{metaLine(s, lang)}</p>
+      {products ? <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink">{products}</p> : null}
 
       <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
         {s.verified ? <VerifiedBadge lang={lang} /> : null}
         {s.category ? (
-          <span className="rounded-full bg-[#F1F4F8] px-2.5 py-1 text-xs font-bold text-[#4A5568]">{s.category[lang]}</span>
+          <span className="rounded-full bg-fog px-2.5 py-1 text-xs font-bold text-ink">{s.category[lang]}</span>
         ) : null}
         {s.cantonBooth ? (
-          <span className="rounded-full bg-[#F1F4F8] px-2.5 py-1 text-xs font-bold text-[#4A5568]">
+          <span className="rounded-full bg-fog px-2.5 py-1 text-xs font-bold text-ink">
             {lang === 'ar' ? 'جناح ' : 'Booth '}
             <bdi dir="ltr">{s.cantonBooth}</bdi>
           </span>
@@ -149,7 +149,7 @@ function FindForMeCard({ lang, query }: { lang: Lang; query?: string }) {
     source: isAr ? 'دليل الموردين' : 'Supplier directory',
   });
   return (
-    <div className="flex flex-col gap-4 rounded-2xl bg-[#0B2D61] p-6 text-white sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-4 rounded-2xl bg-navy p-6 text-white sm:flex-row sm:items-center sm:justify-between">
       <div className="space-y-1">
         <p className="text-lg font-extrabold">{isAr ? 'لم تجد المورد المناسب؟' : "Can't find the right supplier?"}</p>
         <p className="text-base text-white/80">
@@ -163,7 +163,7 @@ function FindForMeCard({ lang, query }: { lang: Lang; query?: string }) {
         target="_blank"
         rel="noopener noreferrer"
         data-wa-location="page"
-        className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-2xl bg-[#25D366] px-5 font-bold text-white"
+        className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-2xl bg-action px-5 font-bold text-on-action transition-colors hover:bg-action-hover"
       >
         <MessageCircle className="h-5 w-5" aria-hidden />
         {isAr ? 'اطلب من فريقنا' : 'Ask our team'}
@@ -248,17 +248,17 @@ export function SupplierDirectoryPage({
   const nf = useMemo(() => new Intl.NumberFormat('en-US'), []);
 
   const selectCls =
-    'min-h-12 w-full rounded-2xl border border-[#D9E0EA] bg-white px-3 text-base font-semibold text-[#0B2D61] focus:border-[#0E7C86] focus:outline-none focus:ring-2 focus:ring-[#0E7C86]/20';
+    'min-h-12 w-full rounded-2xl border border-edge bg-white px-3 text-base font-semibold text-navy focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15';
 
   return (
-    <main className="overflow-x-clip bg-[#F4F6F9] pb-20 pt-24 sm:pt-28 xl:pt-32">
+    <main className="overflow-x-clip bg-fog pb-20 pt-24 sm:pt-28 xl:pt-32">
       <div className="mx-auto max-w-[1260px] space-y-8 px-4 sm:px-6 lg:px-8">
         <header className="space-y-4">
           <Breadcrumbs lang={lang} items={[{ label: isAr ? 'دليل الموردين' : 'Supplier directory' }]} onNavigate={onNavigate} />
           <h1 className={`section-title ${NAVY}`}>
             {isAr ? 'دليل الموردين والمصانع في الصين' : 'Chinese supplier and factory directory'}
           </h1>
-          <p className="section-lead max-w-[720px] text-[#4A5568]">
+          <p className="section-lead max-w-[720px] text-ink">
             {isAr
               ? 'ابحث حسب المنتج أو اسم الشركة، وصفِّ حسب المدينة ونوع الشركة. الموردون الذين زارهم فريقنا يظهرون أولاً، ونتواصل مع أي مورد نيابةً عنك.'
               : 'Search by product or company name, then filter by city and company type. Suppliers our team has visited come first, and we contact any supplier on your behalf.'}
@@ -274,17 +274,17 @@ export function SupplierDirectoryPage({
           >
             <label className="relative flex-1">
               <span className="sr-only">{isAr ? 'ابحث في الموردين' : 'Search suppliers'}</span>
-              <Search className="pointer-events-none absolute start-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#7A8699]" aria-hidden />
+              <Search className="pointer-events-none absolute start-4 top-1/2 h-5 w-5 -translate-y-1/2 text-meta" aria-hidden />
               <input
                 type="search"
                 value={draftQ}
                 onChange={(e) => setDraftQ(e.target.value)}
                 maxLength={80}
                 placeholder={isAr ? 'منتج أو اسم شركة، مثل: بلاط بورسلان' : 'Product or company, e.g. porcelain tiles'}
-                className="min-h-14 w-full rounded-2xl border border-[#D9E0EA] bg-white pe-4 ps-12 text-base text-[#0B2D61] placeholder:text-[#9AA5B5] focus:border-[#0E7C86] focus:outline-none focus:ring-2 focus:ring-[#0E7C86]/20"
+                className="min-h-14 w-full rounded-2xl border border-edge bg-white pe-4 ps-12 text-base text-navy placeholder:text-meta focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15"
               />
             </label>
-            <button type="submit" className="min-h-14 shrink-0 rounded-2xl bg-[#0B2D61] px-6 text-base font-bold text-white">
+            <button type="submit" className="min-h-14 shrink-0 rounded-2xl bg-navy px-6 text-base font-bold text-white transition-colors hover:bg-navy-deep">
               {isAr ? 'بحث' : 'Search'}
             </button>
           </form>
@@ -295,12 +295,12 @@ export function SupplierDirectoryPage({
           aria-expanded={showFilters}
           aria-controls="supplier-filters"
           onClick={() => setShowFilters((v) => !v)}
-          className="inline-flex min-h-12 items-center gap-2 rounded-2xl border border-[#D9E0EA] bg-white px-4 text-base font-bold text-[#0B2D61] lg:hidden"
+          className="inline-flex min-h-12 items-center gap-2 rounded-2xl border border-edge bg-white px-4 text-base font-bold text-navy lg:hidden"
         >
           <SlidersHorizontal className="h-5 w-5" aria-hidden />
           {isAr ? 'الفلاتر' : 'Filters'}
           {activeCount > 0 ? (
-            <span className="rounded-full bg-[#0E7C86] px-2 text-sm text-white">{activeCount}</span>
+            <span className="rounded-full bg-navy px-2 text-sm text-white">{activeCount}</span>
           ) : null}
         </button>
 
@@ -310,7 +310,7 @@ export function SupplierDirectoryPage({
           className={`${showFilters ? 'grid' : 'hidden'} grid-cols-2 gap-3 lg:grid lg:grid-cols-5`}
         >
           <label className="col-span-2 space-y-1 lg:col-span-1">
-            <span className="text-sm font-bold text-[#4A5568]">{isAr ? 'القطاع' : 'Category'}</span>
+            <span className="text-sm font-bold text-ink">{isAr ? 'القطاع' : 'Category'}</span>
             <select className={selectCls} value={filters.category || ''} onChange={(e) => apply({ category: e.target.value || undefined })}>
               <option value="">{isAr ? 'كل القطاعات' : 'All categories'}</option>
               {result?.facets.categories.map((c) => (
@@ -321,7 +321,7 @@ export function SupplierDirectoryPage({
             </select>
           </label>
           <label className="col-span-2 space-y-1 sm:col-span-1">
-            <span className="text-sm font-bold text-[#4A5568]">{isAr ? 'المدينة' : 'City'}</span>
+            <span className="text-sm font-bold text-ink">{isAr ? 'المدينة' : 'City'}</span>
             <select className={selectCls} value={filters.city || ''} onChange={(e) => apply({ city: e.target.value || undefined })}>
               <option value="">{isAr ? 'كل المدن' : 'All cities'}</option>
               {result?.facets.cities.map((c) => (
@@ -332,7 +332,7 @@ export function SupplierDirectoryPage({
             </select>
           </label>
           <label className="space-y-1">
-            <span className="text-sm font-bold text-[#4A5568]">{isAr ? 'نوع الشركة' : 'Company type'}</span>
+            <span className="text-sm font-bold text-ink">{isAr ? 'نوع الشركة' : 'Company type'}</span>
             <select
               className={selectCls}
               value={filters.type || ''}
@@ -347,7 +347,7 @@ export function SupplierDirectoryPage({
             </select>
           </label>
           <label className="space-y-1">
-            <span className="text-sm font-bold text-[#4A5568]">{isAr ? 'حجم الشركة' : 'Company size'}</span>
+            <span className="text-sm font-bold text-ink">{isAr ? 'حجم الشركة' : 'Company size'}</span>
             <select
               className={selectCls}
               value={filters.size || ''}
@@ -361,14 +361,14 @@ export function SupplierDirectoryPage({
               ))}
             </select>
           </label>
-          <label className="col-span-2 flex min-h-12 cursor-pointer items-center gap-3 self-end rounded-2xl border border-[#D9E0EA] bg-white px-4 lg:col-span-1">
+          <label className="col-span-2 flex min-h-12 cursor-pointer items-center gap-3 self-end rounded-2xl border border-edge bg-white px-4 lg:col-span-1">
             <input
               type="checkbox"
-              className="h-5 w-5 accent-[#0E7C86]"
+              className="h-5 w-5 accent-navy"
               checked={Boolean(filters.verified)}
               onChange={(e) => apply({ verified: e.target.checked || undefined })}
             />
-            <span className="text-base font-bold text-[#0B2D61]">{isAr ? 'زارهم فريقنا فقط' : 'Visited by our team only'}</span>
+            <span className="text-base font-bold text-navy">{isAr ? 'زارهم فريقنا فقط' : 'Visited by our team only'}</span>
           </label>
         </section>
 
@@ -393,7 +393,7 @@ export function SupplierDirectoryPage({
                   setFilters({ page: 1 });
                   window.history.pushState({}, '', window.location.pathname);
                 }}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-bold text-[#0E7C86] hover:bg-[#E6F4F1]"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-bold text-navy hover:bg-hair"
               >
                 <X className="h-4 w-4" aria-hidden />
                 {isAr ? 'مسح الفلاتر' : 'Clear filters'}
@@ -402,22 +402,22 @@ export function SupplierDirectoryPage({
           </div>
 
           {state === 'unavailable' ? (
-            <div className="rounded-2xl border border-[#E3E8EF] bg-white p-8 text-center">
-              <Store className="mx-auto h-8 w-8 text-[#7A8699]" aria-hidden />
+            <div className="rounded-2xl border border-hair bg-white p-8 text-center">
+              <Store className="mx-auto h-8 w-8 text-meta" aria-hidden />
               <p className={`mt-3 text-lg font-extrabold ${NAVY}`}>{isAr ? 'الدليل قيد التجهيز' : 'The directory is being prepared'}</p>
-              <p className="mt-1 text-base text-[#4A5568]">
+              <p className="mt-1 text-base text-ink">
                 {isAr ? 'إلى أن يكتمل، فريقنا يبحث لك عن المورد مباشرة.' : 'Until it is ready, our team can find the supplier for you directly.'}
               </p>
             </div>
           ) : state === 'error' ? (
-            <div role="alert" className="rounded-2xl border border-[#F3D2D2] bg-white p-6 text-base text-[#8A1C1C]">
+            <div role="alert" className="rounded-2xl border border-risk-line bg-white p-6 text-base text-risk">
               {isAr ? 'تعذّر تحميل النتائج. حاول مرة أخرى بعد قليل.' : 'Results could not be loaded. Please try again shortly.'}
             </div>
           ) : result && result.items.length === 0 && state === 'idle' ? (
-            <div className="rounded-2xl border border-[#E3E8EF] bg-white p-8 text-center">
-              <SearchX className="mx-auto h-8 w-8 text-[#7A8699]" aria-hidden />
+            <div className="rounded-2xl border border-hair bg-white p-8 text-center">
+              <SearchX className="mx-auto h-8 w-8 text-meta" aria-hidden />
               <p className={`mt-3 text-lg font-extrabold ${NAVY}`}>{isAr ? 'لا توجد نتائج مطابقة' : 'No matching suppliers'}</p>
-              <p className="mt-1 text-base text-[#4A5568]">
+              <p className="mt-1 text-base text-ink">
                 {isAr ? 'جرّب كلمة أخرى أو امسح بعض الفلاتر.' : 'Try another word or clear some filters.'}
               </p>
             </div>
@@ -437,7 +437,7 @@ export function SupplierDirectoryPage({
                 label={isAr ? 'السابق' : 'Previous'}
                 icon={isAr ? <ChevronRight className="h-5 w-5" /> : <ChevronLeft className="h-5 w-5" />}
               />
-              <span className="text-base font-bold text-[#4A5568]">
+              <span className="text-base font-bold text-ink">
                 {isAr
                   ? `صفحة ${nf.format(result.page)} من ${nf.format(totalPages)}`
                   : `Page ${nf.format(result.page)} of ${nf.format(totalPages)}`}
@@ -477,7 +477,7 @@ function PageButton({
       type="button"
       disabled={disabled}
       onClick={onClick}
-      className="inline-flex min-h-12 items-center gap-1 rounded-2xl border border-[#D9E0EA] bg-white px-4 text-base font-bold text-[#0B2D61] disabled:opacity-40"
+      className="inline-flex min-h-12 items-center gap-1 rounded-2xl border border-edge bg-white px-4 text-base font-bold text-navy disabled:opacity-40"
     >
       {iconAfter ? null : icon}
       {label}
@@ -526,12 +526,12 @@ export function SupplierProfilePage({
 
   if (supplier === undefined || supplier === null) {
     return (
-      <main className="bg-[#F4F6F9] pb-20 pt-24 sm:pt-28 xl:pt-32">
+      <main className="bg-fog pb-20 pt-24 sm:pt-28 xl:pt-32">
         <div className="mx-auto max-w-[960px] space-y-6 px-4 sm:px-6 lg:px-8">
           <Breadcrumbs lang={lang} items={crumbs} onNavigate={onNavigate} />
           {supplier === null || failed ? (
-            <div className="rounded-2xl border border-[#E3E8EF] bg-white p-8 text-center">
-              <SearchX className="mx-auto h-8 w-8 text-[#7A8699]" aria-hidden />
+            <div className="rounded-2xl border border-hair bg-white p-8 text-center">
+              <SearchX className="mx-auto h-8 w-8 text-meta" aria-hidden />
               <h1 className={`mt-3 text-xl font-extrabold ${NAVY}`}>
                 {failed
                   ? isAr
@@ -547,7 +547,7 @@ export function SupplierProfilePage({
                   e.preventDefault();
                   onNavigate('/suppliers');
                 }}
-                className="mt-4 inline-flex min-h-12 items-center rounded-2xl bg-[#0B2D61] px-5 font-bold text-white"
+                className="mt-4 inline-flex min-h-12 items-center rounded-2xl border border-edge bg-white px-5 font-bold text-navy transition-colors hover:border-navy hover:bg-fog"
               >
                 {isAr ? 'العودة إلى الدليل' : 'Back to the directory'}
               </a>
@@ -595,25 +595,25 @@ export function SupplierProfilePage({
   ];
 
   return (
-    <main className="overflow-x-clip bg-[#F4F6F9] pb-20 pt-24 sm:pt-28 xl:pt-32">
+    <main className="overflow-x-clip bg-fog pb-20 pt-24 sm:pt-28 xl:pt-32">
       <div className="mx-auto grid max-w-[1260px] grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="space-y-6 lg:col-span-8">
           <Breadcrumbs lang={lang} items={[...crumbs, { label: name }]} onNavigate={onNavigate} />
           <header className="space-y-3">
             <h1 className={`section-title ${NAVY}`}>{name}</h1>
-            <div className="space-y-0.5 text-base text-[#4A5568]">
+            <div className="space-y-0.5 text-base text-ink">
               {isAr && s.nameAr ? <p dir="ltr" className="text-start">{s.nameEn}</p> : null}
               {s.nameZh ? <p lang="zh">{s.nameZh}</p> : null}
             </div>
             {s.verified ? <VerifiedBadge lang={lang} on={s.verifiedOn} /> : null}
           </header>
 
-          <dl className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[#E3E8EF] bg-[#E3E8EF] sm:grid-cols-2">
+          <dl className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-hair bg-hair sm:grid-cols-2">
             {facts
               .filter(([, , v]) => v !== null && v !== undefined && v !== '')
               .map(([label, icon, value]) => (
                 <div key={label} className="flex items-center justify-between gap-4 bg-white px-5 py-4">
-                  <dt className="flex items-center gap-2 text-sm font-bold text-[#7A8699]">
+                  <dt className="flex items-center gap-2 text-sm font-bold text-meta">
                     {icon}
                     {label}
                   </dt>
@@ -623,16 +623,16 @@ export function SupplierProfilePage({
           </dl>
 
           {products ? (
-            <section className="space-y-2 rounded-2xl border border-[#E3E8EF] bg-white p-6">
+            <section className="space-y-2 rounded-2xl border border-hair bg-white p-6">
               <h2 className={`text-lg font-extrabold ${NAVY}`}>{isAr ? 'المنتجات الرئيسية' : 'Main products'}</h2>
-              <p className="text-base leading-relaxed text-[#4A5568]">{products}</p>
+              <p className="text-base leading-relaxed text-ink">{products}</p>
             </section>
           ) : null}
 
           {about ? (
-            <section className="space-y-2 rounded-2xl border border-[#E3E8EF] bg-white p-6">
+            <section className="space-y-2 rounded-2xl border border-hair bg-white p-6">
               <h2 className={`text-lg font-extrabold ${NAVY}`}>{isAr ? 'عن الشركة' : 'About the company'}</h2>
-              <p className="whitespace-pre-line text-base leading-relaxed text-[#4A5568]">{about}</p>
+              <p className="whitespace-pre-line text-base leading-relaxed text-ink">{about}</p>
             </section>
           ) : null}
 
@@ -649,7 +649,7 @@ export function SupplierProfilePage({
             </section>
           ) : null}
 
-          <p className="rounded-2xl bg-[#FFF8E6] p-4 text-sm leading-relaxed text-[#6B5200]">
+          <p className="rounded-2xl bg-sand p-4 text-sm leading-relaxed text-clay">
             {s.verified
               ? isAr
                 ? 'زار فريقنا هذا المورد في التاريخ الموضّح. الأسعار والقدرة الإنتاجية تتغيّر، فاطلب تحديثاً قبل الطلب.'
@@ -661,9 +661,9 @@ export function SupplierProfilePage({
         </div>
 
         <aside className="space-y-4 lg:col-span-4 lg:pt-12">
-          <div className="space-y-3 rounded-2xl border border-[#E3E8EF] bg-white p-6 lg:sticky lg:top-28">
+          <div className="space-y-3 rounded-2xl border border-hair bg-white p-6 lg:sticky lg:top-28">
             <p className={`text-lg font-extrabold ${NAVY}`}>{isAr ? 'اطلب عبر فريقنا في جوانزو' : 'Order through our Guangzhou team'}</p>
-            <p className="text-base leading-relaxed text-[#4A5568]">
+            <p className="text-base leading-relaxed text-ink">
               {isAr
                 ? 'نتواصل مع المورد بالصينية، نفاوض على السعر، ونفحص البضاعة قبل الشحن.'
                 : 'We contact the supplier in Chinese, negotiate the price and inspect the goods before shipping.'}
@@ -673,7 +673,7 @@ export function SupplierProfilePage({
               target="_blank"
               rel="noopener noreferrer"
               data-wa-location="page"
-              className="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[#25D366] px-4 font-bold text-white"
+              className="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-action px-4 font-bold text-on-action transition-colors hover:bg-action-hover"
             >
               <MessageCircle className="h-5 w-5" aria-hidden />
               {isAr ? 'اطلب عرض سعر من هذا المورد' : 'Request a quote from this supplier'}
@@ -683,7 +683,7 @@ export function SupplierProfilePage({
               target="_blank"
               rel="noopener noreferrer"
               data-wa-location="page"
-              className="flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-[#0B2D61] px-4 font-bold text-[#0B2D61]"
+              className="flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-navy px-4 font-bold text-navy transition-colors hover:bg-fog"
             >
               <ShieldCheck className="h-5 w-5" aria-hidden />
               {isAr ? 'اطلب فحصاً ميدانياً للمورد' : 'Request a site check'}

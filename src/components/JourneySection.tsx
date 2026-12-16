@@ -77,16 +77,16 @@ export const JourneySection: React.FC<JourneySectionProps> = ({ lang }) => {
     <section
       id="chapter-03"
       ref={sectionRef}
-      className="py-16 sm:py-20 xl:py-28 bg-[#F4F6F9] border-y border-[#E3E8EE]"
+      className="py-16 sm:py-20 xl:py-28 bg-fog border-y border-hair"
     >
       <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
         {/* Section Header */}
         <div className="space-y-4">
-          <h2 className="section-title text-[#0B2D61]">
+          <h2 className="section-title text-navy">
             {copy.h2Start}
-            <span className="text-[#0E7C86]">{copy.h2Accent}</span>
+            <span className="text-accent">{copy.h2Accent}</span>
           </h2>
-          <p className="section-lead text-[#3D4654] max-w-[740px]">{copy.sub}</p>
+          <p className="section-lead text-ink max-w-[740px]">{copy.sub}</p>
 
           {/* Desktop Quick-Step Pills */}
           <div className="hidden xl:flex flex-wrap items-center gap-2 pt-2">
@@ -99,8 +99,8 @@ export const JourneySection: React.FC<JourneySectionProps> = ({ lang }) => {
                   onClick={() => setActiveStation(idx)}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all duration-150 cursor-pointer border ${
                     active
-                      ? 'bg-[#0E7C86] text-white border-[#0E7C86] shadow-sm'
-                      : 'bg-white text-[#3D4654] border-[#E3E8EE] hover:border-[#0E7C86]/40'
+                      ? 'bg-navy text-white border-navy shadow-sm'
+                      : 'bg-white text-navy border-edge hover:border-navy'
                   }`}
                 >
                   <span className="font-latin me-1.5">0{idx + 1}</span>
@@ -111,8 +111,8 @@ export const JourneySection: React.FC<JourneySectionProps> = ({ lang }) => {
           </div>
         </div>
 
-        {/* Desktop (>=1280px) 3D S-Curve Canvas with Dotted Teal Leader Lines + Floating Cards */}
-        <div className="hidden xl:block relative rounded-[36px] overflow-hidden border border-[#E3E8EE] card-shadow bg-white">
+        {/* Desktop (>=1280px) 3D S-Curve Canvas with Dotted Navy/Mint Leader Lines + Floating Cards */}
+        <div className="hidden xl:block relative rounded-[36px] overflow-hidden border border-hair card-shadow bg-white">
           <div className="relative h-[780px] w-full">
             <img loading="lazy" decoding="async"
               src={ASSETS.journeyPath}
@@ -140,7 +140,7 @@ export const JourneySection: React.FC<JourneySectionProps> = ({ lang }) => {
                       y1={pos.lineStartY}
                       x2={pos.dotX}
                       y2={pos.dotY}
-                      stroke={isActive ? '#0E7C86' : '#8ED1CE'}
+                      stroke={isActive ? '#0B2D61' : '#8ED1CE'}
                       strokeWidth={isActive ? '0.32' : '0.22'}
                       strokeDasharray="0.9 0.9"
                     />
@@ -160,8 +160,8 @@ export const JourneySection: React.FC<JourneySectionProps> = ({ lang }) => {
                   style={{ left: `${pos.dotX}%`, top: `${pos.dotY}%` }}
                   className={`flex absolute -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full items-center justify-center transition-transform duration-200 cursor-pointer z-20 ${
                     isActive
-                      ? 'bg-[#0E7C86] ring-[8px] ring-[#8ED1CE]/55 scale-110'
-                      : 'bg-white border-2 border-[#0E7C86] ring-4 ring-white/70 hover:scale-110'
+                      ? 'bg-navy ring-[8px] ring-mint/55 scale-110'
+                      : 'bg-white border-2 border-navy ring-4 ring-white/70 hover:scale-110'
                   }`}
                 >
                   <span className="w-2 h-2 rounded-full bg-white" />
@@ -179,27 +179,27 @@ export const JourneySection: React.FC<JourneySectionProps> = ({ lang }) => {
                   onClick={() => setActiveStation(idx)}
                   className={`flex flex-col justify-between absolute ${layout.cardClass} w-[335px] rounded-[24px] bg-white/94 backdrop-blur-xl p-5 transition-all duration-300 cursor-pointer z-20 ${
                     isActive
-                      ? 'border-2 border-[#0E7C86] card-shadow -translate-y-1'
-                      : 'border border-[#E3E8EE] pill-shadow opacity-95 hover:opacity-100'
+                      ? 'border-2 border-navy card-shadow -translate-y-1'
+                      : 'border border-hair pill-shadow opacity-95 hover:opacity-100'
                   }`}
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-[#0E7C86]">
+                      <span className="text-xs font-bold text-accent">
                         {station.step}
                       </span>
-                      {isActive && <CheckCircle2 className="w-4 h-4 text-[#0E7C86] shrink-0" />}
+                      {isActive && <CheckCircle2 className="w-4 h-4 text-accent shrink-0" />}
                     </div>
-                    <h3 className="text-[17px] font-extrabold text-[#0B2D61] leading-snug">
+                    <h3 className="text-[17px] font-extrabold text-navy leading-snug">
                       {station.title}
                     </h3>
-                    <p className="text-[13px] text-[#3D4654] leading-relaxed">{station.desc}</p>
+                    <p className="text-[13px] text-ink leading-relaxed">{station.desc}</p>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-dashed border-[#C9D1DB] flex items-center gap-2 text-xs font-bold text-[#0B2D61]">
-                    <FileCheck2 className="w-4 h-4 text-[#0E7C86] shrink-0" />
-                    <span className="text-[#7A8699]">{copy.deliverLabel}</span>
-                    <span className="text-[#0B2D61]">{station.deliverable}</span>
+                  <div className="mt-4 pt-3 border-t border-dashed border-line flex items-center gap-2 text-xs font-bold text-navy">
+                    <FileCheck2 className="w-4 h-4 text-verified shrink-0" />
+                    <span className="text-meta">{copy.deliverLabel}</span>
+                    <span className="text-navy">{station.deliverable}</span>
                   </div>
                 </article>
               );
@@ -207,9 +207,9 @@ export const JourneySection: React.FC<JourneySectionProps> = ({ lang }) => {
           </div>
         </div>
 
-        {/* Mobile & Tablet (<1280px) Clean 3D Path Banner + Vertical Teal Timeline Spine */}
+        {/* Mobile & Tablet (<1280px) Clean 3D Path Banner + Vertical Mint Timeline Spine */}
         <div className="xl:hidden space-y-6">
-          <div className="rounded-[24px] overflow-hidden border border-[#E3E8EE] card-shadow bg-white aspect-[16/10]">
+          <div className="rounded-[24px] overflow-hidden border border-hair card-shadow bg-white aspect-[16/10]">
             <img loading="lazy" decoding="async"
               src={ASSETS.journeyPath}
               alt={
@@ -222,10 +222,10 @@ export const JourneySection: React.FC<JourneySectionProps> = ({ lang }) => {
             />
           </div>
 
-          {/* Vertical Teal Timeline Rail linking all 4 station cards */}
+          {/* Vertical Mint Timeline Rail linking all 4 station cards */}
           <div className="relative ps-7 sm:ps-9 space-y-4">
             <div
-              className="absolute top-5 bottom-5 start-2.5 sm:start-3 w-0.5 bg-[#8ED1CE]"
+              className="absolute top-5 bottom-5 start-2.5 sm:start-3 w-0.5 bg-mint"
               aria-hidden="true"
             />
             {copy.stations.map((station, idx) => {
@@ -236,8 +236,8 @@ export const JourneySection: React.FC<JourneySectionProps> = ({ lang }) => {
                   onClick={() => setActiveStation(idx)}
                   className={`relative rounded-[22px] p-5 bg-white border transition-all cursor-pointer ${
                     isActive
-                      ? 'border-[#0E7C86] shadow-md'
-                      : 'border-[#E3E8EE] hover:border-[#0E7C86]/50'
+                      ? 'border-navy shadow-md'
+                      : 'border-hair hover:border-navy/40'
                   }`}
                 >
                   {/* Node dot on timeline rail */}
@@ -245,27 +245,27 @@ export const JourneySection: React.FC<JourneySectionProps> = ({ lang }) => {
                     aria-hidden="true"
                     className={`absolute top-6 -start-[23px] sm:-start-[29px] w-3.5 h-3.5 rounded-full border-2 border-white transition-colors ${
                       isActive
-                        ? 'bg-[#0E7C86] ring-4 ring-[#8ED1CE]/55'
-                        : 'bg-[#0E7C86]/65 ring-2 ring-[#E3F3F2]'
+                        ? 'bg-navy ring-4 ring-mint/55'
+                        : 'bg-mint ring-2 ring-hair'
                     }`}
                   />
 
                   <div className="space-y-2">
-                    <div className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#E3F3F2] text-xs font-bold text-[#0E7C86]">
+                    <div className="inline-flex items-center px-2.5 py-1 rounded-full bg-accent-tint text-xs font-bold text-accent">
                       {station.step}
                     </div>
-                    <h3 className="text-[17px] font-extrabold text-[#0B2D61] leading-snug">
+                    <h3 className="text-[17px] font-extrabold text-navy leading-snug">
                       {station.title}
                     </h3>
-                    <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed">{station.desc}</p>
+                    <p className="text-base sm:text-sm text-ink leading-relaxed">{station.desc}</p>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-dashed border-[#C9D1DB] flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
-                    <span className="text-[#7A8699] inline-flex items-center gap-1.5">
-                      <FileCheck2 className="w-3.5 h-3.5 text-[#0E7C86] shrink-0" />
+                  <div className="mt-4 pt-3 border-t border-dashed border-line flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+                    <span className="text-meta inline-flex items-center gap-1.5">
+                      <FileCheck2 className="w-3.5 h-3.5 text-verified shrink-0" />
                       <span>{copy.deliverLabel}</span>
                     </span>
-                    <span className="px-3 py-1 rounded-full bg-[#F4F6F9] text-[#0B2D61] border border-[#E3E8EE]">
+                    <span className="px-3 py-1 rounded-full bg-fog text-navy border border-hair">
                       {station.deliverable}
                     </span>
                   </div>

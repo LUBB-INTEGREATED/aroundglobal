@@ -66,6 +66,19 @@ interface ModalState {
   source?: string;
 }
 
+/** Site section for color identity: hero surface, accent and closing band (see index.css). */
+function sectionForPath(basePath: string): string {
+  if (basePath === '/' || basePath === '') return 'home';
+  const first = basePath.split('/')[1] ?? '';
+  if (first === 'services') return 'services';
+  if (first === 'markets') return 'markets';
+  if (first === 'guides') return 'guides';
+  if (first === 'tools') return 'tools';
+  if (first === 'suppliers') return 'suppliers';
+  if (['how-we-work', 'who-we-serve', 'confidentiality', 'about', 'case-studies'].includes(first)) return 'trust';
+  return 'default';
+}
+
 export default function App({ initialPath, initialData }: AppProps) {
   const [pathname, setPathname] = useState<string>(() => {
     if (initialPath) return initialPath;
@@ -178,7 +191,11 @@ export default function App({ initialPath, initialData }: AppProps) {
   );
 
   return (
-    <div dir={lang === 'ar' ? 'rtl' : 'ltr'} className="min-h-screen bg-white text-[#3D4654] overflow-x-clip pb-[76px] lg:pb-0">
+    <div
+      dir={lang === 'ar' ? 'rtl' : 'ltr'}
+      data-section={sectionForPath(basePath)}
+      className="min-h-screen bg-white text-ink overflow-x-clip pb-[76px] lg:pb-0"
+    >
       {/* Shared Floating Pill Navbar */}
       <Navbar
         lang={lang}

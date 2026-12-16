@@ -231,60 +231,65 @@ export const SubPages: React.FC<SubPagesProps> = ({
         : ARCHIVE_DOSSIERS.filter((d) => d.category === dossierFilter);
 
     return (
-      <main className="pt-24 sm:pt-28 lg:pt-32 pb-20 bg-white overflow-x-clip">
-        <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          {/* Hero with newly generated 3D Case Dossiers render */}
-          <section className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-12 items-center">
-            <div className="xl:col-span-6 space-y-4">
-              <Breadcrumbs
-                lang={lang}
-                items={[{ label: isRtl ? 'من أعمالنا' : 'Case Studies' }]}
-                onNavigate={onNavigate}
-              />
-              <div className="ch-pill">
-                <Lock className="w-3.5 h-3.5" />
-                <span>
-                  {isRtl
-                    ? 'ملفات شحن مجهّلة الهوية · حماية NDA 100%'
-                    : 'Anonymized Shipping Dossiers · 100% NDA Protected'}
-                </span>
-              </div>
-              <h1 className="text-[30px] sm:text-4xl xl:text-[44px] font-black text-[#0B2D61] leading-[1.15] text-balance">
-                {isRtl ? (
-                  <>
-                    نماذج حقيقية من أرض الميدان في{' '}
-                    <span className="text-[#0E7C86]">جوانزو وفوشان</span>
-                  </>
-                ) : (
-                  <>
-                    Real Ground Execution Out of{' '}
-                    <span className="text-[#0E7C86]">Guangzhou & Foshan</span>
-                  </>
-                )}
-              </h1>
-              <p className="text-base text-[#3D4654] leading-[1.8]">
-                {isRtl
-                  ? 'احتراماً لميثاق السرية (NDA)، لا ننشر أبداً أسماء عملائنا أو شعاراتهم أو مصانعهم، ونشارك فقط الأرقام التشغيلية ونماذج الفحص والتجميع والشهادات الموثّقة.'
-                  : 'In strict compliance with our NDA vault, we never publish client names, logos, or factories—sharing only verified operational execution, QC outcomes, and container consolidation dossiers.'}
-              </p>
-            </div>
-
-            <div className="xl:col-span-6">
-              <div className="rounded-[28px] xl:rounded-[34px] overflow-hidden border border-[#E3E8EE] card-shadow bg-[#F4F6F9]">
-                <img loading="lazy" decoding="async"
-                  src={ASSETS.caseDossiers}
-                  alt={
-                    isRtl
-                      ? 'أرشيف ملفات الشحن المفحوصة والمجهّلة في حول العالم'
-                      : '3D archive of sealed anonymized Around Global shipping dossiers and inspected containers'
-                  }
-                  className="w-full h-full object-cover aspect-[3/2]"
-                  referrerPolicy="no-referrer"
+      <main className="pb-20 bg-white overflow-x-clip">
+        <div className="bg-midnight pt-24 sm:pt-28 lg:pt-32 pb-12 sm:pb-16 lg:pb-20">
+          <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8">
+            {/* Hero with newly generated 3D Case Dossiers render */}
+            <section className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-12 items-center">
+              <div className="xl:col-span-6 space-y-4">
+                <Breadcrumbs
+                  lang={lang}
+                  items={[{ label: isRtl ? 'من أعمالنا' : 'Case Studies' }]}
+                  onNavigate={onNavigate}
+                  tone="dark"
                 />
+                <div className="ch-pill-dark">
+                  <Lock className="w-3.5 h-3.5" />
+                  <span>
+                    {isRtl
+                      ? 'ملفات شحن مجهّلة الهوية · حماية NDA 100%'
+                      : 'Anonymized Shipping Dossiers · 100% NDA Protected'}
+                  </span>
+                </div>
+                <h1 className="text-[30px] sm:text-4xl xl:text-[44px] font-black text-white leading-[1.15] text-balance">
+                  {isRtl ? (
+                    <>
+                      نماذج حقيقية من أرض الميدان في{' '}
+                      <span className="text-mint">جوانزو وفوشان</span>
+                    </>
+                  ) : (
+                    <>
+                      Real Ground Execution Out of{' '}
+                      <span className="text-mint">Guangzhou & Foshan</span>
+                    </>
+                  )}
+                </h1>
+                <p className="text-base text-white/80 leading-[1.8]">
+                  {isRtl
+                    ? 'احتراماً لميثاق السرية (NDA)، لا ننشر أبداً أسماء عملائنا أو شعاراتهم أو مصانعهم، ونشارك فقط الأرقام التشغيلية ونماذج الفحص والتجميع والشهادات الموثّقة.'
+                    : 'In strict compliance with our NDA vault, we never publish client names, logos, or factories—sharing only verified operational execution, QC outcomes, and container consolidation dossiers.'}
+                </p>
               </div>
-            </div>
-          </section>
 
+              <div className="xl:col-span-6">
+                <div className="rounded-[28px] xl:rounded-[34px] overflow-hidden border border-white/10 card-shadow bg-white/5">
+                  <img loading="lazy" decoding="async"
+                    src={ASSETS.caseDossiers}
+                    alt={
+                      isRtl
+                        ? 'أرشيف ملفات الشحن المفحوصة والمجهّلة في حول العالم'
+                        : '3D archive of sealed anonymized Around Global shipping dossiers and inspected containers'
+                    }
+                    className="w-full h-full object-cover aspect-[3/2]"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 space-y-12">
           {/* Filter Pills */}
           <div className="flex flex-wrap gap-2" role="tablist">
             {filterTabs.map((tab) => {
@@ -298,8 +303,8 @@ export const SubPages: React.FC<SubPagesProps> = ({
                   onClick={() => setDossierFilter(tab.id)}
                   className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer border ${
                     active
-                      ? 'bg-[#0B2D61] text-white border-[#0B2D61] shadow-sm'
-                      : 'bg-[#F4F6F9] text-[#3D4654] border-[#E3E8EE] hover:border-[#0E7C86]/60 hover:text-[#0B2D61]'
+                      ? 'bg-navy text-white border-navy shadow-sm'
+                      : 'bg-white text-navy border-edge hover:border-navy'
                   }`}
                 >
                   {tab[lang]}
@@ -313,36 +318,36 @@ export const SubPages: React.FC<SubPagesProps> = ({
             {visibleDossiers.map((d) => (
               <article
                 key={d.id}
-                className="rounded-[28px] border border-[#E3E8EE] overflow-hidden bg-white flex flex-col justify-between hover:shadow-xl hover:border-[#0E7C86]/50 transition-all"
+                className="rounded-[28px] border border-hair overflow-hidden bg-white flex flex-col justify-between hover:shadow-xl hover:border-navy/40 transition-all"
               >
                 <div>
-                  <div className="relative aspect-[16/10] bg-[#F4F6F9] overflow-hidden">
+                  <div className="relative aspect-[16/10] bg-fog overflow-hidden">
                     <img loading="lazy" decoding="async"
                       src={d.image}
                       alt={d.title[lang]}
                       className="w-full h-full object-cover"
                       referrerPolicy="no-referrer"
                     />
-                    <span className="absolute top-3.5 start-3.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm border border-[#E3E8EE] text-[11px] font-extrabold text-[#0B2D61]">
-                      {d.tag[lang]} · <span className="text-[#0E7C86]">{d.status[lang]}</span>
+                    <span className="absolute top-3.5 start-3.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm border border-hair text-[11px] font-extrabold text-navy">
+                      {d.tag[lang]} · <span className="text-verified-deep">{d.status[lang]}</span>
                     </span>
                   </div>
                   <div className="p-6 space-y-2.5">
-                    <h2 className="text-lg sm:text-xl font-extrabold text-[#0B2D61] leading-snug">
+                    <h2 className="text-lg sm:text-xl font-extrabold text-navy leading-snug">
                       {d.title[lang]}
                     </h2>
-                    <p className="text-xs font-bold text-[#7A8699]">{d.meta[lang]}</p>
-                    <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed">{d.summary[lang]}</p>
+                    <p className="text-xs font-bold text-meta">{d.meta[lang]}</p>
+                    <p className="text-base sm:text-sm text-ink leading-relaxed">{d.summary[lang]}</p>
                   </div>
                 </div>
                 <div className="px-6 pb-6 space-y-4">
-                  <div className="grid grid-cols-3 gap-2 rounded-2xl bg-[#F4F6F9] p-3 border border-[#E3E8EE]">
+                  <div className="grid grid-cols-3 gap-2 rounded-2xl bg-fog p-3 border border-hair">
                     {d.metrics.map((m, idx) => (
                       <div key={idx} className="text-center min-w-0">
-                        <p className="font-latin text-xs sm:text-sm font-bold text-[#0B2D61] truncate" dir="ltr">
+                        <p className="font-latin text-xs sm:text-sm font-bold text-navy truncate" dir="ltr">
                           {m.value}
                         </p>
-                        <p className="text-[10.5px] font-semibold text-[#7A8699] leading-tight">
+                        <p className="text-[10.5px] font-semibold text-meta leading-tight">
                           {m.label[lang]}
                         </p>
                       </div>
@@ -357,7 +362,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
                         source: `case_${d.id}`,
                       })
                     }
-                    className="w-full py-3 rounded-full bg-[#0B2D61] hover:bg-[#0E7C86] text-white text-sm font-bold cursor-pointer transition-colors"
+                    className="w-full py-3 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-sm font-bold cursor-pointer transition-colors"
                   >
                     {isRtl ? 'ناقش مشروعاً مشابهاً' : 'Discuss a Similar Project'}
                   </button>
@@ -434,12 +439,12 @@ export const SubPages: React.FC<SubPagesProps> = ({
                   : 'Privacy & Commercial Confidentiality Policy · Updated 2026'}
               </span>
             </div>
-            <h1 className="text-[30px] sm:text-4xl lg:text-[44px] font-black text-[#0B2D61] leading-[1.16]">
+            <h1 className="text-[30px] sm:text-4xl lg:text-[44px] font-black text-navy leading-[1.16]">
               {isRtl
                 ? 'سياسة الخصوصية وحماية بيانات الصفقات'
                 : 'Privacy Policy & Commercial Data Protection'}
             </h1>
-            <p className="text-base text-[#3D4654] leading-[1.8]">
+            <p className="text-base text-ink leading-[1.8]">
               {isRtl
                 ? 'في حول العالم للاستيراد والتصدير، الخصوصية ليست بنداً شكلياً بل أساس نموذج عملنا كمكتب مشترياتك الخاص في جوانزو منذ 2022.'
                 : 'At Around Global Trading Co., privacy is not a formality—it is the core foundation of how we operate as your private purchasing office in Guangzhou since 2022.'}
@@ -450,24 +455,24 @@ export const SubPages: React.FC<SubPagesProps> = ({
             {policySections.map((sec, idx) => (
               <section
                 key={idx}
-                className="rounded-[24px] border border-[#E3E8EE] bg-[#F4F6F9]/75 p-5 sm:p-7 space-y-2.5"
+                className="rounded-[24px] border border-hair bg-fog/75 p-5 sm:p-7 space-y-2.5"
               >
-                <h2 className="text-lg sm:text-xl font-black text-[#0B2D61]">
+                <h2 className="text-lg sm:text-xl font-black text-navy">
                   {sec.title[lang]}
                 </h2>
-                <p className="text-base text-[#3D4654] leading-[1.85]">
+                <p className="text-base text-ink leading-[1.85]">
                   {sec.body[lang]}
                 </p>
               </section>
             ))}
           </div>
 
-          <div className="rounded-[24px] bg-[#E3F3F2] border border-[#8ED1CE] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="rounded-[24px] bg-verified-tint border border-mint p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
-              <p className="text-base sm:text-sm font-extrabold text-[#0B2D61]">
+              <p className="text-base sm:text-sm font-extrabold text-navy">
                 {isRtl ? 'استفسارات الخصوصية واتفاقيات NDA:' : 'Privacy & NDA Inquiries:'}
               </p>
-              <p className="font-latin text-xs sm:text-sm font-semibold text-[#0E7C86]" dir="ltr">
+              <p className="font-latin text-xs sm:text-sm font-semibold text-verified-deep" dir="ltr">
                 {CONTACT.email} · {CONTACT.phoneDisplay}
               </p>
             </div>
@@ -477,7 +482,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
                 e.preventDefault();
                 onNavigate('/confidentiality');
               }}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#0B2D61] hover:bg-[#0E7C86] text-white text-xs sm:text-sm font-bold transition-colors shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-xs sm:text-sm font-bold transition-colors shrink-0"
             >
               <span>{isRtl ? 'استعرض ميثاق السرية والأمان' : 'View Confidentiality Vault'}</span>
               <ForwardIcon className="w-4 h-4 shrink-0" />
@@ -525,107 +530,112 @@ export const SubPages: React.FC<SubPagesProps> = ({
     ];
 
     return (
-      <main className="pt-24 sm:pt-28 lg:pt-32 pb-20 bg-white overflow-x-clip">
-        <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 space-y-14 sm:space-y-18">
-          <section className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-12 items-center">
-            <div className="xl:col-span-6 space-y-5">
-              <Breadcrumbs
-                lang={lang}
-                items={[{ label: isRtl ? 'من نحن' : 'About Us' }]}
-                onNavigate={onNavigate}
-              />
-              <div className="ch-pill">
-                <span>
-                  {isRtl
-                    ? 'تأسست 2022 · المقر الرئيسي في جوانزو بالقرب من معرض كانتون'
-                    : 'Founded 2022 · Guangzhou HQ Steps from the Canton Fair'}
-                </span>
-              </div>
-              <h1 className="text-[30px] sm:text-4xl xl:text-[44px] font-black text-[#0B2D61] leading-[1.15]">
-                {copy.brandName}
-              </h1>
-              <p className="text-base sm:text-lg font-extrabold text-[#0E7C86]">
-                {isRtl
-                  ? 'انتشار عالمي، وأثر محلي — مكتب مشترياتك الخاص في الصين'
-                  : 'Global Reach. Local Impact. — Your Private Purchasing Office in China'}
-              </p>
-              <p className="text-base text-[#3D4654] leading-[1.85]">
-                {isRtl
-                  ? `تأسست حول العالم للاستيراد والتصدير عام 2022 في مدينة جوانزو (على بُعد دقائق من معرض كانتون الدولي) بإشراف المدير التنفيذي ${CONTACT.ceoAr} لتكون الذراع الميدانية الموثوقة للتجّار والمقاولين وأصحاب المشاريع الجادة في السعودية والإمارات واليمن والمغرب والجزائر. نعمل بفريق يتحدث العربية والصينية والإنجليزية لحماية صفقاتك من المصنع حتى مستودعك.`
-                  : `Founded in 2022 in Guangzhou (minutes from the Canton Fair) and led by CEO ${CONTACT.ceoEn}, Around Global operates as a private on-the-ground purchasing office for serious traders, contractors, and institutional buyers across Saudi Arabia, the UAE, Yemen, Morocco, and Algeria—backed by a trilingual Arabic, Chinese, and English team.`}
-              </p>
-
-              <div className="rounded-2xl bg-[#F4F6F9] border border-[#E3E8EE] px-5 py-4 flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <p className="text-xs font-bold text-[#7A8699]">
-                    {isRtl ? 'المدير التنفيذي والمؤسس' : 'Chief Executive Officer'}
-                  </p>
-                  <p className="text-base font-black text-[#0B2D61]">
-                    {isRtl ? CONTACT.ceoAr : CONTACT.ceoEn}
-                  </p>
-                </div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0E7C86]">
-                  <MapPin className="w-4 h-4 shrink-0" />
-                  <span>{isRtl ? 'جوانزو، الصين' : 'Guangzhou, China'}</span>
-                </span>
-              </div>
-            </div>
-
-            <div className="xl:col-span-6">
-              <div className="rounded-[28px] xl:rounded-[34px] overflow-hidden border border-[#E3E8EE] card-shadow bg-[#F4F6F9]">
-                <img loading="lazy" decoding="async"
-                  src={ASSETS.guangzhouOffice}
-                  alt={
-                    isRtl
-                      ? 'مكتب حول العالم الخاص للمشتريات في جوانزو بالقرب من برج كانتون'
-                      : 'Around Global private purchasing office in Guangzhou near Canton Tower'
-                  }
-                  className="w-full h-full object-cover aspect-[3/2]"
-                  referrerPolicy="no-referrer"
+      <main className="pb-20 bg-white overflow-x-clip">
+        <div className="bg-midnight pt-24 sm:pt-28 lg:pt-32 pb-12 sm:pb-16 lg:pb-20">
+          <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8">
+            <section className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-12 items-center">
+              <div className="xl:col-span-6 space-y-5">
+                <Breadcrumbs
+                  lang={lang}
+                  items={[{ label: isRtl ? 'من نحن' : 'About Us' }]}
+                  onNavigate={onNavigate}
+                  tone="dark"
                 />
-              </div>
-            </div>
-          </section>
+                <div className="ch-pill-dark">
+                  <span>
+                    {isRtl
+                      ? 'تأسست 2022 · المقر الرئيسي في جوانزو بالقرب من معرض كانتون'
+                      : 'Founded 2022 · Guangzhou HQ Steps from the Canton Fair'}
+                  </span>
+                </div>
+                <h1 className="text-[30px] sm:text-4xl xl:text-[44px] font-black text-white leading-[1.15]">
+                  {copy.brandName}
+                </h1>
+                <p className="text-base sm:text-lg font-extrabold text-mint">
+                  {isRtl
+                    ? 'انتشار عالمي، وأثر محلي — مكتب مشترياتك الخاص في الصين'
+                    : 'Global Reach. Local Impact. — Your Private Purchasing Office in China'}
+                </p>
+                <p className="text-base text-white/80 leading-[1.85]">
+                  {isRtl
+                    ? `تأسست حول العالم للاستيراد والتصدير عام 2022 في مدينة جوانزو (على بُعد دقائق من معرض كانتون الدولي) بإشراف المدير التنفيذي ${CONTACT.ceoAr} لتكون الذراع الميدانية الموثوقة للتجّار والمقاولين وأصحاب المشاريع الجادة في السعودية والإمارات واليمن والمغرب والجزائر. نعمل بفريق يتحدث العربية والصينية والإنجليزية لحماية صفقاتك من المصنع حتى مستودعك.`
+                    : `Founded in 2022 in Guangzhou (minutes from the Canton Fair) and led by CEO ${CONTACT.ceoEn}, Around Global operates as a private on-the-ground purchasing office for serious traders, contractors, and institutional buyers across Saudi Arabia, the UAE, Yemen, Morocco, and Algeria—backed by a trilingual Arabic, Chinese, and English team.`}
+                </p>
 
+                <div className="rounded-2xl bg-white/[0.07] border border-white/10 px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p className="text-xs font-bold text-white/70">
+                      {isRtl ? 'المدير التنفيذي والمؤسس' : 'Chief Executive Officer'}
+                    </p>
+                    <p className="text-base font-black text-white">
+                      {isRtl ? CONTACT.ceoAr : CONTACT.ceoEn}
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-mint">
+                    <MapPin className="w-4 h-4 shrink-0" />
+                    <span>{isRtl ? 'جوانزو، الصين' : 'Guangzhou, China'}</span>
+                  </span>
+                </div>
+              </div>
+
+              <div className="xl:col-span-6">
+                <div className="rounded-[28px] xl:rounded-[34px] overflow-hidden border border-white/10 card-shadow bg-white/5">
+                  <img loading="lazy" decoding="async"
+                    src={ASSETS.guangzhouOffice}
+                    alt={
+                      isRtl
+                        ? 'مكتب حول العالم الخاص للمشتريات في جوانزو بالقرب من برج كانتون'
+                        : 'Around Global private purchasing office in Guangzhou near Canton Tower'
+                    }
+                    className="w-full h-full object-cover aspect-[3/2]"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 space-y-14 sm:space-y-18">
           {/* Proof Numbers Strip */}
           <section className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {proofStats.map((stat, idx) => (
               <div
                 key={idx}
-                className="rounded-[24px] bg-[#F4F6F9] border border-[#E3E8EE] p-5 sm:p-6 text-center space-y-1.5"
+                className="rounded-[24px] bg-fog border border-hair p-5 sm:p-6 text-center space-y-1.5"
               >
-                <p className="font-latin text-3xl sm:text-4xl font-black text-[#0B2D61]" dir="ltr">
+                <p className="font-latin text-3xl sm:text-4xl font-black text-navy" dir="ltr">
                   {stat.value}
                 </p>
-                <p className="text-xs sm:text-sm font-bold text-[#3D4654]">{stat.label[lang]}</p>
+                <p className="text-xs sm:text-sm font-bold text-ink">{stat.label[lang]}</p>
               </div>
             ))}
           </section>
 
           {/* Vision & Mission */}
           <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-[28px] border border-[#E3E8EE] bg-white p-6 sm:p-8 space-y-3 card-shadow">
-              <div className="w-11 h-11 rounded-2xl bg-[#E3F3F2] text-[#0E7C86] flex items-center justify-center">
+            <div className="rounded-[28px] border border-hair bg-white p-6 sm:p-8 space-y-3 card-shadow">
+              <div className="w-11 h-11 rounded-2xl bg-accent-tint text-accent flex items-center justify-center">
                 <Eye className="w-5 h-5" />
               </div>
-              <h2 className="text-xl font-black text-[#0B2D61]">
+              <h2 className="text-xl font-black text-navy">
                 {isRtl ? 'رؤيتنا' : 'Our Vision'}
               </h2>
-              <p className="text-base text-[#3D4654] leading-[1.8]">
+              <p className="text-base text-ink leading-[1.8]">
                 {isRtl
                   ? 'أن نكون المرجع الأول والأكثر موثوقية للتاجر والمستثمر العربي في الصين — عبر تحويل الاستيراد من مخاطرة عن بُعد إلى عملية هندسية محمية وشفافة.'
                   : 'To be the premier private purchasing benchmark for Arab traders and investors in China—transforming cross-border sourcing from remote risk into an engineered, protected discipline.'}
               </p>
             </div>
 
-            <div className="rounded-[28px] border border-[#E3E8EE] bg-white p-6 sm:p-8 space-y-3 card-shadow">
-              <div className="w-11 h-11 rounded-2xl bg-[#E3F3F2] text-[#0E7C86] flex items-center justify-center">
+            <div className="rounded-[28px] border border-hair bg-white p-6 sm:p-8 space-y-3 card-shadow">
+              <div className="w-11 h-11 rounded-2xl bg-accent-tint text-accent flex items-center justify-center">
                 <Target className="w-5 h-5" />
               </div>
-              <h2 className="text-xl font-black text-[#0B2D61]">
+              <h2 className="text-xl font-black text-navy">
                 {isRtl ? 'رسالتنا' : 'Our Mission'}
               </h2>
-              <p className="text-base text-[#3D4654] leading-[1.8]">
+              <p className="text-base text-ink leading-[1.8]">
                 {isRtl
                   ? 'تمكين الشركات وأصحاب المشاريع من الوصول المباشر للمصانع الصينية الحقيقية، مع ضمان مطابقة الجودة والشهادات الجمركية وحماية سرية المورّدين والصفقات بنسبة 100%.'
                   : 'Empowering commercial buyers and project owners with direct access to audited Chinese factories while guaranteeing field-verified quality, pre-sailing customs compliance, and 100% supplier confidentiality.'}
@@ -634,7 +644,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
           </section>
 
           {/* Core Values: مترابطون · مبتكرون · موثوقون */}
-          <section className="rounded-[28px] xl:rounded-[34px] bg-[#0B2D61] text-white p-6 sm:p-9 space-y-7">
+          <section className="rounded-[28px] xl:rounded-[34px] bg-navy text-white p-6 sm:p-9 space-y-7">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-1.5">
                 <div className="ch-pill-dark">
@@ -648,7 +658,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenModal({ source: 'about_values_cta' })}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#0E7C86] hover:bg-[#0A5C6B] text-white text-sm font-extrabold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-extrabold transition-colors cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4 shrink-0" />
                 <span>{isRtl ? 'تواصل مع فريق جوانزو' : 'Connect with Guangzhou Team'}</span>
@@ -661,8 +671,8 @@ export const SubPages: React.FC<SubPagesProps> = ({
                   key={idx}
                   className="rounded-2xl bg-white/[0.07] border border-white/12 p-5 space-y-2"
                 >
-                  <h3 className="text-lg font-extrabold text-[#8ED1CE]">{v.title[lang]}</h3>
-                  <p className="text-base sm:text-sm text-white/82 leading-relaxed">{v.desc[lang]}</p>
+                  <h3 className="text-lg font-extrabold text-mint">{v.title[lang]}</h3>
+                  <p className="text-base sm:text-sm text-white/80 leading-relaxed">{v.desc[lang]}</p>
                 </div>
               ))}
             </div>
@@ -721,30 +731,30 @@ export const SubPages: React.FC<SubPagesProps> = ({
                   <span>{isRtl ? 'مكتب جوانزو المباشر' : 'Direct Guangzhou Deal Desk'}</span>
                 </span>
                 <span
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4F6F9] border border-[#E3E8EE] text-xs font-bold text-[#0B2D61] font-latin tabular-nums"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-fog border border-hair text-xs font-bold text-navy font-latin tabular-nums"
                   dir="ltr"
                   suppressHydrationWarning
                 >
-                  <Clock className="w-3.5 h-3.5 text-[#0E7C86]" />
+                  <Clock className="w-3.5 h-3.5 text-accent" />
                   <span>Guangzhou UTC+8 · {gzTime}</span>
                 </span>
               </div>
 
-              <h1 className="text-[30px] sm:text-4xl xl:text-[44px] font-black text-[#0B2D61] leading-[1.16] text-balance">
+              <h1 className="text-[30px] sm:text-4xl xl:text-[44px] font-black text-navy leading-[1.16] text-balance">
                 {isRtl ? (
                   <>
                     تواصل مباشرة مع{' '}
-                    <span className="text-[#0E7C86]">مكتب مشترياتك في الصين</span>
+                    <span className="text-accent">مكتب مشترياتك في الصين</span>
                   </>
                 ) : (
                   <>
                     Connect Directly with{' '}
-                    <span className="text-[#0E7C86]">Your Guangzhou Desk</span>
+                    <span className="text-accent">Your Guangzhou Desk</span>
                   </>
                 )}
               </h1>
 
-              <p className="text-base text-[#3D4654] leading-[1.8]">
+              <p className="text-base text-ink leading-[1.8]">
                 {isRtl
                   ? 'أسرع طريقة لبدء صفقتك هي عبر واتساب المباشر مع فريقنا العربي في جوانزو — أو عبر البريد الرسمي لإرسال كراسات الشروط والمخططات الهندسية.'
                   : 'The fastest way to kick off a sourcing or QC brief is WhatsApp with our Arabic/English desk in Guangzhou—or official email for formal BOQs and AutoCAD drawings.'}
@@ -756,16 +766,16 @@ export const SubPages: React.FC<SubPagesProps> = ({
                   href={buildWhatsAppUrl({ lang, source: 'contact_direct_whatsapp' })}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3.5 p-4 rounded-2xl border border-[#0E7C86]/45 bg-[#E3F3F2]/60 hover:bg-[#E3F3F2] transition-colors"
+                  className="flex items-center gap-3.5 p-4 rounded-2xl border border-transparent bg-action hover:bg-action-hover transition-colors"
                 >
-                  <div className="w-11 h-11 rounded-xl bg-[#0E7C86] text-white flex items-center justify-center shrink-0">
+                  <div className="w-11 h-11 rounded-xl bg-navy text-white flex items-center justify-center shrink-0">
                     <Phone className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[11px] font-bold text-[#0E7C86]">
+                    <p className="text-[11px] font-bold text-on-action">
                       {isRtl ? 'واتساب · هاتف · وي شات' : 'WhatsApp · Phone · WeChat'}
                     </p>
-                    <p className="font-latin text-sm font-extrabold text-[#0B2D61]" dir="ltr">
+                    <p className="font-latin text-sm font-extrabold text-navy" dir="ltr">
                       {CONTACT.phoneDisplay}
                     </p>
                   </div>
@@ -773,16 +783,16 @@ export const SubPages: React.FC<SubPagesProps> = ({
 
                 <a
                   href={`mailto:${CONTACT.email}`}
-                  className="flex items-center gap-3.5 p-4 rounded-2xl border border-[#E3E8EE] bg-[#F4F6F9] hover:border-[#0E7C86] transition-colors"
+                  className="flex items-center gap-3.5 p-4 rounded-2xl border border-hair bg-fog hover:border-navy transition-colors"
                 >
-                  <div className="w-11 h-11 rounded-xl bg-[#0B2D61] text-white flex items-center justify-center shrink-0">
+                  <div className="w-11 h-11 rounded-xl bg-navy text-white flex items-center justify-center shrink-0">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[11px] font-bold text-[#7A8699]">
+                    <p className="text-[11px] font-bold text-meta">
                       {isRtl ? 'البريد الرسمي' : 'Official Email'}
                     </p>
-                    <p className="font-latin text-xs sm:text-sm font-extrabold text-[#0B2D61] truncate" dir="ltr">
+                    <p className="font-latin text-xs sm:text-sm font-extrabold text-navy truncate" dir="ltr">
                       {CONTACT.email}
                     </p>
                   </div>
@@ -790,8 +800,8 @@ export const SubPages: React.FC<SubPagesProps> = ({
               </div>
 
               {/* Official Payment Safety Seal */}
-              <div className="rounded-2xl bg-[#0B2D61] text-white px-4 py-3.5 flex items-start gap-2.5 text-xs sm:text-sm font-bold">
-                <CheckCircle2 className="w-4 h-4 text-[#8ED1CE] shrink-0 mt-0.5" />
+              <div className="rounded-2xl bg-navy text-white px-4 py-3.5 flex items-start gap-2.5 text-xs sm:text-sm font-bold">
+                <CheckCircle2 className="w-4 h-4 text-mint shrink-0 mt-0.5" />
                 <span>
                   {isRtl
                     ? 'نستقبل المدفوعات على حساب الشركة البنكي الرسمي فقط — ولا نطلب أي تحويلات لحسابات شخصية.'
@@ -801,7 +811,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
             </div>
 
             <div className="xl:col-span-6 space-y-4">
-              <div className="rounded-[28px] xl:rounded-[34px] overflow-hidden border border-[#E3E8EE] card-shadow bg-[#F4F6F9]">
+              <div className="rounded-[28px] xl:rounded-[34px] overflow-hidden border border-hair card-shadow bg-fog">
                 <img loading="lazy" decoding="async"
                   src={ASSETS.guangzhouOffice}
                   alt={isRtl ? 'مكتب حول العالم في جوانزو' : 'Around Global Guangzhou Office'}
@@ -809,9 +819,9 @@ export const SubPages: React.FC<SubPagesProps> = ({
                   referrerPolicy="no-referrer"
                 />
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 px-2 text-xs font-bold text-[#7A8699]">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-2 text-xs font-bold text-meta">
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4 text-[#0E7C86]" />
+                  <MapPin className="w-4 h-4 text-accent" />
                   <span>
                     {isRtl
                       ? 'جوانزو، مقاطعة قوانغدونغ، الصين (بالقرب من معرض كانتون)'
@@ -826,12 +836,12 @@ export const SubPages: React.FC<SubPagesProps> = ({
           {/* Bottom Grid: Structured Fallback Inquiry Form + WeChat QR Card */}
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 xl:gap-8 items-start">
             {/* Structured Inquiry Form */}
-            <div className="lg:col-span-8 rounded-[28px] bg-[#F4F6F9] border border-[#E3E8EE] p-6 sm:p-8 space-y-5">
+            <div className="lg:col-span-8 rounded-[28px] bg-fog border border-hair p-6 sm:p-8 space-y-5">
               <div className="space-y-1.5">
-                <h2 className="text-xl sm:text-2xl font-black text-[#0B2D61]">
+                <h2 className="text-xl sm:text-2xl font-black text-navy">
                   {isRtl ? 'اطلب عرض سعر' : 'Request a quote'}
                 </h2>
-                <p className="text-base text-[#3D4654]">
+                <p className="text-base text-ink">
                   {isRtl
                     ? 'املأ النموذج القصير، وبعد الإرسال يفتح واتساب بإجاباتك وتصلنا نسخة على البريد الرسمي.'
                     : 'Fill in the short form. WhatsApp opens with your answers and a copy reaches our official email.'}
@@ -842,60 +852,60 @@ export const SubPages: React.FC<SubPagesProps> = ({
             </div>
 
             {/* WeChat QR & Office Verification Card */}
-            <div data-track-view="wechat_qr_view" className="lg:col-span-4 rounded-[28px] bg-white border border-[#E3E8EE] card-shadow p-6 sm:p-7 space-y-5">
+            <div data-track-view="wechat_qr_view" className="lg:col-span-4 rounded-[28px] bg-white border border-hair card-shadow p-6 sm:p-7 space-y-5">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-xl bg-[#E3F3F2] text-[#0E7C86] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-accent-tint text-accent flex items-center justify-center shrink-0">
                   <QrCode className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-[#0E7C86]">WeChat · جوانزو</p>
-                  <h3 className="text-base font-black text-[#0B2D61]">
+                  <p className="text-xs font-bold text-accent">WeChat · جوانزو</p>
+                  <h3 className="text-base font-black text-navy">
                     {isRtl ? 'التواصل عبر وي شات (WeChat)' : 'Connect on WeChat'}
                   </h3>
                 </div>
               </div>
 
               {/* Clean Brand-Locked Architectural QR Visual */}
-              <div className="rounded-2xl bg-[#F4F6F9] border border-[#E3E8EE] p-5 flex flex-col items-center gap-3 text-center">
-                <div className="w-36 h-36 rounded-2xl bg-white p-3 border border-[#E3E8EE] flex items-center justify-center">
+              <div className="rounded-2xl bg-fog border border-hair p-5 flex flex-col items-center gap-3 text-center">
+                <div className="w-36 h-36 rounded-2xl bg-white p-3 border border-hair flex items-center justify-center">
                   <svg
                     viewBox="0 0 100 100"
-                    className="w-full h-full text-[#0B2D61]"
+                    className="w-full h-full text-navy"
                     aria-label="Around Global WeChat Contact Code"
                   >
                     <rect x="4" y="4" width="28" height="28" rx="4" fill="none" stroke="currentColor" strokeWidth="6" />
-                    <rect x="12" y="12" width="12" height="12" rx="2" fill="#0E7C86" />
+                    <rect x="12" y="12" width="12" height="12" rx="2" fill="currentColor" />
                     <rect x="68" y="4" width="28" height="28" rx="4" fill="none" stroke="currentColor" strokeWidth="6" />
-                    <rect x="76" y="12" width="12" height="12" rx="2" fill="#0E7C86" />
+                    <rect x="76" y="12" width="12" height="12" rx="2" fill="currentColor" />
                     <rect x="4" y="68" width="28" height="28" rx="4" fill="none" stroke="currentColor" strokeWidth="6" />
-                    <rect x="12" y="76" width="12" height="12" rx="2" fill="#0E7C86" />
+                    <rect x="12" y="76" width="12" height="12" rx="2" fill="currentColor" />
                     <rect x="42" y="10" width="8" height="8" fill="currentColor" />
                     <rect x="54" y="10" width="6" height="14" fill="currentColor" />
-                    <rect x="42" y="24" width="12" height="8" fill="#0E7C86" />
+                    <rect x="42" y="24" width="12" height="8" fill="currentColor" />
                     <rect x="10" y="42" width="14" height="8" fill="currentColor" />
-                    <rect x="30" y="42" width="16" height="16" rx="3" fill="#0E7C86" />
+                    <rect x="30" y="42" width="16" height="16" rx="3" fill="currentColor" />
                     <rect x="52" y="42" width="12" height="8" fill="currentColor" />
                     <rect x="70" y="42" width="20" height="8" fill="currentColor" />
-                    <rect x="52" y="56" width="16" height="10" fill="#0E7C86" />
+                    <rect x="52" y="56" width="16" height="10" fill="currentColor" />
                     <rect x="74" y="56" width="16" height="14" fill="currentColor" />
                     <rect x="42" y="72" width="14" height="20" fill="currentColor" />
-                    <rect x="62" y="76" width="12" height="16" fill="#0E7C86" />
+                    <rect x="62" y="76" width="12" height="16" fill="currentColor" />
                     <rect x="80" y="78" width="12" height="14" fill="currentColor" />
                   </svg>
                 </div>
                 <div className="space-y-0.5">
-                  <p className="text-[11px] font-bold text-[#7A8699]">
+                  <p className="text-[11px] font-bold text-meta">
                     {isRtl ? 'ابحث برقم المكتب الرسمي على WeChat:' : 'Add official desk number on WeChat:'}
                   </p>
-                  <p className="font-latin text-sm font-black text-[#0B2D61]" dir="ltr">
+                  <p className="font-latin text-sm font-black text-navy" dir="ltr">
                     {CONTACT.phoneDisplay}
                   </p>
                 </div>
               </div>
 
-              <div className="space-y-2 text-xs text-[#3D4654] leading-relaxed">
-                <p className="flex items-center gap-2 font-bold text-[#0B2D61]">
-                  <Lock className="w-3.5 h-3.5 text-[#0E7C86] shrink-0" />
+              <div className="space-y-2 text-xs text-ink leading-relaxed">
+                <p className="flex items-center gap-2 font-bold text-navy">
+                  <Lock className="w-3.5 h-3.5 text-verified shrink-0" />
                   <span>{isRtl ? 'ميثاق سرية NDA تلقائي من أول رسالة' : 'Default NDA from first contact'}</span>
                 </p>
                 <p>
@@ -915,22 +925,22 @@ export const SubPages: React.FC<SubPagesProps> = ({
      5. BRANDED 404 FALLBACK PAGE (for any unrecognized URL or /404)
      ========================================================================== */
   return (
-    <main className="pt-28 sm:pt-32 lg:pt-36 pb-24 bg-[#F4F6F9] overflow-x-clip">
+    <main className="pt-28 sm:pt-32 lg:pt-36 pb-24 bg-fog overflow-x-clip">
       <div className="max-w-[760px] mx-auto px-4 sm:px-6 text-center space-y-6">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#E3E8EE] text-xs font-extrabold text-[#0E7C86]">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-hair text-xs font-extrabold text-accent">
           <Compass className="w-4 h-4" />
           <span className="font-latin" dir="ltr">
             404 · Route Not Found
           </span>
         </div>
 
-        <h1 className="text-[32px] sm:text-5xl font-black text-[#0B2D61] leading-[1.16] text-balance">
+        <h1 className="text-[32px] sm:text-5xl font-black text-navy leading-[1.16] text-balance">
           {isRtl
             ? 'عذراً، هذه الصفحة غير موجودة في مسار الشحن'
             : 'This Page Could Not Be Located'}
         </h1>
 
-        <p className="text-base text-[#3D4654] max-w-[560px] mx-auto leading-relaxed">
+        <p className="text-base text-ink max-w-[560px] mx-auto leading-relaxed">
           {isRtl
             ? 'ربما تغيّر الرابط أو كُتب بشكل غير صحيح. يمكنك العودة للرئيسية، أو استعراض خدماتنا التسع في جوانزو، أو التواصل مباشرة عبر واتساب.'
             : 'The link may have moved or been mistyped. Return to our 14-chapter home page, browse all 9 Guangzhou services, or message our desk directly on WhatsApp.'}
@@ -943,7 +953,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
               e.preventDefault();
               onNavigate('/');
             }}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#0B2D61] hover:bg-[#0E7C86] text-white text-sm font-bold transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-sm font-bold transition-colors"
           >
             <Home className="w-4 h-4 shrink-0" />
             <span>{isRtl ? 'العودة إلى الرئيسية' : 'Back to Home'}</span>
@@ -955,9 +965,9 @@ export const SubPages: React.FC<SubPagesProps> = ({
               e.preventDefault();
               onNavigate('/services');
             }}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-[#E3F3F2] text-[#0B2D61] border border-[#E3E8EE] text-sm font-bold transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-sm font-bold transition-colors"
           >
-            <Layers className="w-4 h-4 text-[#0E7C86] shrink-0" />
+            <Layers className="w-4 h-4 text-accent shrink-0" />
             <span>{isRtl ? 'تصفّح جميع الخدمات' : 'Explore All Services'}</span>
           </a>
 
@@ -965,7 +975,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
             href={buildWhatsAppUrl({ lang, source: 'page_404' })}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#0E7C86] hover:bg-[#0A5C6B] text-white text-sm font-bold transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-bold transition-colors"
           >
             <MessageCircle className="w-4 h-4 shrink-0" />
             <span>{isRtl ? 'تواصل عبر واتساب' : 'WhatsApp Guangzhou'}</span>

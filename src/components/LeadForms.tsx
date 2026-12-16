@@ -16,17 +16,17 @@ const MAX_TOTAL_BYTES = 3 * 1024 * 1024;
 const ACCEPT = 'application/pdf,image/jpeg,image/png,image/webp';
 
 const inputCls =
-  'w-full px-4 py-3 min-h-12 rounded-2xl bg-white border border-[#E3E8EE] focus:border-[#0E7C86] focus:outline-none focus:ring-2 focus:ring-[#0E7C86]/15 text-base text-[#0B2D61] placeholder:text-[#8A94A6]';
+  'w-full px-4 py-3 min-h-12 rounded-2xl bg-white border border-hair focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15 text-base text-navy placeholder:text-meta';
 
 function Field(props: { label: string; required?: boolean; children: React.ReactNode; hint?: string }) {
   return (
     <label className="block space-y-1.5">
-      <span className="text-sm font-extrabold text-[#0B2D61]">
+      <span className="text-sm font-extrabold text-navy">
         {props.label}
-        {props.required && <span className="text-[#C2410C]"> *</span>}
+        {props.required && <span className="text-risk"> *</span>}
       </span>
       {props.children}
-      {props.hint && <span className="block text-xs text-[#5B6676]">{props.hint}</span>}
+      {props.hint && <span className="block text-xs text-meta">{props.hint}</span>}
     </label>
   );
 }
@@ -56,13 +56,13 @@ function FilePicker(props: { lang: Lang; files: File[]; onChange: (f: File[]) =>
   const isAr = props.lang === 'ar';
   return (
     <div className="space-y-1.5">
-      <span className="text-sm font-extrabold text-[#0B2D61]">
+      <span className="text-sm font-extrabold text-navy">
         {props.label}
-        {props.required && <span className="text-[#C2410C]"> *</span>}
+        {props.required && <span className="text-risk"> *</span>}
       </span>
       <label
         htmlFor={id}
-        className="flex items-center justify-center gap-2 min-h-12 px-4 py-3 rounded-2xl border border-dashed border-[#0E7C86]/50 bg-[#F4F9F9] text-[#0E7C86] text-sm font-bold cursor-pointer hover:bg-[#E3F3F2] transition-colors"
+        className="flex items-center justify-center gap-2 min-h-12 px-4 py-3 rounded-2xl border border-dashed border-edge bg-fog text-navy text-sm font-bold cursor-pointer hover:bg-hair hover:border-navy transition-colors"
       >
         <FileUp className="w-4 h-4 shrink-0" />
         <span>
@@ -84,7 +84,7 @@ function FilePicker(props: { lang: Lang; files: File[]; onChange: (f: File[]) =>
         onChange={(e) => props.onChange(Array.from(e.target.files || []).slice(0, 5))}
       />
       {props.files.length > 0 && (
-        <ul className="text-xs text-[#3D4654] space-y-0.5">
+        <ul className="text-xs text-ink space-y-0.5">
           {props.files.map((f) => (
             <li key={f.name} dir="auto">
               {f.name} · {Math.max(1, Math.round(f.size / 1024))} KB
@@ -92,7 +92,7 @@ function FilePicker(props: { lang: Lang; files: File[]; onChange: (f: File[]) =>
           ))}
         </ul>
       )}
-      <span className={`block text-xs ${total > MAX_TOTAL_BYTES ? 'text-[#C2410C] font-bold' : 'text-[#5B6676]'}`}>
+      <span className={`block text-xs ${total > MAX_TOTAL_BYTES ? 'text-risk font-bold' : 'text-meta'}`}>
         {isAr ? 'حتى 5 ملفات، المجموع أقل من 3 ميغابايت.' : 'Up to 5 files, under 3 MB in total.'}
       </span>
     </div>
@@ -240,17 +240,17 @@ export function QuoteForm({ lang, defaultService = '' }: { lang: Lang; defaultSe
       </Field>
       <FilePicker lang={lang} files={files} onChange={setFiles} label={isAr ? 'صورة أو مخطط (اختياري)' : 'Photo or plan (optional)'} />
 
-      {error && <p className="text-sm font-bold text-[#C2410C]">{error}</p>}
+      {error && <p className="text-sm font-bold text-risk">{error}</p>}
 
       <button
         type="submit"
         disabled={busy}
-        className="w-full min-h-12 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#0E7C86] hover:bg-[#0A5C6B] disabled:opacity-70 text-white text-base font-extrabold transition-colors cursor-pointer"
+        className="w-full min-h-12 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-action hover:bg-action-hover disabled:opacity-70 text-on-action text-base font-extrabold transition-colors cursor-pointer"
       >
         {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <MessageCircle className="w-4 h-4 shrink-0" />}
         <span>{isAr ? 'أرسل الطلب وافتح واتساب' : 'Send and open WhatsApp'}</span>
       </button>
-      <p className="text-xs text-[#5B6676] text-center">
+      <p className="text-xs text-meta text-center">
         {isAr ? 'تصلنا نسخة على البريد الرسمي، ونرد في نفس اليوم.' : 'A copy reaches our official email. We reply the same day.'}
       </p>
     </form>
@@ -304,10 +304,10 @@ export function TenderForm({ lang }: { lang: Lang }) {
 
   if (state === 'sent') {
     return (
-      <div className="rounded-2xl bg-[#E3F3F2] border border-[#0E7C86]/30 p-6 space-y-2 text-[#0B2D61]">
-        <CheckCircle2 className="w-6 h-6 text-[#0E7C86]" />
+      <div className="rounded-2xl bg-verified-tint border border-verified/30 p-6 space-y-2 text-navy">
+        <CheckCircle2 className="w-6 h-6 text-verified" />
         <p className="text-lg font-extrabold">{isAr ? 'وصلتنا الكراسة.' : 'We received your documents.'}</p>
-        <p className="text-base text-[#3D4654]">
+        <p className="text-base text-ink">
           {isAr ? `نراجعها ونرد عليك في نفس اليوم على ${f.whatsapp}.` : `We will review them and reply the same day on ${f.whatsapp}.`}
         </p>
       </div>
@@ -345,9 +345,9 @@ export function TenderForm({ lang }: { lang: Lang }) {
       </Field>
       <FilePicker lang={lang} files={files} onChange={setFiles} required label={isAr ? 'كراسة الشروط (PDF) وصور' : 'Tender documents (PDF) and photos'} />
 
-      {error && <p className="text-sm font-bold text-[#C2410C]">{error}</p>}
+      {error && <p className="text-sm font-bold text-risk">{error}</p>}
       {state === 'failed' && (
-        <p className="text-sm font-bold text-[#C2410C]">
+        <p className="text-sm font-bold text-risk">
           {isAr
             ? `ما قدرنا نستلم الملفات الآن. أرسلها على واتساب أو على ${CONTACT.email}.`
             : `We could not receive the files right now. Send them by WhatsApp or to ${CONTACT.email}.`}
@@ -358,7 +358,7 @@ export function TenderForm({ lang }: { lang: Lang }) {
         <button
           type="submit"
           disabled={state === 'busy'}
-          className="flex-1 min-h-12 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#0B2D61] hover:bg-[#08224A] disabled:opacity-70 text-white text-base font-extrabold transition-colors cursor-pointer"
+          className="flex-1 min-h-12 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-action hover:bg-action-hover disabled:opacity-70 text-on-action text-base font-extrabold transition-colors cursor-pointer"
         >
           {state === 'busy' ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileUp className="w-4 h-4 shrink-0" />}
           <span>{isAr ? 'أرسل كراسة الشروط' : 'Submit tender documents'}</span>
@@ -367,9 +367,9 @@ export function TenderForm({ lang }: { lang: Lang }) {
           href={waHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="min-h-12 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-[#F4F6F9] text-[#0B2D61] border border-[#E3E8EE] text-base font-bold transition-colors"
+          className="min-h-12 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-fog text-navy border border-hair text-base font-bold transition-colors"
         >
-          <MessageCircle className="w-4 h-4 text-[#0E7C86] shrink-0" />
+          <MessageCircle className="w-4 h-4 text-navy shrink-0" />
           <span>{isAr ? 'أو أرسلها عبر واتساب' : 'Or send by WhatsApp'}</span>
         </a>
       </div>
@@ -412,7 +412,7 @@ export function QuoteFormSheet({ lang }: { lang: Lang }) {
   if (!open) return null;
   return (
     <div
-      className="fixed inset-0 z-[110] flex items-end sm:items-center justify-center bg-[#061938]/72 backdrop-blur-sm sm:p-6"
+      className="fixed inset-0 z-[110] flex items-end sm:items-center justify-center bg-midnight/72 backdrop-blur-sm sm:p-6"
       onClick={() => setOpen(false)}
       role="dialog"
       aria-modal="true"
@@ -425,8 +425,8 @@ export function QuoteFormSheet({ lang }: { lang: Lang }) {
       >
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-1">
-            <h2 className="text-2xl font-black text-[#0B2D61]">{isAr ? 'اطلب عرض سعر' : 'Request a quote'}</h2>
-            <p className="text-base text-[#3D4654]">
+            <h2 className="text-2xl font-black text-navy">{isAr ? 'اطلب عرض سعر' : 'Request a quote'}</h2>
+            <p className="text-base text-ink">
               {isAr ? 'دقيقة واحدة. بعد الإرسال يفتح واتساب بإجاباتك.' : 'One minute. WhatsApp opens with your answers.'}
             </p>
           </div>
@@ -434,9 +434,9 @@ export function QuoteFormSheet({ lang }: { lang: Lang }) {
             type="button"
             onClick={() => setOpen(false)}
             aria-label={isAr ? 'إغلاق' : 'Close'}
-            className="w-11 h-11 shrink-0 rounded-full bg-[#F4F6F9] hover:bg-[#E3E8EE] flex items-center justify-center cursor-pointer"
+            className="w-11 h-11 shrink-0 rounded-full bg-fog hover:bg-hair flex items-center justify-center cursor-pointer"
           >
-            <X className="w-5 h-5 text-[#0B2D61]" />
+            <X className="w-5 h-5 text-navy" />
           </button>
         </div>
         <QuoteForm lang={lang} />

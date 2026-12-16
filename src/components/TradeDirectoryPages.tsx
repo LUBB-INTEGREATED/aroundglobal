@@ -143,63 +143,67 @@ export const TradeHubPage: React.FC<TradePageProps> = ({ lang, onNavigate, onOpe
   ];
 
   return (
-    <main className="pt-24 sm:pt-28 xl:pt-32 pb-20 bg-[#F4F6F9] overflow-x-clip">
-      <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        {/* Hero */}
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-center">
-          <div className="xl:col-span-7 space-y-4">
-            <Breadcrumbs
-              lang={lang}
-              items={[{ label: isRtl ? 'أدوات وأدلة التاجر' : 'Trade Tools & Directories' }]}
-              onNavigate={onNavigate}
-            />
+    <main className="pb-20 bg-white overflow-x-clip">
+      <div className="hero-grid pt-24 sm:pt-28 xl:pt-32 pb-12 sm:pb-16 xl:pb-20">
+        <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Hero */}
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-center">
+            <div className="xl:col-span-7 space-y-4">
+              <Breadcrumbs
+                lang={lang}
+                items={[{ label: isRtl ? 'أدوات وأدلة التاجر' : 'Trade Tools & Directories' }]}
+                onNavigate={onNavigate}
+              />
 
-            <div className="ch-pill">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>
+              <div className="ch-pill">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>
+                  {isRtl
+                    ? 'مركز بيانات وميدان التاجر · مجاني بالكامل'
+                    : 'Importer Field Intelligence & Calculators · Free Access'}
+                </span>
+              </div>
+
+              <h1 className="text-[30px] sm:text-4xl xl:text-[46px] font-black text-navy leading-[1.15] text-balance">
+                {isRtl ? (
+                  <>
+                    أدوات وأدلة التاجر{' '}
+                    <span className="text-accent">للشراء الذكي من الصين</span>
+                  </>
+                ) : (
+                  <>
+                    China Trade Intelligence{' '}
+                    <span className="text-accent">&amp; Importer Tools</span>
+                  </>
+                )}
+              </h1>
+
+              <p className="text-base text-ink leading-[1.8] max-w-[650px]">
                 {isRtl
-                  ? 'مركز بيانات وميدان التاجر · مجاني بالكامل'
-                  : 'Importer Field Intelligence & Calculators · Free Access'}
-              </span>
+                  ? 'كل ما يحتاجه التاجر والمقاول وصاحب المشروع قبل السفر أو تحويل ريال واحد: دليل مصانع ومعرض كانتون، تقويم المعارض الصينية بعناوين التاكسي الصينية، خريطة المدن الصناعية، حاسبة CBM، ومنظّم رحلتك إلى جوانزو وفوشان.'
+                  : 'Everything a serious Gulf or Arab importer needs before booking a flight or wiring a deposit: Canton Fair factory finder, China exhibitions calendar with Chinese taxi addresses, industrial city maps, CBM calculator, and Guangzhou/Foshan field trip planner.'}
+              </p>
             </div>
 
-            <h1 className="text-[30px] sm:text-4xl xl:text-[46px] font-black text-[#0B2D61] leading-[1.15] text-balance">
-              {isRtl ? (
-                <>
-                  أدوات وأدلة التاجر{' '}
-                  <span className="text-[#0E7C86]">للشراء الذكي من الصين</span>
-                </>
-              ) : (
-                <>
-                  China Trade Intelligence{' '}
-                  <span className="text-[#0E7C86]">&amp; Importer Tools</span>
-                </>
-              )}
-            </h1>
-
-            <p className="text-base text-[#3D4654] leading-[1.8] max-w-[650px]">
-              {isRtl
-                ? 'كل ما يحتاجه التاجر والمقاول وصاحب المشروع قبل السفر أو تحويل ريال واحد: دليل مصانع ومعرض كانتون، تقويم المعارض الصينية بعناوين التاكسي الصينية، خريطة المدن الصناعية، حاسبة CBM، ومنظّم رحلتك إلى جوانزو وفوشان.'
-                : 'Everything a serious Gulf or Arab importer needs before booking a flight or wiring a deposit: Canton Fair factory finder, China exhibitions calendar with Chinese taxi addresses, industrial city maps, CBM calculator, and Guangzhou/Foshan field trip planner.'}
-            </p>
-          </div>
-
-          <div className="xl:col-span-5">
-            <div className="rounded-[28px] xl:rounded-[34px] overflow-hidden border border-[#E3E8EE] card-shadow bg-white">
-              <img loading="lazy" decoding="async"
-                src={ASSETS.gulfPortsHub}
-                alt={
-                  isRtl
-                    ? 'مركز أدوات وبيانات التاجر للشحن والتوريد من الصين إلى الخليج'
-                    : '3D isometric China-to-GCC trade intelligence hub and container logistics'
-                }
-                className="w-full h-full object-cover aspect-[16/10]"
-                referrerPolicy="no-referrer"
-              />
+            <div className="xl:col-span-5">
+              <div className="rounded-[28px] xl:rounded-[34px] overflow-hidden border border-hair card-shadow bg-white">
+                <img loading="lazy" decoding="async"
+                  src={ASSETS.gulfPortsHub}
+                  alt={
+                    isRtl
+                      ? 'مركز أدوات وبيانات التاجر للشحن والتوريد من الصين إلى الخليج'
+                      : '3D isometric China-to-GCC trade intelligence hub and container logistics'
+                  }
+                  className="w-full h-full object-cover aspect-[16/10]"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
             </div>
           </div>
         </div>
+      </div>
 
+      <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 space-y-12">
         {/* 6 Interactive Tools Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {tools.map((tool) => {
@@ -207,25 +211,25 @@ export const TradeHubPage: React.FC<TradePageProps> = ({ lang, onNavigate, onOpe
             return (
               <article
                 key={tool.path}
-                className="group rounded-[26px] bg-white border border-[#E3E8EE] card-shadow overflow-hidden flex flex-col transition-all duration-200 hover:border-[#0E7C86]/60 hover:-translate-y-0.5"
+                className="group rounded-[26px] bg-white border border-hair card-shadow overflow-hidden flex flex-col transition-all duration-200 hover:border-navy/40 hover:-translate-y-0.5"
               >
-                <div className="relative aspect-[16/10] bg-[#F4F6F9] overflow-hidden border-b border-[#E3E8EE]">
+                <div className="relative aspect-[16/10] bg-fog overflow-hidden border-b border-hair">
                   <img loading="lazy" decoding="async"
                     src={tool.image}
                     alt={tool.title[lang]}
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     referrerPolicy="no-referrer"
                   />
-                  <div className="absolute top-3.5 start-3.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-[11px] font-extrabold text-[#0B2D61] border border-[#E3E8EE]">
-                    <Icon className="w-3.5 h-3.5 text-[#0E7C86]" />
+                  <div className="absolute top-3.5 start-3.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-[11px] font-extrabold text-navy border border-hair">
+                    <Icon className="w-3.5 h-3.5 text-accent" />
                     <span className="font-latin">{tool.code}</span>
                   </div>
                 </div>
 
                 <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
                   <div className="space-y-2.5">
-                    <p className="text-[11.5px] font-bold text-[#0E7C86]">{tool.meta[lang]}</p>
-                    <h2 className="text-lg font-black text-[#0B2D61] leading-snug group-hover:text-[#0E7C86] transition-colors">
+                    <p className="text-[11.5px] font-bold text-accent">{tool.meta[lang]}</p>
+                    <h2 className="text-lg font-black text-navy leading-snug underline-offset-4 group-hover:underline">
                       <a
                         href={lang === 'en' ? `/en${tool.path}` : tool.path}
                         onClick={(e) => {
@@ -236,7 +240,7 @@ export const TradeHubPage: React.FC<TradePageProps> = ({ lang, onNavigate, onOpe
                         {tool.title[lang]}
                       </a>
                     </h2>
-                    <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed">{tool.summary[lang]}</p>
+                    <p className="text-base sm:text-sm text-ink leading-relaxed">{tool.summary[lang]}</p>
                   </div>
 
                   <a
@@ -245,7 +249,7 @@ export const TradeHubPage: React.FC<TradePageProps> = ({ lang, onNavigate, onOpe
                       e.preventDefault();
                       onNavigate(tool.path);
                     }}
-                    className="inline-flex items-center justify-center gap-2 w-full min-h-[44px] px-4 py-2.5 rounded-full bg-[#F4F6F9] group-hover:bg-[#0B2D61] text-[#0B2D61] group-hover:text-white text-xs sm:text-sm font-extrabold transition-colors"
+                    className="inline-flex items-center justify-center gap-2 w-full min-h-[44px] px-4 py-2.5 rounded-full bg-fog group-hover:bg-navy text-navy group-hover:text-white text-xs sm:text-sm font-extrabold transition-colors"
                   >
                     <span>{isRtl ? 'افتح الأداة الآن' : 'Open Tool'}</span>
                     <ForwardIcon className="w-4 h-4 shrink-0" />
@@ -262,7 +266,7 @@ export const TradeHubPage: React.FC<TradePageProps> = ({ lang, onNavigate, onOpe
           style={{ background: 'linear-gradient(135deg, #0B2D61 0%, #061938 100%)' }}
         >
           <div className="space-y-2 max-w-[680px]">
-            <p className="text-xs font-bold text-[#8ED1CE]">
+            <p className="text-xs font-bold text-mint">
               {isRtl
                 ? 'فريق جوانزو الميداني · تواصل مباشر بدون وسطاء'
                 : 'Guangzhou Field Team · Direct Execution'}
@@ -288,7 +292,7 @@ export const TradeHubPage: React.FC<TradePageProps> = ({ lang, onNavigate, onOpe
                   : 'Inquiry from Trade Intelligence & Tools Hub',
               })
             }
-            className="w-full lg:w-auto min-h-[48px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#0E7C86] hover:bg-[#0A5C6B] text-white text-sm font-extrabold transition-colors cursor-pointer shrink-0"
+            className="w-full lg:w-auto min-h-[48px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-extrabold transition-colors cursor-pointer shrink-0"
           >
             <MessageCircle className="w-4 h-4 shrink-0" />
             <span>{isRtl ? 'تواصل مع مكتب جوانزو' : 'Message Guangzhou Desk'}</span>
@@ -355,71 +359,75 @@ export const ChinaExhibitionsPage: React.FC<TradePageProps> = ({ lang, onNavigat
   };
 
   return (
-    <main className="pt-24 sm:pt-28 xl:pt-32 pb-20 bg-[#F4F6F9] overflow-x-clip">
-      <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        {/* Header */}
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-center">
-          <div className="xl:col-span-7 space-y-4">
-            <Breadcrumbs
-              lang={lang}
-              items={[
-                { label: isRtl ? 'أدوات التاجر' : 'Trade Tools', path: '/tools' },
-                { label: isRtl ? 'دليل معارض الصين التجارية' : 'China Exhibitions Directory' },
-              ]}
-              onNavigate={onNavigate}
-            />
+    <main className="pb-20 bg-white overflow-x-clip">
+      <div className="hero-grid pt-24 sm:pt-28 xl:pt-32 pb-12 sm:pb-16 xl:pb-20">
+        <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Header */}
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-center">
+            <div className="xl:col-span-7 space-y-4">
+              <Breadcrumbs
+                lang={lang}
+                items={[
+                  { label: isRtl ? 'أدوات التاجر' : 'Trade Tools', path: '/tools' },
+                  { label: isRtl ? 'دليل معارض الصين التجارية' : 'China Exhibitions Directory' },
+                ]}
+                onNavigate={onNavigate}
+              />
 
-            <div className="ch-pill">
-              <Calendar className="w-3.5 h-3.5" />
-              <span>
+              <div className="ch-pill">
+                <Calendar className="w-3.5 h-3.5" />
+                <span>
+                  {isRtl
+                    ? 'دليل المعارض الصينية · مواعيد وعناوين التاكسي بالصينية'
+                    : 'China Trade Fairs Calendar · Ready Chinese Taxi Addresses'}
+                </span>
+              </div>
+
+              <h1 className="text-[30px] sm:text-4xl xl:text-[44px] font-black text-navy leading-[1.16] text-balance">
+                {isRtl ? (
+                  <>
+                    دليل معارض الصين التجارية{' '}
+                    <span className="text-accent">للخليج والتجار العرب</span>
+                  </>
+                ) : (
+                  <>
+                    China Trade Shows &amp;{' '}
+                    <span className="text-accent">Exhibitions Directory</span>
+                  </>
+                )}
+              </h1>
+
+              <p className="text-base text-ink leading-[1.78]">
                 {isRtl
-                  ? 'دليل المعارض الصينية · مواعيد وعناوين التاكسي بالصينية'
-                  : 'China Trade Fairs Calendar · Ready Chinese Taxi Addresses'}
-              </span>
+                  ? 'أهم 14 معرضاً تجارياً وصناعياً في جوانزو وفوشان وشنغهاي وشينزين وإيوو ونينغبو مع مواعيدها الموسمية، عنوان كل معرض باللغة الصينية (中文) لتقديمه لسائق التاكسي أو تطبيق DiDi بضغطة واحدة، وخيار حجز مترجم ومرافق ميداني من فريقنا.'
+                  : 'Explore 14 flagship trade shows across Guangzhou, Foshan, Shanghai, Shenzhen, Yiwu, and Ningbo—complete with dates, venues, 1-click copy Chinese taxi/DiDi addresses, and direct WhatsApp booking for our bilingual interpreters.'}
+              </p>
             </div>
 
-            <h1 className="text-[30px] sm:text-4xl xl:text-[44px] font-black text-[#0B2D61] leading-[1.16] text-balance">
-              {isRtl ? (
-                <>
-                  دليل معارض الصين التجارية{' '}
-                  <span className="text-[#0E7C86]">للخليج والتجار العرب</span>
-                </>
-              ) : (
-                <>
-                  China Trade Shows &amp;{' '}
-                  <span className="text-[#0E7C86]">Exhibitions Directory</span>
-                </>
-              )}
-            </h1>
-
-            <p className="text-base text-[#3D4654] leading-[1.78]">
-              {isRtl
-                ? 'أهم 14 معرضاً تجارياً وصناعياً في جوانزو وفوشان وشنغهاي وشينزين وإيوو ونينغبو مع مواعيدها الموسمية، عنوان كل معرض باللغة الصينية (中文) لتقديمه لسائق التاكسي أو تطبيق DiDi بضغطة واحدة، وخيار حجز مترجم ومرافق ميداني من فريقنا.'
-                : 'Explore 14 flagship trade shows across Guangzhou, Foshan, Shanghai, Shenzhen, Yiwu, and Ningbo—complete with dates, venues, 1-click copy Chinese taxi/DiDi addresses, and direct WhatsApp booking for our bilingual interpreters.'}
-            </p>
-          </div>
-
-          <div className="xl:col-span-5">
-            <div className="rounded-[28px] overflow-hidden border border-[#E3E8EE] card-shadow bg-white">
-              <img loading="lazy" decoding="async"
-                src={ASSETS.cantonFair}
-                alt={
-                  isRtl
-                    ? 'مجسم ثلاثي الأبعاد لقاعات معرض كانتون ومرافقة التجار'
-                    : '3D isometric Canton Fair complex and trade exhibition accompaniment'
-                }
-                className="w-full h-full object-cover aspect-[16/10]"
-                referrerPolicy="no-referrer"
-              />
+            <div className="xl:col-span-5">
+              <div className="rounded-[28px] overflow-hidden border border-hair card-shadow bg-white">
+                <img loading="lazy" decoding="async"
+                  src={ASSETS.cantonFair}
+                  alt={
+                    isRtl
+                      ? 'مجسم ثلاثي الأبعاد لقاعات معرض كانتون ومرافقة التجار'
+                      : '3D isometric Canton Fair complex and trade exhibition accompaniment'
+                  }
+                  className="w-full h-full object-cover aspect-[16/10]"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
             </div>
           </div>
         </div>
+      </div>
 
+      <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12 space-y-10">
         {/* Search + Filters Card */}
-        <div className="rounded-[26px] bg-white border border-[#E3E8EE] card-shadow p-4 sm:p-6 space-y-4">
+        <div className="rounded-[26px] bg-white border border-hair card-shadow p-4 sm:p-6 space-y-4">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-center">
             <div className="lg:col-span-6 relative">
-              <Search className="w-4 h-4 text-[#7A8699] absolute top-1/2 -translate-y-1/2 start-4 pointer-events-none" />
+              <Search className="w-4 h-4 text-meta absolute top-1/2 -translate-y-1/2 start-4 pointer-events-none" />
               <input
                 type="search"
                 value={query}
@@ -429,7 +437,7 @@ export const ChinaExhibitionsPage: React.FC<TradePageProps> = ({ lang, onNavigat
                     ? 'ابحث باسم المعرض أو المنتج (مثل: كانتون، بورسلان، طاقة شمسية، سيارات)...'
                     : 'Search by exhibition, product, or venue (e.g., Canton, Solar, Ceramic, Auto)...'
                 }
-                className="w-full min-h-[46px] ps-11 pe-4 py-2.5 rounded-full bg-[#F4F6F9] border border-[#E3E8EE] focus:border-[#0E7C86] focus:bg-white focus:outline-none text-sm text-[#0B2D61] placeholder:text-[#7A8699]"
+                className="w-full min-h-[46px] ps-11 pe-4 py-2.5 rounded-full bg-fog border border-hair focus:border-navy focus:ring-2 focus:ring-navy/15 focus:bg-white focus:outline-none text-sm text-navy placeholder:text-meta"
               />
             </div>
 
@@ -443,8 +451,8 @@ export const ChinaExhibitionsPage: React.FC<TradePageProps> = ({ lang, onNavigat
                     onClick={() => setCityFilter(c.id)}
                     className={`min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer border ${
                       active
-                        ? 'bg-[#0B2D61] text-white border-[#0B2D61]'
-                        : 'bg-[#F4F6F9] text-[#3D4654] border-[#E3E8EE] hover:border-[#0E7C86]'
+                        ? 'bg-navy text-white border-navy'
+                        : 'bg-fog text-ink border-hair hover:border-navy'
                     }`}
                   >
                     {c[lang]}
@@ -454,9 +462,9 @@ export const ChinaExhibitionsPage: React.FC<TradePageProps> = ({ lang, onNavigat
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-[#E3E8EE]">
-            <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#7A8699] me-1">
-              <Filter className="w-3.5 h-3.5 text-[#0E7C86]" />
+          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-hair">
+            <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-meta me-1">
+              <Filter className="w-3.5 h-3.5 text-accent" />
               <span>{isRtl ? 'القطاع:' : 'Sector:'}</span>
             </span>
             {EXHIBITION_SECTORS.map((sec) => {
@@ -468,8 +476,8 @@ export const ChinaExhibitionsPage: React.FC<TradePageProps> = ({ lang, onNavigat
                   onClick={() => setSector(sec.id)}
                   className={`min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer border ${
                     active
-                      ? 'bg-[#0E7C86] text-white border-[#0E7C86]'
-                      : 'bg-white text-[#3D4654] border-[#E3E8EE] hover:border-[#0E7C86]'
+                      ? 'bg-navy text-white border-navy'
+                      : 'bg-white text-navy border-edge hover:border-navy'
                   }`}
                 >
                   {sec[lang]}
@@ -481,7 +489,7 @@ export const ChinaExhibitionsPage: React.FC<TradePageProps> = ({ lang, onNavigat
 
         {/* Results Count */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-base sm:text-sm font-extrabold text-[#0B2D61]">
+          <p className="text-base sm:text-sm font-extrabold text-navy">
             {isRtl
               ? `عرض ${filteredExhibitions.length} من أصل ${CHINA_EXHIBITIONS.length} معرضاً تجارياً`
               : `Showing ${filteredExhibitions.length} of ${CHINA_EXHIBITIONS.length} China Trade Shows`}
@@ -492,7 +500,7 @@ export const ChinaExhibitionsPage: React.FC<TradePageProps> = ({ lang, onNavigat
               e.preventDefault();
               onNavigate('/tools/china-trip-planner');
             }}
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-[#0E7C86] hover:text-[#0B2D61] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-navy underline-offset-4 hover:underline"
           >
             <Plane className="w-4 h-4 shrink-0" />
             <span>{isRtl ? 'خطّط لرحلة المعرض مع سائق ومترجم' : 'Plan Exhibition Trip + Driver & Interpreter'}</span>
@@ -502,8 +510,8 @@ export const ChinaExhibitionsPage: React.FC<TradePageProps> = ({ lang, onNavigat
 
         {/* Exhibitions Cards Grid */}
         {filteredExhibitions.length === 0 ? (
-          <div className="rounded-[26px] bg-white border border-[#E3E8EE] p-10 text-center space-y-3">
-            <p className="text-base font-extrabold text-[#0B2D61]">
+          <div className="rounded-[26px] bg-white border border-hair p-10 text-center space-y-3">
+            <p className="text-base font-extrabold text-navy">
               {isRtl ? 'لا توجد معارض مطابقة لبحثك الحالي' : 'No exhibitions match your current filter'}
             </p>
             <button
@@ -513,7 +521,7 @@ export const ChinaExhibitionsPage: React.FC<TradePageProps> = ({ lang, onNavigat
                 setCityFilter('all');
                 setQuery('');
               }}
-              className="px-5 py-2.5 rounded-full bg-[#0B2D61] text-white text-xs font-bold cursor-pointer"
+              className="px-5 py-2.5 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-xs font-bold transition-colors cursor-pointer"
             >
               {isRtl ? 'إعادة ضبط الفلاتر' : 'Reset Filters'}
             </button>
@@ -536,44 +544,44 @@ export const ChinaExhibitionsPage: React.FC<TradePageProps> = ({ lang, onNavigat
               return (
                 <article
                   key={ex.id}
-                  className="rounded-[26px] bg-white border border-[#E3E8EE] card-shadow p-5 sm:p-6 flex flex-col justify-between gap-5"
+                  className="rounded-[26px] bg-white border border-hair card-shadow p-5 sm:p-6 flex flex-col justify-between gap-5"
                 >
                   <div className="space-y-3.5">
                     {/* Top Clean Metadata Row */}
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
-                      <span className="inline-flex items-center gap-1.5 text-[#0E7C86]">
+                      <span className="inline-flex items-center gap-1.5 text-accent">
                         <MapPin className="w-3.5 h-3.5 shrink-0" />
                         <span>{ex.city[lang]}</span>
-                        <span className="text-[#C9D1DB]">·</span>
-                        <span className="text-[#7A8699]">{ex.season[lang]}</span>
+                        <span className="text-line">·</span>
+                        <span className="text-meta">{ex.season[lang]}</span>
                       </span>
-                      <span className="font-latin text-[#0B2D61] bg-[#E3F3F2] px-3 py-1 rounded-full tabular-nums">
+                      <span className="font-latin text-navy bg-accent-tint px-3 py-1 rounded-full tabular-nums">
                         {ex.dates[lang]}
                       </span>
                     </div>
 
-                    <h2 className="text-lg sm:text-xl font-black text-[#0B2D61] leading-snug">
+                    <h2 className="text-lg sm:text-xl font-black text-navy leading-snug">
                       {ex.name[lang]}
                     </h2>
 
-                    <p className="text-xs sm:text-sm font-bold text-[#3D4654] flex items-start gap-2">
-                      <Building2 className="w-4 h-4 text-[#0E7C86] shrink-0 mt-0.5" />
+                    <p className="text-xs sm:text-sm font-bold text-ink flex items-start gap-2">
+                      <Building2 className="w-4 h-4 text-accent shrink-0 mt-0.5" />
                       <span>{ex.venue[lang]}</span>
                     </p>
 
-                    <p className="text-base sm:text-sm text-[#3D4654] leading-relaxed">
+                    <p className="text-base sm:text-sm text-ink leading-relaxed">
                       {ex.highlights[lang]}
                     </p>
 
                     {/* Chinese Taxi Address Box with 1-Click Copy */}
-                    <div className="rounded-2xl bg-[#F4F6F9] border border-[#E3E8EE] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="rounded-2xl bg-fog border border-hair p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="min-w-0 space-y-0.5">
-                        <p className="text-[11px] font-extrabold text-[#7A8699]">
+                        <p className="text-[11px] font-extrabold text-meta">
                           {isRtl
                             ? 'عنوان المعرض بالصينية (للتاكسـي / تطبيق DiDi)'
                             : 'Chinese Taxi / DiDi Address (中文地址)'}
                         </p>
-                        <p className="text-base sm:text-sm font-bold text-[#0B2D61] break-words" dir="ltr">
+                        <p className="text-base sm:text-sm font-bold text-navy break-words" dir="ltr">
                           {ex.chineseAddress}
                         </p>
                       </div>
@@ -582,8 +590,8 @@ export const ChinaExhibitionsPage: React.FC<TradePageProps> = ({ lang, onNavigat
                         onClick={() => handleCopyChinese(ex.id, ex.chineseAddress)}
                         className={`min-h-[40px] px-3.5 py-2 rounded-full text-xs font-extrabold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0 ${
                           isCopied
-                            ? 'bg-[#0E7C86] text-white'
-                            : 'bg-white text-[#0B2D61] border border-[#E3E8EE] hover:border-[#0E7C86]'
+                            ? 'bg-navy text-white border border-navy'
+                            : 'bg-white text-navy border border-edge hover:border-navy'
                         }`}
                       >
                         {isCopied ? (
@@ -602,12 +610,12 @@ export const ChinaExhibitionsPage: React.FC<TradePageProps> = ({ lang, onNavigat
                   </div>
 
                   {/* Action Footer */}
-                  <div className="pt-3 border-t border-[#E3E8EE] flex flex-wrap items-center justify-between gap-3">
+                  <div className="pt-3 border-t border-hair flex flex-wrap items-center justify-between gap-3">
                     <a
                       href={waHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#0E7C86] hover:bg-[#0A5C6B] text-white text-xs sm:text-sm font-extrabold transition-colors"
+                      className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-xs sm:text-sm font-extrabold transition-colors"
                     >
                       <MessageCircle className="w-4 h-4 shrink-0" />
                       <span>
@@ -625,7 +633,7 @@ export const ChinaExhibitionsPage: React.FC<TradePageProps> = ({ lang, onNavigat
                         e.preventDefault();
                         onNavigate('/services/canton-fair-china-services');
                       }}
-                      className="text-xs font-extrabold text-[#0B2D61] hover:text-[#0E7C86] transition-colors inline-flex items-center gap-1"
+                      className="text-xs font-extrabold text-navy underline-offset-4 hover:underline inline-flex items-center gap-1"
                     >
                       <span>{isRtl ? 'تفاصيل خدمة المرافقة' : 'Accompaniment Service'}</span>
                       <ForwardIcon className="w-3.5 h-3.5" />

@@ -11,16 +11,22 @@ interface BreadcrumbsProps {
   lang: Lang;
   items: BreadcrumbItem[];
   onNavigate: (basePath: string, hash?: string) => void;
+  /** 'dark' when the breadcrumbs sit on a navy or midnight hero */
+  tone?: 'light' | 'dark';
 }
 
-export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ lang, items, onNavigate }) => {
+export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ lang, items, onNavigate, tone = 'light' }) => {
   const isRtl = lang === 'ar';
   const Separator = isRtl ? ChevronLeft : ChevronRight;
+  const dark = tone === 'dark';
+  const linkClass = dark
+    ? 'hover:text-white underline-offset-4 hover:underline transition-colors'
+    : 'hover:text-navy underline-offset-4 hover:underline transition-colors';
 
   return (
     <nav
       aria-label={isRtl ? 'مسار التنقل' : 'Breadcrumb'}
-      className="flex flex-wrap items-center gap-1.5 text-xs sm:text-[13px] font-bold text-[#7A8699]"
+      className={`flex flex-wrap items-center gap-1.5 text-xs sm:text-[13px] font-bold ${dark ? 'text-white/70' : 'text-meta'}`}
     >
       <a
         href={lang === 'en' ? '/en' : '/'}
@@ -28,7 +34,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ lang, items, onNavigat
           e.preventDefault();
           onNavigate('/');
         }}
-        className="inline-flex items-center gap-1 hover:text-[#0E7C86] transition-colors"
+        className={`inline-flex items-center gap-1 ${linkClass}`}
       >
         <Home className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
         <span>{isRtl ? 'الرئيسية' : 'Home'}</span>
@@ -38,7 +44,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ lang, items, onNavigat
         const isLast = idx === items.length - 1;
         return (
           <React.Fragment key={`${item.label}-${idx}`}>
-            <Separator className="w-3.5 h-3.5 text-[#C9D1DB] shrink-0" aria-hidden="true" />
+            <Separator className={`w-3.5 h-3.5 shrink-0 ${dark ? 'text-white/40' : 'text-line'}`} aria-hidden="true" />
             {item.path && !isLast ? (
               <a
                 href={lang === 'en' ? `/en${item.path}` : item.path}
@@ -46,12 +52,12 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ lang, items, onNavigat
                   e.preventDefault();
                   onNavigate(item.path!);
                 }}
-                className="hover:text-[#0E7C86] transition-colors"
+                className={linkClass}
               >
                 {item.label}
               </a>
             ) : (
-              <span className="text-[#0B2D61]" aria-current="page">
+              <span className={dark ? 'text-white' : 'text-navy'} aria-current="page">
                 {item.label}
               </span>
             )}
