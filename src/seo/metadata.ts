@@ -3,6 +3,7 @@ import { FAQS, type Lang } from '../data/content.ts';
 import { getPillarGuideBySlug } from '../data/guides.ts';
 import { getMarketBySlug } from '../data/markets.ts';
 import { getFullServiceBySlug } from '../data/services.ts';
+import { COMPANY_TYPE_LABEL, supplierName, type PageData } from '../lib/suppliers.ts';
 
 export interface RouteSeo {
   lang: Lang;
@@ -15,6 +16,8 @@ export interface RouteSeo {
   ogImage: string;
   jsonLd: Array<Record<string, unknown>>;
   isNotFound?: boolean;
+  /** Page renders but must not be indexed (e.g. the supplier fallback shell). */
+  noindex?: boolean;
 }
 
 export function getLangFromPath(pathname: string): Lang {
@@ -35,7 +38,7 @@ export function localizePath(basePath: string, lang: Lang): string {
   return clean || '/';
 }
 
-export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
+export function getRouteSeo(pathname: string, baseUrl: string, data?: PageData): RouteSeo {
   const origin = (baseUrl || CONTACT.website).replace(/\/+$/, '');
   const lang = getLangFromPath(pathname);
   const basePath = stripLangPrefix(pathname);
@@ -312,6 +315,82 @@ export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
     }
   }
 
+  // Supplier profile pages (/suppliers/<slug>); data comes from the build or SSR.
+  if (basePath.startsWith('/suppliers/')) {
+    const sup = data?.supplier;
+    const dirCrumb = {
+      '@type': 'ListItem',
+      position: 2,
+      name: lang === 'ar' ? 'دليل الموردين' : 'Supplier directory',
+      item: `${origin}${localizePath('/suppliers', lang)}`,
+    };
+    if (!sup) {
+      // Fallback shell for suppliers added after the last build: the page
+      // loads the supplier in the browser, but the shell itself is not indexed.
+      return {
+        lang,
+        dir,
+        noindex: true,
+        title: lang === 'ar' ? 'مورد صيني | دليل الموردين — حول العالم' : 'Chinese supplier | Supplier directory — Around Global',
+        description:
+          lang === 'ar'
+            ? 'بيانات مورد صيني من دليل حول العالم، مع طلب عرض سعر أو فحص ميداني عبر فريقنا في جوانزو.'
+            : 'A Chinese supplier from the Around Global directory, with quotes and site checks through our Guangzhou team.',
+        canonicalPath,
+        arPath,
+        enPath,
+        ogImage: `${origin}${ASSETS.cantonFair}`,
+        jsonLd: [orgSchema],
+      };
+    }
+    const name = supplierName(sup, lang);
+    const where = sup.city ? sup.city[lang] : '';
+    const what = sup.category ? sup.category[lang] : '';
+    const products = (lang === 'ar' ? sup.productsAr : sup.productsEn) || '';
+    const kind = sup.companyType ? COMPANY_TYPE_LABEL[sup.companyType][lang] : '';
+    const title =
+      lang === 'ar'
+        ? `${name}${what ? ` — ${what}` : ''}${where ? ` من ${where}` : ''} | دليل الموردين`
+        : `${name}${what ? ` — ${what}` : ''}${where ? ` from ${where}` : ''} | Supplier directory`;
+    const description = (
+      lang === 'ar'
+        ? `${name}${kind ? `، ${kind}` : ''}${where ? ` في ${where}` : ''}${sup.foundedYear ? ` منذ ${sup.foundedYear}` : ''}.${products ? ` المنتجات: ${products}.` : ''} اطلب عرض سعر أو فحصاً ميدانياً عبر فريقنا في جوانزو.`
+        : `${name}${kind ? `, ${kind.toLowerCase()}` : ''}${where ? ` in ${where}` : ''}${sup.foundedYear ? ` since ${sup.foundedYear}` : ''}.${products ? ` Products: ${products}.` : ''} Request a quote or a site check through our Guangzhou team.`
+    ).slice(0, 300);
+    return {
+      lang,
+      dir,
+      title,
+      description,
+      canonicalPath,
+      arPath,
+      enPath,
+      ogImage: sup.photo ? (sup.photo.startsWith('http') ? sup.photo : `${origin}${sup.photo}`) : `${origin}${ASSETS.cantonFair}`,
+      jsonLd: [
+        orgSchema,
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Organization',
+          name: sup.nameEn,
+          alternateName: [sup.nameAr, sup.nameZh].filter(Boolean),
+          url: `${origin}${canonicalPath}`,
+          ...(sup.foundedYear ? { foundingDate: String(sup.foundedYear) } : {}),
+          ...(sup.city ? { address: { '@type': 'PostalAddress', addressLocality: sup.city.en, addressCountry: 'CN' } } : {}),
+          ...(products ? { knowsAbout: products } : {}),
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: lang === 'ar' ? 'الرئيسية' : 'Home', item: `${origin}${localizePath('/', lang)}` },
+            dirCrumb,
+            { '@type': 'ListItem', position: 3, name, item: `${origin}${canonicalPath}` },
+          ],
+        },
+      ],
+    };
+  }
+
   // Match Trade Intelligence & Tools Hub + All 6 Interactive Tools (/tools & /tools/*)
   const tradeToolPages: Record<
     string,
@@ -346,15 +425,15 @@ export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
       img: ASSETS.cantonFair,
       schemaType: 'WebApplication',
     },
-    '/tools/canton-fair-directory': {
-      titleAr: 'دليل مصانع وقاعات معرض كانتون الموثّقة (المراحل 1–3 + CSV) | حول العالم',
-      descAr: 'ابحث وفرز مصانع معرض كانتون المباشرة ومصنّعي OEM عبر المراحل الثلاث حسب المدينة والشهادات، ابنِ قائمة مرشّحة وصدّرها CSV أو اطلب تدقيق USCC وعيّنات من جوانزو.',
-      titleEn: 'Canton Fair Verified Factory & Hall Finder (Phases 1–3 + CSV) | Around Global',
-      descEn: 'Filter NDA-safe Canton Fair direct factories and OEM suppliers across Phases 1–3 by city and certifications, build your shortlist, export CSV, or request USCC audits from Guangzhou.',
-      crumbAr: 'دليل مصانع معرض كانتون',
-      crumbEn: 'Canton Fair Factory Finder',
+    '/suppliers': {
+      titleAr: 'دليل الموردين والمصانع الصينية — ابحث حسب المنتج والمدينة | حول العالم',
+      descAr: 'ابحث في موردين ومصانع صينية حسب المنتج والمدينة ونوع الشركة، مع الموردين الذين زارهم فريقنا في جوانزو. اطلب عرض سعر أو فحصاً ميدانياً قبل الدفع.',
+      titleEn: 'China Supplier & Factory Directory — Search by Product and City | Around Global',
+      descEn: 'Search Chinese suppliers and factories by product, city and company type, including suppliers our Guangzhou team has visited. Request a quote or a site check before you pay.',
+      crumbAr: 'دليل الموردين',
+      crumbEn: 'Supplier directory',
       img: ASSETS.cantonFair,
-      schemaType: 'WebApplication',
+      schemaType: 'CollectionPage',
     },
     '/tools/china-industrial-hubs': {
       titleAr: 'خريطة المدن الصناعية الصينية وقطاعات التصنيع (فوشان، جوانزو، شينزين، إيوو) | حول العالم',
@@ -610,13 +689,14 @@ export function renderSeoHeadTags(seo: RouteSeo, baseUrl: string): string {
       .replace(/>/g, '&gt;');
 
   const jsonLdScripts = seo.jsonLd
-    .map((schema) => `<script type="application/ld+json">${JSON.stringify(schema)}</script>`)
+    // Escape "<" so text from the database can never close the script tag.
+    .map((schema) => `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`)
     .join('\n    ');
 
   return [
     `<title>${escapeAttr(seo.title)}</title>`,
     `<meta name="description" content="${escapeAttr(seo.description)}" />`,
-    ...(seo.isNotFound ? [`<meta name="robots" content="noindex, follow" />`] : []),
+    ...(seo.isNotFound || seo.noindex ? [`<meta name="robots" content="noindex, follow" />`] : []),
     `<link rel="canonical" href="${escapeAttr(`${origin}${seo.canonicalPath}`)}" />`,
     `<link rel="alternate" hreflang="ar" href="${escapeAttr(`${origin}${seo.arPath}`)}" />`,
     `<link rel="alternate" hreflang="en" href="${escapeAttr(`${origin}${seo.enPath}`)}" />`,

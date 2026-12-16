@@ -362,9 +362,9 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
                 </li>
                 {[
                   {
-                    path: '/tools/canton-fair-directory',
-                    ar: 'دليل مصانع معرض كانتون',
-                    en: 'Canton Fair Factory Finder',
+                    path: '/suppliers',
+                    ar: 'دليل الموردين والمصانع',
+                    en: 'Supplier directory',
                   },
                   {
                     path: '/tools/china-exhibitions',

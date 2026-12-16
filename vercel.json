@@ -2,6 +2,31 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "trailingSlash": false,
+  "regions": [
+    "fra1"
+  ],
+  "redirects": [
+    {
+      "source": "/tools/canton-fair-directory",
+      "destination": "/suppliers",
+      "permanent": true
+    },
+    {
+      "source": "/en/tools/canton-fair-directory",
+      "destination": "/en/suppliers",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/suppliers/:slug([a-z0-9-]+)",
+      "destination": "/suppliers/_shell"
+    },
+    {
+      "source": "/en/suppliers/:slug([a-z0-9-]+)",
+      "destination": "/en/suppliers/_shell"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

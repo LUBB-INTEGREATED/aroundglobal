@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ConfidentialityVaultSection } from './components/ConfidentialityVaultSection.tsx';
 import { DealDeskFooter } from './components/DealDeskFooter.tsx';
 import { DossiersAndCantonSection } from './components/DossiersAndCantonSection.tsx';
@@ -23,7 +23,6 @@ import { ServicePageTemplate } from './components/ServicePageTemplate.tsx';
 import { ServicesHubPage } from './components/ServicesHubPage.tsx';
 import { SubPages } from './components/SubPages.tsx';
 import {
-  CantonDirectoryPage,
   ChinaExhibitionsPage,
   TradeHubPage,
 } from './components/TradeDirectoryPages.tsx';
@@ -41,6 +40,8 @@ import {
 import { WhatsAppModal } from './components/WhatsAppModal.tsx';
 import { QuoteFormSheet } from './components/LeadForms.tsx';
 import { SiteActions } from './components/SiteActions.tsx';
+import { SupplierDirectoryPage, SupplierProfilePage } from './components/SupplierDirectory.tsx';
+import { readInitialPageData, type PageData } from './lib/suppliers.ts';
 import { getPillarGuideBySlug } from './data/guides.ts';
 import { getMarketBySlug } from './data/markets.ts';
 import { getFullServiceBySlug } from './data/services.ts';
@@ -53,6 +54,8 @@ import {
 
 interface AppProps {
   initialPath?: string;
+  /** Database data for the first render (build/SSR); the browser reads window.__AG_DATA__. */
+  initialData?: PageData;
 }
 
 interface ModalState {
@@ -63,7 +66,7 @@ interface ModalState {
   source?: string;
 }
 
-export default function App({ initialPath }: AppProps) {
+export default function App({ initialPath, initialData }: AppProps) {
   const [pathname, setPathname] = useState<string>(() => {
     if (initialPath) return initialPath;
     if (typeof window !== 'undefined') return window.location.pathname || '/';
@@ -71,6 +74,13 @@ export default function App({ initialPath }: AppProps) {
   });
 
   const [modal, setModal] = useState<ModalState>({ open: false });
+
+  // Page data belongs to the first page only; after navigating, pages fetch their own.
+  const firstPage = useRef<{ path: string; data?: PageData }>({
+    path: pathname,
+    data: initialData ?? readInitialPageData(),
+  });
+  const pageData = pathname === firstPage.current.path ? firstPage.current.data : undefined;
 
   const lang = getLangFromPath(pathname);
   const basePath = stripLangPrefix(pathname);
@@ -88,7 +98,8 @@ export default function App({ initialPath }: AppProps) {
   // Keep <html lang dir>, <title>, and <meta description> synced on client navigation
   useEffect(() => {
     if (typeof document === 'undefined') return;
-    const seo = getRouteSeo(pathname, window.location.origin);
+    // Supplier pages loaded later set their own title once the data arrives.
+    const seo = getRouteSeo(pathname, window.location.origin, pageData);
     document.documentElement.lang = seo.lang;
     document.documentElement.dir = seo.dir;
     document.title = seo.title;
@@ -97,6 +108,7 @@ export default function App({ initialPath }: AppProps) {
     if (metaDesc) {
       metaDesc.setAttribute('content', seo.description);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 
   // Listen to browser back/forward navigation
@@ -298,8 +310,16 @@ export default function App({ initialPath }: AppProps) {
         <TradeHubPage lang={lang} onNavigate={navigate} onOpenModal={openModal} />
       ) : basePath === '/tools/china-exhibitions' ? (
         <ChinaExhibitionsPage lang={lang} onNavigate={navigate} onOpenModal={openModal} />
-      ) : basePath === '/tools/canton-fair-directory' ? (
-        <CantonDirectoryPage lang={lang} onNavigate={navigate} onOpenModal={openModal} />
+      ) : basePath === '/suppliers' ? (
+        <SupplierDirectoryPage lang={lang} onNavigate={navigate} initial={pageData?.suppliers} />
+      ) : basePath.startsWith('/suppliers/') ? (
+        <SupplierProfilePage
+          key={basePath}
+          slug={basePath.slice('/suppliers/'.length)}
+          lang={lang}
+          onNavigate={navigate}
+          initial={pageData?.supplier}
+        />
       ) : basePath === '/tools/china-industrial-hubs' ? (
         <IndustrialHubsPage lang={lang} onNavigate={navigate} />
       ) : basePath === '/tools/shipping-cbm-calculator' ? (

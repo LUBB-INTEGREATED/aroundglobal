@@ -11,7 +11,7 @@ export const BASE_ROUTES: string[] = [
   ...FULL_SERVICES.map((s) => `/services/${s.slug}`),
   ...MARKETS_PAGES.map((m) => `/markets/${m.slug}`),
   '/tools',
-  '/tools/canton-fair-directory',
+  '/suppliers',
   '/tools/china-exhibitions',
   '/tools/china-industrial-hubs',
   '/tools/shipping-cbm-calculator',
@@ -53,8 +53,13 @@ Sitemap: ${origin}/sitemap.xml
 `;
 }
 
-export function buildSitemapXml(origin: string): string {
-  const baseRoutes = BASE_ROUTES;
+/**
+ * extraRoutes: database pages known at build time (e.g. /suppliers/<slug>).
+ * One sitemap holds at most 50,000 URLs (two per route here); past ~24,000
+ * suppliers this must become a sitemap index.
+ */
+export function buildSitemapXml(origin: string, extraRoutes: string[] = []): string {
+  const baseRoutes = [...BASE_ROUTES, ...extraRoutes];
 
   const today = new Date().toISOString().split('T')[0];
 
@@ -67,7 +72,8 @@ export function buildSitemapXml(origin: string): string {
           ? '1.0'
           : route.startsWith('/services') ||
               route.startsWith('/markets') ||
-              route.startsWith('/tools')
+              route.startsWith('/tools') ||
+              route === '/suppliers'
             ? '0.9'
             : route.startsWith('/guides')
               ? '0.85'
@@ -118,7 +124,7 @@ ${MARKETS_PAGES.map((m) => `- [${m.title.en} (${m.title.ar})](${origin}/markets/
 
 ## Trade Intelligence Hub & Interactive Importer Tools (7 Pages)
 - [Trade Intelligence & Tools Hub (أدوات وأدلة التاجر)](${origin}/tools): Unified hub linking all 6 free bilingual China trade directories, calculators & trip planners.
-- [Canton Fair Verified Factory Finder (دليل مصانع معرض كانتون)](${origin}/tools/canton-fair-directory): NDA-safe searchable Phases 1–3 factory & hall directory with shortlist builder, CSV export & USCC audit dispatch.
+- [Supplier directory (دليل الموردين والمصانع)](${origin}/suppliers): search Chinese suppliers and factories by product, city and company type; each supplier has its own page.
 - [China Trade Shows Directory (دليل معارض الصين التجارية)](${origin}/tools/china-exhibitions): 14 flagship China exhibitions across 6 cities with dates, venues & 1-click copy Chinese taxi addresses (中文地址).
 - [China Industrial Hubs & Sectors Map (خريطة المدن الصناعية الصينية)](${origin}/tools/china-industrial-hubs): Interactive guide to 8 manufacturing hubs (Guangzhou, Foshan, Shenzhen, Guzhen, Shuitou, Yiwu, Ningbo, Shanghai) & 6 sourcing verticals.
 - [CBM Container Calculator & Freight Corridors (حاسبة CBM ومسارات الشحن)](${origin}/tools/shipping-cbm-calculator): Multi-row CBM & container load calculator (LCL / 20ft GP / 40ft GP / 40ft HQ) plus GCC & North Africa maritime lane tracker.

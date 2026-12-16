@@ -32,12 +32,12 @@ export const GuidesAndFaqSection: React.FC<GuidesAndFaqSectionProps> = ({
 
   const quickTools = [
     {
-      path: '/tools/canton-fair-directory',
+      path: '/suppliers',
       icon: Factory,
-      ar: 'دليل مصانع معرض كانتون',
-      en: 'Canton Fair Factory Finder',
-      metaAr: 'المراحل 1–3 · CSV',
-      metaEn: 'Phases 1–3 · CSV',
+      ar: 'دليل الموردين والمصانع',
+      en: 'Supplier directory',
+      metaAr: 'بحث حسب المنتج والمدينة',
+      metaEn: 'Search by product and city',
     },
     {
       path: '/tools/china-exhibitions',

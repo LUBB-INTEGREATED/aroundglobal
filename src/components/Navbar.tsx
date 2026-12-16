@@ -33,12 +33,12 @@ type OpenDropdown = 'services' | 'markets' | 'tools' | null;
 
 const TRADE_TOOLS_NAV = [
   {
-    path: '/tools/canton-fair-directory',
+    path: '/suppliers',
     icon: Factory,
-    ar: 'دليل مصانع معرض كانتون',
-    en: 'Canton Fair Factory Finder',
-    subAr: 'فحص قاعات ومصانع المراحل 1–3 + CSV',
-    subEn: 'Phases 1–3 factories & CSV export',
+    ar: 'دليل الموردين والمصانع',
+    en: 'Supplier directory',
+    subAr: 'ابحث حسب المنتج والمدينة',
+    subEn: 'Search by product and city',
   },
   {
     path: '/tools/china-exhibitions',
