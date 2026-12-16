@@ -3,7 +3,7 @@
   "outputDirectory": "dist",
   "trailingSlash": false,
   "regions": [
-    "fra1"
+    "bom1"
   ],
   "redirects": [
     {
