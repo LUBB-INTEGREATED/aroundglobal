@@ -107,7 +107,8 @@ try {
   const categories = await lookup('supplier_categories');
 
   const errors: string[] = [];
-  const records: Record<string, unknown>[] = [];
+  type SupplierRecord = Record<string, string | number | boolean | null | string[]>;
+  const records: SupplierRecord[] = [];
   const seen = new Set<string>();
 
   rows.forEach((cells, i) => {
