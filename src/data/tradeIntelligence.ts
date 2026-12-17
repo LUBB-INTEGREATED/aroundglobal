@@ -36,7 +36,7 @@ export const CHINA_EXHIBITIONS: ChinaExhibition[] = [
     id: 'canton-p1',
     sector: 'general',
     cityId: 'guangzhou',
-    city: { ar: 'قوانغجو', en: 'Guangzhou' },
+    city: { ar: 'جوانزو', en: 'Guangzhou' },
     name: {
       ar: 'معرض كانتون الدولي — المرحلة الأولى (إلكترونيات، آلات، إنارة، سيارات)',
       en: 'Canton Fair — Phase 1 (Electronics, Machinery, Lighting, Vehicles)',
@@ -55,7 +55,7 @@ export const CHINA_EXHIBITIONS: ChinaExhibition[] = [
     id: 'canton-p2',
     sector: 'building-furniture',
     cityId: 'guangzhou',
-    city: { ar: 'قوانغجو', en: 'Guangzhou' },
+    city: { ar: 'جوانزو', en: 'Guangzhou' },
     name: {
       ar: 'معرض كانتون الدولي — المرحلة الثانية (مواد البناء، الأثاث، الديكور والصحّي)',
       en: 'Canton Fair — Phase 2 (Building Materials, Furniture, Sanitaryware)',
@@ -74,7 +74,7 @@ export const CHINA_EXHIBITIONS: ChinaExhibition[] = [
     id: 'canton-p3',
     sector: 'hospitality-textile',
     cityId: 'guangzhou',
-    city: { ar: 'قوانغجو', en: 'Guangzhou' },
+    city: { ar: 'جوانزو', en: 'Guangzhou' },
     name: {
       ar: 'معرض كانتون الدولي — المرحلة الثالثة (الملابس، النسيج، الأحذية والمستلزمات الطبية)',
       en: 'Canton Fair — Phase 3 (Apparel, Textiles, Footwear & Medical)',
@@ -93,9 +93,9 @@ export const CHINA_EXHIBITIONS: ChinaExhibition[] = [
     id: 'ciff-guangzhou',
     sector: 'building-furniture',
     cityId: 'guangzhou',
-    city: { ar: 'قوانغجو', en: 'Guangzhou' },
+    city: { ar: 'جوانزو', en: 'Guangzhou' },
     name: {
-      ar: 'معرض الصين الدولي للأثاث — CIFF قوانغجو',
+      ar: 'معرض الصين الدولي للأثاث — CIFF جوانزو',
       en: 'CIFF Guangzhou — China International Furniture Fair',
     },
     season: { ar: 'مارس سنوياً', en: 'March Annually' },
@@ -103,7 +103,7 @@ export const CHINA_EXHIBITIONS: ChinaExhibition[] = [
     venue: { ar: 'مجمع باتشو للمعارض ومركز بولي التجاري', en: 'Canton Fair Complex & PWTC Expo' },
     chineseAddress: '广州市海珠区阅江中路380号 广交会展馆及保利世贸博览馆',
     highlights: {
-      ar: 'أضخم معرض للأثاث المنزلي والفندقي والمكتبي في آسيا — يجمع أبرز مصانع فوشان وقوانغجو لتجهيز الفلل والفنادق.',
+      ar: 'أضخم معرض للأثاث المنزلي والفندقي والمكتبي في آسيا — يجمع أبرز مصانع فوشان وجوانزو لتجهيز الفلل والفنادق.',
       en: 'Asia’s largest home, outdoor, hotel FF&E, and commercial office furniture exhibition featuring top Foshan & Guangdong factories.',
     },
     featured: true,
@@ -112,14 +112,14 @@ export const CHINA_EXHIBITIONS: ChinaExhibition[] = [
     id: 'cbd-guangzhou',
     sector: 'building-furniture',
     cityId: 'guangzhou',
-    city: { ar: 'قوانغجو', en: 'Guangzhou' },
+    city: { ar: 'جوانزو', en: 'Guangzhou' },
     name: {
-      ar: 'معرض قوانغجو الدولي لديكور ومواد البناء (CBD Fair)',
+      ar: 'معرض جوانزو الدولي لديكور ومواد البناء (CBD Fair)',
       en: 'CBD Fair Guangzhou — China International Building Decoration Fair',
     },
     season: { ar: 'يوليو سنوياً', en: 'July Annually' },
     dates: { ar: '8–11 يوليو', en: 'July 8–11' },
-    venue: { ar: 'مجمع باتشو الدولي للمعارض، قوانغجو', en: 'Canton Fair Complex, Guangzhou' },
+    venue: { ar: 'مجمع باتشو الدولي للمعارض، جوانزو', en: 'Canton Fair Complex, Guangzhou' },
     chineseAddress: '中国广东省广州市海珠区阅江中路380号 广交会展馆',
     highlights: {
       ar: 'المطابخ المخصّصة، الأبواب الخشبية والألمنيوم، الأنظمة الذكية للمنازل، خزائن الملابس، وتجهيزات التشطيب الفاخر.',
@@ -149,14 +149,14 @@ export const CHINA_EXHIBITIONS: ChinaExhibition[] = [
     id: 'gile-lighting',
     sector: 'building-furniture',
     cityId: 'guangzhou',
-    city: { ar: 'قوانغجو', en: 'Guangzhou' },
+    city: { ar: 'جوانزو', en: 'Guangzhou' },
     name: {
-      ar: 'معرض قوانغجو الدولي للإنارة (GILE)',
+      ar: 'معرض جوانزو الدولي للإنارة (GILE)',
       en: 'Guangzhou International Lighting Exhibition (GILE)',
     },
     season: { ar: 'يونيو سنوياً', en: 'June Annually' },
     dates: { ar: '9–12 يونيو', en: 'June 9–12' },
-    venue: { ar: 'مجمع باتشو الدولي للمعارض، قوانغجو', en: 'Canton Fair Complex, Guangzhou' },
+    venue: { ar: 'مجمع باتشو الدولي للمعارض، جوانزو', en: 'Canton Fair Complex, Guangzhou' },
     chineseAddress: '中国广东省广州市海珠区阅江中路380号 广交会展馆',
     highlights: {
       ar: 'إنارة LED المعمارية، الثريات، الإنارة الذكية، أعمدة إنارة الشوارع والمشاريع الحكومية، ومكوّنات الدرايفر المتوافقة مع SASO وECAS.',
@@ -312,7 +312,7 @@ export interface IndustrialHub {
 export const INDUSTRIAL_HUBS: IndustrialHub[] = [
   {
     id: 'guangzhou',
-    city: { ar: 'قوانغجو (مقر مكتبنا)', en: 'Guangzhou (Our HQ)' },
+    city: { ar: 'جوانزو (مقر مكتبنا)', en: 'Guangzhou (Our HQ)' },
     chineseName: '广州 · 广东省',
     province: { ar: 'مقاطعة قوانغدونغ', en: 'Guangdong Province' },
     distanceFromGz: { ar: 'مقر مكتبنا والمستودع المركزي', en: 'Our Office & Consolidation Hub' },
@@ -341,7 +341,7 @@ export const INDUSTRIAL_HUBS: IndustrialHub[] = [
     chineseName: '佛山 · 乐从 / 南庄',
     province: { ar: 'مقاطعة قوانغدونغ', en: 'Guangdong Province' },
     distanceFromGz: { ar: '35–50 دقيقة بالسيارة من مكتبنا', en: '35–50 mins drive from our HQ' },
-    nearestPort: { ar: 'ميناء نانشا قوانغجو · شينزين', en: 'Guangzhou Nansha · Shenzhen' },
+    nearestPort: { ar: 'ميناء نانشا جوانزو · شينزين', en: 'Guangzhou Nansha · Shenzhen' },
     specialty: {
       ar: 'أكبر تجمع في العالم لمصانع البورسلان والسيراميك والأثاث الفاخر والأطقم الصحية والأبواب ونوافذ الألمنيوم.',
       en: 'World’s #1 manufacturing cluster for porcelain slabs, luxury furniture, sanitaryware, doors, and thermal-break aluminum windows.',
@@ -365,7 +365,7 @@ export const INDUSTRIAL_HUBS: IndustrialHub[] = [
     city: { ar: 'شينزين (الإلكترونيات ومراكز البيانات والطاقة)', en: 'Shenzhen (Electronics, Tech & Energy)' },
     chineseName: '深圳 · 宝安 / 龙华',
     province: { ar: 'مقاطعة قوانغدونغ', en: 'Guangdong Province' },
-    distanceFromGz: { ar: 'ساعة واحدة بالقطار السريع من قوانغجو', en: '1 hour via high-speed rail from HQ' },
+    distanceFromGz: { ar: 'ساعة واحدة بالقطار السريع من جوانزو', en: '1 hour via high-speed rail from HQ' },
     nearestPort: { ar: 'ميناء يانتيان (Yantian) · شيكو', en: 'Yantian Port · Shekou' },
     specialty: {
       ar: 'مركز التصنيع العالمي للإلكترونيات، أجهزة مراكز البيانات، بطاريات الليثيوم LiFePO4، المحولات الشمسية، والإكسسوارات الذكية OEM.',
@@ -415,7 +415,7 @@ export const INDUSTRIAL_HUBS: IndustrialHub[] = [
     city: { ar: 'شويتو — شيامن (عاصمة الرخام والجرانيت)', en: 'Shuitou, Xiamen (Natural Stone Hub)' },
     chineseName: '福建南安水头 · 石材之都',
     province: { ar: 'مقاطعة فوجيان', en: 'Fujian Province' },
-    distanceFromGz: { ar: 'رحلة جوية قصيرة / قطار سريع من قوانغجو', en: 'Direct flight / high-speed rail' },
+    distanceFromGz: { ar: 'رحلة جوية قصيرة / قطار سريع من جوانزو', en: 'Direct flight / high-speed rail' },
     nearestPort: { ar: 'ميناء شيامن (Xiamen Port)', en: 'Xiamen Port' },
     specialty: {
       ar: 'أضخم مركز عالمي لقص وتجهيز ألواح الرخام الطبيعي والجرانيت والواترجيت حسب مخططات الفلل والقصور.',
@@ -440,7 +440,7 @@ export const INDUSTRIAL_HUBS: IndustrialHub[] = [
     city: { ar: 'إيوو (أكبر سوق جملة للسلع الاستهلاكية)', en: 'Yiwu (Consumer Goods & Small Commodities)' },
     chineseName: '义乌 · 国际商贸城',
     province: { ar: 'مقاطعة تشجيانغ', en: 'Zhejiang Province' },
-    distanceFromGz: { ar: 'ساعتان طيران مباشر من قوانغجو', en: '2-hour direct flight from Guangzhou' },
+    distanceFromGz: { ar: 'ساعتان طيران مباشر من جوانزو', en: '2-hour direct flight from Guangzhou' },
     nearestPort: { ar: 'ميناء نينغبو (Ningbo-Zhoushan)', en: 'Ningbo-Zhoushan Port' },
     specialty: {
       ar: 'مدينة التجارة الدولية (فوتيان) التي تضم أكثر من 75,000 محل جملة للسلع الاستهلاكية والمنزلية والهدايا بكميات متنوعة.',
@@ -558,7 +558,7 @@ export const SOURCING_SECTOR_FAMILIES: SourcingSectorFamily[] = [
   {
     id: 'hospitality-ffe',
     title: { ar: 'تجهيزات الفنادق والمطاعم والمشاريع التجارية', en: 'Hospitality FF&E & Commercial Fit-Outs' },
-    hubs: { ar: 'قوانغجو (شاشي) · فوشان · شنغهاي', en: 'Guangzhou (Shaxi) · Foshan · Shanghai' },
+    hubs: { ar: 'جوانزو (شاشي) · فوشان · شنغهاي', en: 'Guangzhou (Shaxi) · Foshan · Shanghai' },
     items: {
       ar: ['أثاث غرف الفنادق واللوبي حسب المخطط', 'معدات المطابخ المركزية والمطاعم والكافيهات', 'المفروشات الفندقية والأقفال الذكية', 'الإنارة الديكورية ومستلزمات الضيافة'],
       en: ['Custom hotel room & lobby FF&E packages', 'Commercial kitchen & café equipment', 'Hospitality linens, carpets & smart locks', 'Decorative lighting & guest room supplies'],
@@ -569,7 +569,7 @@ export const SOURCING_SECTOR_FAMILIES: SourcingSectorFamily[] = [
   {
     id: 'auto-parts',
     title: { ar: 'قطع غيار السيارات والإكسسوارات', en: 'Automotive Spare Parts & Accessories' },
-    hubs: { ar: 'نينغبو · قوانغجو · تشجيانغ', en: 'Ningbo · Guangzhou · Zhejiang' },
+    hubs: { ar: 'نينغبو · جوانزو · تشجيانغ', en: 'Ningbo · Guangzhou · Zhejiang' },
     items: {
       ar: ['فحمات الفرامل المعتمدة بمعيار ECE R90', 'قطع التعليق والفلاتر والإنارة الأمامية', 'إكسسوارات السيارات وشاشات الملاحة OEM', 'معدات الورش ومراكز الصيانة والرافعات'],
       en: ['ECE R90 certified brake pads & rotors', 'Suspension, filters & LED headlights', 'Car accessories & OEM infotainment', 'Garage lifts & diagnostic tools'],
@@ -580,7 +580,7 @@ export const SOURCING_SECTOR_FAMILIES: SourcingSectorFamily[] = [
   {
     id: 'oem-consumer',
     title: { ar: 'السلع الاستهلاكية والتصنيع بعلامة خاصة OEM', en: 'Consumer Goods & Private-Label OEM' },
-    hubs: { ar: 'قوانغجو · إيوو · نينغبو', en: 'Guangzhou · Yiwu · Ningbo' },
+    hubs: { ar: 'جوانزو · إيوو · نينغبو', en: 'Guangzhou · Yiwu · Ningbo' },
     items: {
       ar: ['الأجهزة المنزلية الصغيرة بعلامتك التجارية', 'الملابس والأقمشة والأحذية بتصميم خاص', 'الأدوات المنزلية ومستلزمات المطبخ والتغليف', 'المنتجات الاستهلاكية للتجارة الإلكترونية والجملة'],
       en: ['Private-label small home appliances', 'Custom apparel, fabrics & footwear lines', 'Houseware, retail packaging & kitchenware', 'High-velocity e-commerce & retail SKUs'],
@@ -592,251 +592,6 @@ export const SOURCING_SECTOR_FAMILIES: SourcingSectorFamily[] = [
 
 /* ============================================================================
    3. CANTON FAIR VERIFIED SUPPLIER CATEGORIES & DIRECTORY (NDA-SAFE CURATED INDEX)
-   ============================================================================ */
-export interface CantonSupplierEntry {
-  id: string;
-  code: string;
-  phase: 1 | 2 | 3;
-  hall: string;
-  cityId: 'guangzhou' | 'foshan' | 'shenzhen' | 'zhongshan' | 'ningbo' | 'shanghai' | 'yiwu';
-  city: { ar: string; en: string };
-  supplierType: 'direct-factory' | 'oem-manufacturer';
-  category: { ar: string; en: string };
-  specialty: { ar: string; en: string };
-  products: { ar: string; en: string };
-  certs: string[];
-  auditedByTeam: boolean;
-}
-
-export const CANTON_DIRECTORY_ENTRIES: CantonSupplierEntry[] = [
-  {
-    id: 'cf-01',
-    code: 'CF-P2-FS01',
-    phase: 2,
-    hall: 'Hall 9.2 · Area B',
-    cityId: 'foshan',
-    city: { ar: 'فوشان', en: 'Foshan' },
-    supplierType: 'direct-factory',
-    category: { ar: 'البورسلان والألواح العملاقة', en: 'Porcelain & Sintered Slabs' },
-    specialty: { ar: 'مصنع ألواح بورسلان مقاسات 120×240 و80×160 للفلل والمشاريع', en: 'Large-format 120×240 & 80×160 porcelain slab mill for villas' },
-    products: { ar: 'بورسلان مطفي ولامع، ألواح رخامية صناعية، بلاط خارجي 20mm', en: 'Matte/polished slabs, marble-look porcelain, 20mm outdoor pavers' },
-    certs: ['ISO 9001', 'SASO/SABER', 'CE'],
-    auditedByTeam: true,
-  },
-  {
-    id: 'cf-02',
-    code: 'CF-P2-FS02',
-    phase: 2,
-    hall: 'Hall 11.1 · Area B',
-    cityId: 'foshan',
-    city: { ar: 'فوشان', en: 'Foshan' },
-    supplierType: 'oem-manufacturer',
-    category: { ar: 'الأطقم الصحية والغسيل الذكي', en: 'Sanitaryware & Smart Toilets' },
-    specialty: { ar: 'مصنع أطقم صحية وخلاطات نحاسية ومغاسل رخامية مخصّصة', en: 'Ceramic sanitaryware, brass mixers & custom marble vanities' },
-    products: { ar: 'مراحيض معلقة وذكية، خلاطات PVD، مغاسل فندقية ومنازل', en: 'Wall-hung smart toilets, PVD mixers, hotel & villa vanities' },
-    certs: ['SASO Water', 'SABER', 'ECAS', 'CUPC'],
-    auditedByTeam: true,
-  },
-  {
-    id: 'cf-03',
-    code: 'CF-P2-FS03',
-    phase: 2,
-    hall: 'Hall 10.2 · Area B',
-    cityId: 'foshan',
-    city: { ar: 'فوشان', en: 'Foshan' },
-    supplierType: 'direct-factory',
-    category: { ar: 'أبواب WPC ونوافذ الألمنيوم', en: 'WPC Doors & Aluminum Windows' },
-    specialty: { ar: 'مصنع نوافذ ألمنيوم عازلة للحرارة وأبواب خشبية وWPC حسب المقاس', en: 'Thermal-break double-glazed aluminum windows & custom WPC/wood doors' },
-    products: { ar: 'نوافذ دبل جلاس، أبواب مداخل فاخرة، واجهات كرتن وول', en: 'Double-glazed windows, main entrance doors, curtain wall profiles' },
-    certs: ['ISO 9001', 'SABER', 'CE'],
-    auditedByTeam: true,
-  },
-  {
-    id: 'cf-04',
-    code: 'CF-P2-FS04',
-    phase: 2,
-    hall: 'Hall 12.2 · Area B',
-    cityId: 'foshan',
-    city: { ar: 'فوشان', en: 'Foshan' },
-    supplierType: 'oem-manufacturer',
-    category: { ar: 'الأثاث الفندقي والمنزلي الفاخر', en: 'Luxury Villa & Hotel Furniture' },
-    specialty: { ar: 'مصنع أثاث مجالس وغرف نوم وتجهيزات فنادق FF&E حسب المخطط', en: 'Bespoke majlis, bedroom suites & turnkey hotel FF&E production' },
-    products: { ar: 'كنب ومجالس فاخرة، طاولات طعام رخام، غرف فندقية كاملة', en: 'Majlis seating, marble dining sets, complete hotel guest rooms' },
-    certs: ['ISO 9001', 'FR Foam BS5852', 'FSC'],
-    auditedByTeam: true,
-  },
-  {
-    id: 'cf-05',
-    code: 'CF-P1-ZS01',
-    phase: 1,
-    hall: 'Hall 15.4 · Area C',
-    cityId: 'zhongshan',
-    city: { ar: 'غوجين — تشونغشان', en: 'Guzhen, Zhongshan' },
-    supplierType: 'direct-factory',
-    category: { ar: 'الإنارة المعمارية والثريات', en: 'Architectural LED & Chandeliers' },
-    specialty: { ar: 'مصنع إنارة ماجنتيك تراك وسبوت لايت وثريات للمشاريع والفلل', en: 'Magnetic track LEDs, anti-glare spotlights & project chandeliers' },
-    products: { ar: 'سبوت لايت CRI>90، ثريات فاخرة، إنارة حدائق IP65', en: 'CRI>90 downlights, luxury chandeliers, IP65 landscape lights' },
-    certs: ['SASO EER', 'G-Mark', 'ECAS', 'CB'],
-    auditedByTeam: true,
-  },
-  {
-    id: 'cf-06',
-    code: 'CF-P1-SZ01',
-    phase: 1,
-    hall: 'Hall 14.3 · Area C',
-    cityId: 'shenzhen',
-    city: { ar: 'شينزين', en: 'Shenzhen' },
-    supplierType: 'oem-manufacturer',
-    category: { ar: 'الطاقة الشمسية وبطاريات LiFePO4', en: 'Solar Inverters & LiFePO4 Storage' },
-    specialty: { ar: 'مصنع بطاريات تخزين طاقة LiFePO4 ومحولات هجينة للمنازل والمزارع', en: 'Rack-mounted LiFePO4 battery banks & hybrid solar inverters' },
-    products: { ar: 'بطاريات 5kWh–15kWh، محولات هجينة، أنظمة طاقة مستقلة', en: '5–15kWh LiFePO4 packs, hybrid inverters, off-grid BESS' },
-    certs: ['IEC 62619', 'UN38.3', 'CE', 'SABER'],
-    auditedByTeam: true,
-  },
-  {
-    id: 'cf-07',
-    code: 'CF-P1-SH01',
-    phase: 1,
-    hall: 'Hall 15.3 · Area C',
-    cityId: 'shanghai',
-    city: { ar: 'شنغهاي / سوتشو', en: 'Shanghai / Suzhou' },
-    supplierType: 'direct-factory',
-    category: { ar: 'الألواح الشمسية N-Type TOPCon', en: 'N-Type TOPCon Solar Modules' },
-    specialty: { ar: 'مصنع ألواح شمسية أحادية وثنائية الوجه للمشاريع التجارية والمناقصات', en: 'Tier-grade bifacial N-Type TOPCon solar panels & BOS kits' },
-    products: { ar: 'ألواح 580W–710W، هياكل تثبيت ألمنيوم، كابلات طاقة شمسية', en: '580W–710W solar modules, aluminum racking, DC solar cables' },
-    certs: ['IEC 61215', 'TÜV', 'SASO', 'CE'],
-    auditedByTeam: true,
-  },
-  {
-    id: 'cf-08',
-    code: 'CF-P1-SZ02',
-    phase: 1,
-    hall: 'Hall 4.1 · Area A',
-    cityId: 'shenzhen',
-    city: { ar: 'شينزين', en: 'Shenzhen' },
-    supplierType: 'oem-manufacturer',
-    category: { ar: 'تجهيزات مراكز البيانات والشبكات', en: 'Data Center & Networking Hardware' },
-    specialty: { ar: 'مصنع كبائن سيرفرات ووحدات PDU ذكية وكابلات ألياف عالية السرعة', en: 'Server rack cabinets, intelligent PDUs & 800G optical interconnects' },
-    products: { ar: 'كبائن 42U، وحدات Rack PDU، محولات ألياف بصرية وكابلات DAC', en: '42U server cabinets, metered PDUs, optical transceivers & DACs' },
-    certs: ['CE', 'RoHS', 'UL', 'ISO 9001'],
-    auditedByTeam: true,
-  },
-  {
-    id: 'cf-09',
-    code: 'CF-P1-NB01',
-    phase: 1,
-    hall: 'Hall 11.3 · Area B',
-    cityId: 'ningbo',
-    city: { ar: 'نينغبو', en: 'Ningbo' },
-    supplierType: 'direct-factory',
-    category: { ar: 'قطع غيار السيارات (فرامل وتعليق)', en: 'Automotive Spare Parts (Brake & Chassis)' },
-    specialty: { ar: 'مصنع فحمات فرامل سيراميك وهوبات وقطع تعليق بمعيار خليجي وأوروبي', en: 'Ceramic brake pads, discs & suspension components for GCC fleets' },
-    products: { ar: 'فحمات فرامل ECE R90، هوبات، مساعدات وفلاتر سيارات', en: 'ECE R90 brake pads, brake rotors, shock absorbers & filters' },
-    certs: ['ECE R90', 'IATF 16949', 'SABER'],
-    auditedByTeam: true,
-  },
-  {
-    id: 'cf-10',
-    code: 'CF-P1-NB02',
-    phase: 1,
-    hall: 'Hall 5.2 · Area A',
-    cityId: 'ningbo',
-    city: { ar: 'نينغبو', en: 'Ningbo' },
-    supplierType: 'oem-manufacturer',
-    category: { ar: 'الأجهزة المنزلية الصغيرة OEM', en: 'Small Home Appliances (OEM)' },
-    specialty: { ar: 'مصنع أجهزة مطبخ ومكانس ومكاوي بتصنيع خاص بعلامتك وتغليف عربي', en: 'Private-label kitchen appliances, blenders & vacuum cleaners with Arabic manuals' },
-    products: { ar: 'قلايات هوائية، صانعات قهوة، غلايات، ومكانس كهربائية 220V/60Hz', en: 'Air fryers, espresso machines, kettles & 220V/60Hz vacuums' },
-    certs: ['G-Mark', 'SASO/SABER', 'ECAS', 'CB'],
-    auditedByTeam: true,
-  },
-  {
-    id: 'cf-11',
-    code: 'CF-P2-GZ01',
-    phase: 2,
-    hall: 'Hall 3.2 · Area A',
-    cityId: 'guangzhou',
-    city: { ar: 'قوانغجو', en: 'Guangzhou' },
-    supplierType: 'direct-factory',
-    category: { ar: 'معدات المطابخ المركزية والفنادق', en: 'Commercial Kitchen & Café Equipment' },
-    specialty: { ar: 'مصنع أفران ستانلس ستيل، ثلاجات عرض، وتجهيزات مطاعم ومخابز', en: 'Stainless commercial ovens, display chillers & full bakery lines' },
-    products: { ar: 'أفران كومبي، ثلاجات ستانلس، ماكينات ثلج، وطاولات تحضير', en: 'Combi ovens, stainless fridges, ice makers & prep stations' },
-    certs: ['CE', 'SABER', 'SASO', 'ISO 9001'],
-    auditedByTeam: true,
-  },
-  {
-    id: 'cf-12',
-    code: 'CF-P3-GZ02',
-    phase: 3,
-    hall: 'Hall 6.1 · Area A',
-    cityId: 'guangzhou',
-    city: { ar: 'قوانغجو', en: 'Guangzhou' },
-    supplierType: 'oem-manufacturer',
-    category: { ar: 'الملابس والأقمشة والتصنيع الخاص', en: 'Apparel, Fabrics & Private-Label Garments' },
-    specialty: { ar: 'مصانع ملابس وأقمشة مخصّصة للعلامات التجارية والمتاجر بالجملة', en: 'Cut-and-sew OEM garment factories & wholesale textile mills' },
-    products: { ar: 'ملابس كاجوال ورياضية OEM، أقمشة قطنية، عبوات تغليف خاصة', en: 'OEM casual/sportswear, cotton textiles, custom woven labels' },
-    certs: ['OEKO-TEX', 'ISO 9001', 'SABER Textile'],
-    auditedByTeam: false,
-  },
-  {
-    id: 'cf-13',
-    code: 'CF-P1-SH02',
-    phase: 1,
-    hall: 'Hall 18.1 · Area D',
-    cityId: 'shanghai',
-    city: { ar: 'شنغهاي', en: 'Shanghai' },
-    supplierType: 'direct-factory',
-    category: { ar: 'الآلات وخطوط الإنتاج والتعبئة', en: 'Industrial & Packaging Machinery' },
-    specialty: { ar: 'مصنع خطوط تعبئة وتغليف غذائية وصناعية مع تدريب وتشغيل', en: 'Automated food/beverage filling & packaging production lines' },
-    products: { ar: 'ماكينات تعبئة مياه وعصائر، خطوط تغليف كرتون، وملصقات آلية', en: 'Bottling lines, carton sealers, automated labeling machines' },
-    certs: ['CE Machinery', 'ISO 9001', 'COC'],
-    auditedByTeam: true,
-  },
-  {
-    id: 'cf-14',
-    code: 'CF-P2-YW01',
-    phase: 2,
-    hall: 'Hall 17.2 · Area D',
-    cityId: 'yiwu',
-    city: { ar: 'إيوو', en: 'Yiwu' },
-    supplierType: 'oem-manufacturer',
-    category: { ar: 'الأدوات المنزلية ومستلزمات التغليف', en: 'Houseware & Retail Packaging' },
-    specialty: { ar: 'مصانع ومورّدو أدوات مطبخ، حافظات، وأكياس وصناديق تغليف مطبوعة', en: 'Kitchen organizers, thermal flasks & custom printed retail boxes' },
-    products: { ar: 'ترامس وحافظات طعام، منظمات منزلية، صناديق هدايا بشعارك', en: 'Vacuum flasks, home organizers, custom-logo gift packaging' },
-    certs: ['LFGB', 'FDA Food Contact', 'SABER'],
-    auditedByTeam: false,
-  },
-  {
-    id: 'cf-15',
-    code: 'CF-P3-GZ03',
-    phase: 3,
-    hall: 'Hall 10.2 · Area B',
-    cityId: 'guangzhou',
-    city: { ar: 'قوانغجو', en: 'Guangzhou' },
-    supplierType: 'direct-factory',
-    category: { ar: 'المستلزمات الطبية وتجهيزات العيادات', en: 'Medical Supplies & Clinic Equipment' },
-    specialty: { ar: 'مصنع أسرّة مستشفيات، تجهيزات عيادات، ومستهلكات طبية للمناقصات', en: 'Hospital beds, clinic furniture & medical consumables for B2G tenders' },
-    products: { ar: 'أسرّة طبية كهربائية، كراسي فحص، ومستلزمات تعقيم ومختبرات', en: 'Electric hospital beds, exam chairs, sterilization & lab supplies' },
-    certs: ['ISO 13485', 'CE MDR', 'SFDA Ready'],
-    auditedByTeam: true,
-  },
-  {
-    id: 'cf-16',
-    code: 'CF-P1-NB03',
-    phase: 1,
-    hall: 'Hall 14.2 · Area C',
-    cityId: 'ningbo',
-    city: { ar: 'نينغبو / ونتشو', en: 'Ningbo / Wenzhou' },
-    supplierType: 'direct-factory',
-    category: { ar: 'المعدات الكهربائية والمفاتيح للمقاولات', en: 'MEP Electrical Switchgear & Wiring' },
-    specialty: { ar: 'مصنع قواطع كهربائية، لوحات توزيع، ومفاتيح بريطانية مطابقة للخليج', en: 'MCB/MCCB circuit breakers, distribution boards & BS-standard switches' },
-    products: { ar: 'قواطع كهرباء، أفياش بريطانية 13A، كابلات ومواسير PVC', en: 'Circuit breakers, BS 13A sockets, conduits & panel boards' },
-    certs: ['SASO', 'G-Mark', 'ASTA/BS', 'ECAS'],
-    auditedByTeam: true,
-  },
-];
-
-/* ============================================================================
-   4. FREIGHT CORRIDORS TRACKER & CONTAINER SPECS (CBM CALCULATOR)
    ============================================================================ */
 export interface FreightCorridor {
   id: string;
@@ -855,13 +610,13 @@ export interface FreightCorridor {
 export const FREIGHT_CORRIDORS: FreightCorridor[] = [
   {
     id: 'gz-jeddah',
-    origin: { ar: 'قوانغجو (نانشا) / شينزين', en: 'Guangzhou (Nansha) / Shenzhen' },
+    origin: { ar: 'جوانزو (نانشا) / شينزين', en: 'Guangzhou (Nansha) / Shenzhen' },
     destination: { ar: 'ميناء جدة الإسلامي — السعودية', en: 'Jeddah Islamic Port — Saudi Arabia' },
     countrySlug: 'saudi-arabia',
     seaDays: '18–24',
     airDays: '4–6',
     routingType: { ar: 'خطوط بحرية مباشرة ومجدولة أسبوعياً', en: 'Weekly scheduled direct ocean lanes' },
-    lclNote: { ar: 'تجميع LCL أسبوعي من مستودع قوانغجو (< 14 CBM)', en: 'Weekly LCL consolidation from Guangzhou (< 14 CBM)' },
+    lclNote: { ar: 'تجميع LCL أسبوعي من مستودع جوانزو (< 14 CBM)', en: 'Weekly LCL consolidation from Guangzhou (< 14 CBM)' },
     advisory: {
       ar: 'تأكّد من إصدار سابر (PCoC & SCoC) قبل الإبحار لتجنّب رسوم الأرضيات في ميناء جدة.',
       en: 'Complete SABER (PCoC & SCoC) before sailing to avoid Jeddah port demurrage.',
@@ -871,7 +626,7 @@ export const FREIGHT_CORRIDORS: FreightCorridor[] = [
   },
   {
     id: 'gz-dammam',
-    origin: { ar: 'قوانغجو / نينغبو / شنغهاي', en: 'Guangzhou / Ningbo / Shanghai' },
+    origin: { ar: 'جوانزو / نينغبو / شنغهاي', en: 'Guangzhou / Ningbo / Shanghai' },
     destination: { ar: 'ميناء الملك عبدالعزيز (الدمام) · الرياض الجاف', en: 'King Abdulaziz Port (Dammam) · Riyadh Dry Port' },
     countrySlug: 'saudi-arabia',
     seaDays: '16–22',
@@ -887,7 +642,7 @@ export const FREIGHT_CORRIDORS: FreightCorridor[] = [
   },
   {
     id: 'gz-jebel-ali',
-    origin: { ar: 'قوانغجو (نانشا) / يانتيان', en: 'Guangzhou (Nansha) / Yantian' },
+    origin: { ar: 'جوانزو (نانشا) / يانتيان', en: 'Guangzhou (Nansha) / Yantian' },
     destination: { ar: 'ميناء جبل علي · ميناء خليفة — الإمارات', en: 'Jebel Ali · Khalifa Port — UAE' },
     countrySlug: 'uae',
     seaDays: '14–19',
@@ -903,7 +658,7 @@ export const FREIGHT_CORRIDORS: FreightCorridor[] = [
   },
   {
     id: 'gz-aden',
-    origin: { ar: 'قوانغجو / شينزين / نينغبو', en: 'Guangzhou / Shenzhen / Ningbo' },
+    origin: { ar: 'جوانزو / شينزين / نينغبو', en: 'Guangzhou / Shenzhen / Ningbo' },
     destination: { ar: 'ميناء عدن · الحديدة · المكلا — اليمن', en: 'Aden · Hodeidah · Mukalla — Yemen' },
     countrySlug: 'yemen',
     seaDays: '22–30',
@@ -919,7 +674,7 @@ export const FREIGHT_CORRIDORS: FreightCorridor[] = [
   },
   {
     id: 'gz-casablanca',
-    origin: { ar: 'شنغهاي / نينغبو / قوانغجو', en: 'Shanghai / Ningbo / Guangzhou' },
+    origin: { ar: 'شنغهاي / نينغبو / جوانزو', en: 'Shanghai / Ningbo / Guangzhou' },
     destination: { ar: 'الدار البيضاء · طنجة المتوسط · الجزائر · وهران', en: 'Casablanca · Tanger-Med · Algiers · Oran' },
     countrySlug: 'north-africa',
     seaDays: '28–38',

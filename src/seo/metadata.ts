@@ -3,6 +3,7 @@ import { FAQS, type Lang } from '../data/content.ts';
 import { getPillarGuideBySlug } from '../data/guides.ts';
 import { getMarketBySlug } from '../data/markets.ts';
 import { getFullServiceBySlug } from '../data/services.ts';
+import { COMPANY_TYPE_LABEL, supplierName, type PageData } from '../lib/suppliers.ts';
 
 export interface RouteSeo {
   lang: Lang;
@@ -15,6 +16,8 @@ export interface RouteSeo {
   ogImage: string;
   jsonLd: Array<Record<string, unknown>>;
   isNotFound?: boolean;
+  /** Page renders but must not be indexed (e.g. the supplier fallback shell). */
+  noindex?: boolean;
 }
 
 export function getLangFromPath(pathname: string): Lang {
@@ -35,7 +38,7 @@ export function localizePath(basePath: string, lang: Lang): string {
   return clean || '/';
 }
 
-export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
+export function getRouteSeo(pathname: string, baseUrl: string, data?: PageData): RouteSeo {
   const origin = (baseUrl || CONTACT.website).replace(/\/+$/, '');
   const lang = getLangFromPath(pathname);
   const basePath = stripLangPrefix(pathname);
@@ -47,7 +50,7 @@ export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
   const orgSchema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'Around Global Import & Export',
+    name: 'Around Global Trading Co.',
     alternateName: 'حول العالم للاستيراد والتصدير',
     url: origin,
     logo: `${origin}${ASSETS.logoNavy}`,
@@ -93,7 +96,7 @@ export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
   const howToSchema = {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
-    name: lang === 'ar' ? 'رحلة صفقة الاستيراد المحمية من قوانغجو إلى مستودعك' : 'How to Import Safely from Guangzhou to Your Warehouse',
+    name: lang === 'ar' ? 'رحلة صفقة الاستيراد المحمية من جوانزو إلى مستودعك' : 'How to Import Safely from Guangzhou to Your Warehouse',
     step: [
       {
         '@type': 'HowToStep',
@@ -166,10 +169,10 @@ export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
             description: guide.seoDesc[lang],
             image: `${origin}${guide.image}`,
             datePublished: guide.publishedDate,
-            author: { '@type': 'Organization', name: 'Around Global Import & Export' },
+            author: { '@type': 'Organization', name: 'Around Global Trading Co.' },
             publisher: {
               '@type': 'Organization',
-              name: 'Around Global Import & Export',
+              name: 'Around Global Trading Co.',
               logo: { '@type': 'ImageObject', url: `${origin}${ASSETS.logoNavy}` },
             },
             mainEntityOfPage: `${origin}${guideCanonicalPath}`,
@@ -235,7 +238,7 @@ export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
             image: `${origin}${svc.image}`,
             provider: {
               '@type': 'Organization',
-              name: 'Around Global Import & Export',
+              name: 'Around Global Trading Co.',
               url: origin,
             },
             areaServed: ['Saudi Arabia', 'United Arab Emirates', 'Yemen', 'Morocco', 'Algeria'],
@@ -289,7 +292,7 @@ export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
             image: `${origin}${market.primaryImage}`,
             provider: {
               '@type': 'Organization',
-              name: 'Around Global Import & Export',
+              name: 'Around Global Trading Co.',
               url: origin,
             },
             areaServed: market.shortName.en,
@@ -312,6 +315,82 @@ export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
     }
   }
 
+  // Supplier profile pages (/suppliers/<slug>); data comes from the build or SSR.
+  if (basePath.startsWith('/suppliers/')) {
+    const sup = data?.supplier;
+    const dirCrumb = {
+      '@type': 'ListItem',
+      position: 2,
+      name: lang === 'ar' ? 'دليل الموردين' : 'Supplier directory',
+      item: `${origin}${localizePath('/suppliers', lang)}`,
+    };
+    if (!sup) {
+      // Fallback shell for suppliers added after the last build: the page
+      // loads the supplier in the browser, but the shell itself is not indexed.
+      return {
+        lang,
+        dir,
+        noindex: true,
+        title: lang === 'ar' ? 'مورد صيني | دليل الموردين — حول العالم' : 'Chinese supplier | Supplier directory — Around Global',
+        description:
+          lang === 'ar'
+            ? 'بيانات مورد صيني من دليل حول العالم، مع طلب عرض سعر أو فحص ميداني عبر فريقنا في جوانزو.'
+            : 'A Chinese supplier from the Around Global directory, with quotes and site checks through our Guangzhou team.',
+        canonicalPath,
+        arPath,
+        enPath,
+        ogImage: `${origin}${ASSETS.cantonFair}`,
+        jsonLd: [orgSchema],
+      };
+    }
+    const name = supplierName(sup, lang);
+    const where = sup.city ? sup.city[lang] : '';
+    const what = sup.category ? sup.category[lang] : '';
+    const products = (lang === 'ar' ? sup.productsAr : sup.productsEn) || '';
+    const kind = sup.companyType ? COMPANY_TYPE_LABEL[sup.companyType][lang] : '';
+    const title =
+      lang === 'ar'
+        ? `${name}${what ? ` — ${what}` : ''}${where ? ` من ${where}` : ''} | دليل الموردين`
+        : `${name}${what ? ` — ${what}` : ''}${where ? ` from ${where}` : ''} | Supplier directory`;
+    const description = (
+      lang === 'ar'
+        ? `${name}${kind ? `، ${kind}` : ''}${where ? ` في ${where}` : ''}${sup.foundedYear ? ` منذ ${sup.foundedYear}` : ''}.${products ? ` المنتجات: ${products}.` : ''} اطلب عرض سعر أو فحصاً ميدانياً عبر فريقنا في جوانزو.`
+        : `${name}${kind ? `, ${kind.toLowerCase()}` : ''}${where ? ` in ${where}` : ''}${sup.foundedYear ? ` since ${sup.foundedYear}` : ''}.${products ? ` Products: ${products}.` : ''} Request a quote or a site check through our Guangzhou team.`
+    ).slice(0, 300);
+    return {
+      lang,
+      dir,
+      title,
+      description,
+      canonicalPath,
+      arPath,
+      enPath,
+      ogImage: sup.photo ? (sup.photo.startsWith('http') ? sup.photo : `${origin}${sup.photo}`) : `${origin}${ASSETS.cantonFair}`,
+      jsonLd: [
+        orgSchema,
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Organization',
+          name: sup.nameEn,
+          alternateName: [sup.nameAr, sup.nameZh].filter(Boolean),
+          url: `${origin}${canonicalPath}`,
+          ...(sup.foundedYear ? { foundingDate: String(sup.foundedYear) } : {}),
+          ...(sup.city ? { address: { '@type': 'PostalAddress', addressLocality: sup.city.en, addressCountry: 'CN' } } : {}),
+          ...(products ? { knowsAbout: products } : {}),
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: lang === 'ar' ? 'الرئيسية' : 'Home', item: `${origin}${localizePath('/', lang)}` },
+            dirCrumb,
+            { '@type': 'ListItem', position: 3, name, item: `${origin}${canonicalPath}` },
+          ],
+        },
+      ],
+    };
+  }
+
   // Match Trade Intelligence & Tools Hub + All 6 Interactive Tools (/tools & /tools/*)
   const tradeToolPages: Record<
     string,
@@ -328,7 +407,7 @@ export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
   > = {
     '/tools': {
       titleAr: 'أدوات وأدلة التاجر للاستيراد من الصين (6 أدوات مجانية) | حول العالم',
-      descAr: 'مركز بيانات التاجر من قوانغجو: دليل مصانع معرض كانتون، تقويم المعارض الصينية بعناوين التاكسي الصينية، خريطة المدن الصناعية، حاسبة CBM، حاسبة الشهادات، ومنظّم رحلة العمل للصين.',
+      descAr: 'مركز بيانات التاجر من جوانزو: دليل مصانع معرض كانتون، تقويم المعارض الصينية بعناوين التاكسي الصينية، خريطة المدن الصناعية، حاسبة CBM، حاسبة الشهادات، ومنظّم رحلة العمل للصين.',
       titleEn: 'China Trade Intelligence & Importer Tools Hub (6 Free Tools) | Around Global',
       descEn: 'Free Guangzhou importer toolkit: Canton Fair verified factory finder, China exhibitions calendar with Chinese taxi addresses, industrial city hubs, CBM container calculator, readiness planner & trip planner.',
       crumbAr: 'أدوات وأدلة التاجر',
@@ -338,7 +417,7 @@ export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
     },
     '/tools/china-exhibitions': {
       titleAr: 'دليل معارض الصين التجارية 2026 مع عناوين التاكسي بالصينية | حول العالم',
-      descAr: 'تقويم أهم 14 معرضاً تجارياً وصناعياً في قوانغجو وفوشان وشنغهاي وشينزين وإيوو ونينغبو مع المواعيد والقاعات وعنوان كل معرض بالصينية (中文) للنسخ بضغطة واحدة.',
+      descAr: 'تقويم أهم 14 معرضاً تجارياً وصناعياً في جوانزو وفوشان وشنغهاي وشينزين وإيوو ونينغبو مع المواعيد والقاعات وعنوان كل معرض بالصينية (中文) للنسخ بضغطة واحدة.',
       titleEn: 'China Trade Shows & Exhibitions Directory with Chinese Taxi Addresses | Around Global',
       descEn: 'Search 14 flagship China exhibitions across Guangzhou, Foshan, Shanghai, Shenzhen, Yiwu & Ningbo—complete with dates, venues, 1-click copy Chinese taxi addresses & interpreter booking.',
       crumbAr: 'دليل معارض الصين التجارية',
@@ -346,18 +425,18 @@ export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
       img: ASSETS.cantonFair,
       schemaType: 'WebApplication',
     },
-    '/tools/canton-fair-directory': {
-      titleAr: 'دليل مصانع وقاعات معرض كانتون الموثّقة (المراحل 1–3 + CSV) | حول العالم',
-      descAr: 'ابحث وفرز مصانع معرض كانتون المباشرة ومصنّعي OEM عبر المراحل الثلاث حسب المدينة والشهادات، ابنِ قائمة مرشّحة وصدّرها CSV أو اطلب تدقيق USCC وعيّنات من قوانغجو.',
-      titleEn: 'Canton Fair Verified Factory & Hall Finder (Phases 1–3 + CSV) | Around Global',
-      descEn: 'Filter NDA-safe Canton Fair direct factories and OEM suppliers across Phases 1–3 by city and certifications, build your shortlist, export CSV, or request USCC audits from Guangzhou.',
-      crumbAr: 'دليل مصانع معرض كانتون',
-      crumbEn: 'Canton Fair Factory Finder',
+    '/suppliers': {
+      titleAr: 'دليل الموردين والمصانع الصينية — ابحث حسب المنتج والمدينة | حول العالم',
+      descAr: 'ابحث في موردين ومصانع صينية حسب المنتج والمدينة ونوع الشركة، مع الموردين الذين زارهم فريقنا في جوانزو. اطلب عرض سعر أو فحصاً ميدانياً قبل الدفع.',
+      titleEn: 'China Supplier & Factory Directory — Search by Product and City | Around Global',
+      descEn: 'Search Chinese suppliers and factories by product, city and company type, including suppliers our Guangzhou team has visited. Request a quote or a site check before you pay.',
+      crumbAr: 'دليل الموردين',
+      crumbEn: 'Supplier directory',
       img: ASSETS.cantonFair,
-      schemaType: 'WebApplication',
+      schemaType: 'CollectionPage',
     },
     '/tools/china-industrial-hubs': {
-      titleAr: 'خريطة المدن الصناعية الصينية وقطاعات التصنيع (فوشان، قوانغجو، شينزين، إيوو) | حول العالم',
+      titleAr: 'خريطة المدن الصناعية الصينية وقطاعات التصنيع (فوشان، جوانزو، شينزين، إيوو) | حول العالم',
       descAr: 'أين يُصنع منتجك فعلياً في الصين؟ دليل ميداني لأهم 8 مدن صناعية صينية، الأسواق المتخصصة، أقرب الموانئ، و6 قطاعات كبرى تشمل مواد البناء والطاقة الشمسية ومراكز البيانات وقطع الغيار.',
       titleEn: 'China Industrial Hubs & Manufacturing Sectors Map | Around Global',
       descEn: 'Interactive guide to China’s 8 key industrial clusters (Guangzhou, Foshan, Shenzhen, Guzhen, Shuitou, Yiwu, Ningbo, Shanghai), export ports, and 6 sourcing verticals.',
@@ -368,7 +447,7 @@ export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
     },
     '/tools/shipping-cbm-calculator': {
       titleAr: 'حاسبة الحجم CBM والحاوية (20ft / 40ft HQ) ومؤشر مسارات الشحن للخليج | حول العالم',
-      descAr: 'احسب إجمالي الحجم CBM والوزن القائم والحجمي الجوي وحدّد أنسب حاوية لشحنتك من الصين مع تتبع أزمنة الإبحار من قوانغجو إلى جدة والدمام وجبل علي وعدن والدار البيضاء.',
+      descAr: 'احسب إجمالي الحجم CBM والوزن القائم والحجمي الجوي وحدّد أنسب حاوية لشحنتك من الصين مع تتبع أزمنة الإبحار من جوانزو إلى جدة والدمام وجبل علي وعدن والدار البيضاء.',
       titleEn: 'CBM Container Load Calculator & GCC Freight Corridors Tracker | Around Global',
       descEn: 'Multi-row CBM and container utilization calculator (LCL, 20ft GP, 40ft GP, 40ft HQ) plus active Guangzhou-to-Saudi, UAE, Yemen & North Africa ocean transit corridors.',
       crumbAr: 'حاسبة CBM ومسارات الشحن',
@@ -377,8 +456,8 @@ export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
       schemaType: 'WebApplication',
     },
     '/tools/china-trip-planner': {
-      titleAr: 'منظّم رحلة العمل والزيارة الميدانية للصين (قوانغجو وفوشان ومعرض كانتون) | حول العالم',
-      descAr: 'خطّط لزيارتك التجارية إلى الصين: خطاب دعوة، استقبال مطار قوانغجو، سيارة خاصة مع سائق، مترجم تجاري عربي صيني، ترشيح أحياء الفنادق، وتجميع العيّنات.',
+      titleAr: 'منظّم رحلة العمل والزيارة الميدانية للصين (جوانزو وفوشان ومعرض كانتون) | حول العالم',
+      descAr: 'خطّط لزيارتك التجارية إلى الصين: خطاب دعوة، استقبال مطار جوانزو، سيارة خاصة مع سائق، مترجم تجاري عربي صيني، ترشيح أحياء الفنادق، وتجميع العيّنات.',
       titleEn: 'China Business Trip & Field Support Planner (Guangzhou & Foshan) | Around Global',
       descEn: 'Configure your Guangzhou, Foshan & Canton Fair business trip: official invitation letter, airport pickup, private car & driver, bilingual interpreter, hotel zones & sample consolidation.',
       crumbAr: 'منظّم رحلة العمل للصين',
@@ -388,7 +467,7 @@ export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
     },
     '/tools/import-readiness-calculator': {
       titleAr: 'حاسبة جاهزية الاستيراد من الصين — الشهادات وخط الشحن | حول العالم',
-      descAr: 'أداة تفاعلية مجانية من مكتب قوانغجو لتحديد الشهادات الجمركية المطلوبة (سابر، ECAS، COC)، نمط الحاوية الأنسب، والجدول الزمني التقديري لصفقتك قبل الشحن.',
+      descAr: 'أداة تفاعلية مجانية من مكتب جوانزو لتحديد الشهادات الجمركية المطلوبة (سابر، ECAS، COC)، نمط الحاوية الأنسب، والجدول الزمني التقديري لصفقتك قبل الشحن.',
       titleEn: 'China Import Readiness Calculator — Certificates & Container Plan | Around Global',
       descEn: 'Free interactive Guangzhou readiness tool to map mandatory certificates (SABER, ECAS, COC), recommended container mode, and estimated lead times before ordering.',
       crumbAr: 'حاسبة جاهزية الاستيراد',
@@ -470,21 +549,21 @@ export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
 
   const pageMeta: Record<string, { titleAr: string; descAr: string; titleEn: string; descEn: string; img?: string }> = {
     '/': {
-      titleAr: 'حول العالم للاستيراد والتصدير — مكتب مشترياتك الخاص في الصين (قوانغجو)',
-      descAr: 'استورد من الصين بأمان تام منذ 2022: تحقق ميداني من المصانع، فحص قبل الشحن، شهادات سابر والمطابقة، تجميع الحاويات في قوانغجو بسرية تامة.',
+      titleAr: 'حول العالم للاستيراد والتصدير — مكتب مشترياتك الخاص في الصين (جوانزو)',
+      descAr: 'استورد من الصين بأمان تام منذ 2022: تحقق ميداني من المصانع، فحص قبل الشحن، شهادات سابر والمطابقة، تجميع الحاويات في جوانزو بسرية تامة.',
       titleEn: 'Around Global — Your Private Purchasing & China Sourcing Office in Guangzhou',
       descEn: 'Import from China safely since 2022: factory verification, piece-by-piece pre-shipment QC, SABER & conformity certificates, warehouse consolidation & NDA confidentiality.',
       img: ASSETS.heroClean,
     },
     '/services': {
       titleAr: 'جميع خدمات الاستيراد والفحص والشحن من الصين (9 خدمات) | حول العالم',
-      descAr: 'اكتشف خدماتنا التسع في قوانغجو: الحل الشامل، التحقق من المصانع، الفحص الميداني، الشحن والتجميع، شهادات سابر، العلامة الخاصة OEM، معرض كانتون، تجهيز الفلل، والمناقصات الحكومية.',
+      descAr: 'اكتشف خدماتنا التسع في جوانزو: الحل الشامل، التحقق من المصانع، الفحص الميداني، الشحن والتجميع، شهادات سابر، العلامة الخاصة OEM، معرض كانتون، تجهيز الفلل، والمناقصات الحكومية.',
       titleEn: 'All 9 China Sourcing, QC, Villa & Tender Services | Around Global',
       descEn: 'Explore all 9 Guangzhou purchasing office services: one-stop sourcing, factory verification, field QC, consolidated shipping, SABER certificates, OEM trademark protection, Canton Fair, villa containers & government tenders.',
       img: ASSETS.warehouseHub,
     },
     '/how-we-work': {
-      titleAr: 'كيف نعمل — رحلة صفقة محمية من قوانغجو إلى مستودعك | حول العالم',
+      titleAr: 'كيف نعمل — رحلة صفقة محمية من جوانزو إلى مستودعك | حول العالم',
       descAr: 'تعرف على المحطات الأربع لحماية صفقتك في الصين: البحث والتحقق، التعاقد ومتابعة الإنتاج، الفحص الميداني وسابر، والتجميع والشحن الآمن.',
       titleEn: 'How We Work — Anatomy of a Protected China Import Deal | Around Global',
       descEn: 'Walk through our 4-station Guangzhou process: factory audits, production oversight, pre-shipment QC & SABER certification, and consolidated shipping.',
@@ -499,21 +578,21 @@ export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
     },
     '/confidentiality': {
       titleAr: 'ميثاق السرية والأمان المالي (NDA) | حول العالم',
-      descAr: 'صفقتك ومورّدوك سرّ بيننا: اتفاقية عدم إفشاء تلقائية، تحويلات عبر حساب الشركة الرسمي فقط، وتحقق مرئي مباشر من مكتب قوانغجو.',
+      descAr: 'صفقتك ومورّدوك سرّ بيننا: اتفاقية عدم إفشاء تلقائية، تحويلات عبر حساب الشركة الرسمي فقط، وتحقق مرئي مباشر من مكتب جوانزو.',
       titleEn: 'Confidentiality Vault & Financial Safety (NDA) | Around Global',
       descEn: 'Your deal and verified factories stay private: default NDA protection, official corporate bank transfers only, and live Guangzhou video verification.',
       img: ASSETS.securityVault,
     },
     '/case-studies': {
       titleAr: 'ملفات شحن مفتوحة ونماذج أعمال ميدانية | حول العالم',
-      descAr: 'نماذج حقيقية لصفقات فحص وتجميع وشحن من قوانغجو إلى الرياض ودبي وجدة وعدن والدار البيضاء مع حماية كاملة لهوية العملاء.',
+      descAr: 'نماذج حقيقية لصفقات فحص وتجميع وشحن من جوانزو إلى الرياض ودبي وجدة وعدن والدار البيضاء مع حماية كاملة لهوية العملاء.',
       titleEn: 'Open Shipping Dossiers & Anonymized Case Studies | Around Global',
       descEn: 'Verified multi-factory consolidation, OEM, and villa furnishing dossiers shipped from Guangzhou to Riyadh, Dubai, Jeddah, Aden & Casablanca under strict NDA.',
       img: ASSETS.caseDossiers,
     },
     '/guides': {
       titleAr: 'مركز الأدلة الميدانية للاستيراد من الصين (8 أدلة شاملة) | حول العالم',
-      descAr: 'أدلة عملية من قوانغجو حول التحقق من المصانع، شهادة سابر، تسجيل العلامة OEM، تشطيب الفلل من فوشان، فحص الجودة، معرض كانتون، وشروط الشحن FOB وCIF وDDP.',
+      descAr: 'أدلة عملية من جوانزو حول التحقق من المصانع، شهادة سابر، تسجيل العلامة OEM، تشطيب الفلل من فوشان، فحص الجودة، معرض كانتون، وشروط الشحن FOB وCIF وDDP.',
       titleEn: 'Field Intelligence SEO Hub — 8 China Import & Compliance Guides | Around Global',
       descEn: 'Practical Guangzhou playbooks covering factory audits, SABER certificates, China trademark protection, Foshan villa sourcing, pre-shipment QC, Canton Fair & Incoterms.',
       img: ASSETS.guideSaber,
@@ -526,14 +605,14 @@ export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
       img: ASSETS.securityVault,
     },
     '/about': {
-      titleAr: 'عن حول العالم للاستيراد والتصدير — مكتبنا في قوانغجو منذ 2022',
-      descAr: 'تأسست حول العالم عام 2022 في قوانغجو بإشراف عبدالله الشريحي لخدمة أكثر من 1,000 عميل وتاجر وشحن أكثر من 370 حاوية مفحوصة.',
+      titleAr: 'عن حول العالم للاستيراد والتصدير — مكتبنا في جوانزو منذ 2022',
+      descAr: 'تأسست حول العالم عام 2022 في جوانزو بإشراف عبدالله الشريحي لخدمة أكثر من 1,000 عميل وتاجر وشحن أكثر من 370 حاوية مفحوصة.',
       titleEn: 'About Around Global — Founded in Guangzhou Since 2022',
       descEn: 'Founded in 2022 in Guangzhou and led by CEO Abdullah Alsharhi, serving 1,000+ traders and 370+ inspected containers with a trilingual team.',
       img: ASSETS.guangzhouOffice,
     },
     '/contact': {
-      titleAr: 'تواصل مع مكتب قوانغجو وابدأ صفقتك | حول العالم',
+      titleAr: 'تواصل مع مكتب جوانزو وابدأ صفقتك | حول العالم',
       descAr: 'تواصل مباشرة عبر واتساب +86 189 8894 9887 أو البريد الإلكتروني لبدء فحص أو توريد صفقتك القادمة من الصين.',
       titleEn: 'Contact Our Guangzhou Purchasing Office | Around Global',
       descEn: 'Reach our Arabic, Chinese, and English sourcing desk in Guangzhou on WhatsApp +86 189 8894 9887 or email to launch your shipment.',
@@ -551,10 +630,10 @@ export function getRouteSeo(pathname: string, baseUrl: string): RouteSeo {
       title:
         lang === 'ar'
           ? '404 — الصفحة غير موجودة | حول العالم للاستيراد والتصدير'
-          : '404 — Page Not Found | Around Global Import & Export',
+          : '404 — Page Not Found | Around Global Trading Co.',
       description:
         lang === 'ar'
-          ? 'لم نجد الصفحة التي تبحث عنها. يمكنك العودة إلى الرئيسية، تصفح خدماتنا التسع في الصين، أو التواصل المباشر مع مكتبنا في قوانغجو.'
+          ? 'لم نجد الصفحة التي تبحث عنها. يمكنك العودة إلى الرئيسية، تصفح خدماتنا التسع في الصين، أو التواصل المباشر مع مكتبنا في جوانزو.'
           : 'The page you requested could not be found. Return to our Home page, browse all 9 China sourcing services, or message our Guangzhou desk.',
       canonicalPath,
       arPath,
@@ -610,13 +689,14 @@ export function renderSeoHeadTags(seo: RouteSeo, baseUrl: string): string {
       .replace(/>/g, '&gt;');
 
   const jsonLdScripts = seo.jsonLd
-    .map((schema) => `<script type="application/ld+json">${JSON.stringify(schema)}</script>`)
+    // Escape "<" so text from the database can never close the script tag.
+    .map((schema) => `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`)
     .join('\n    ');
 
   return [
     `<title>${escapeAttr(seo.title)}</title>`,
     `<meta name="description" content="${escapeAttr(seo.description)}" />`,
-    ...(seo.isNotFound ? [`<meta name="robots" content="noindex, follow" />`] : []),
+    ...(seo.isNotFound || seo.noindex ? [`<meta name="robots" content="noindex, follow" />`] : []),
     `<link rel="canonical" href="${escapeAttr(`${origin}${seo.canonicalPath}`)}" />`,
     `<link rel="alternate" hreflang="ar" href="${escapeAttr(`${origin}${seo.arPath}`)}" />`,
     `<link rel="alternate" hreflang="en" href="${escapeAttr(`${origin}${seo.enPath}`)}" />`,

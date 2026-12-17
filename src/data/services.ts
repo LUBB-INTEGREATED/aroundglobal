@@ -207,19 +207,19 @@ export const FULL_SERVICES: FullServicePage[] = [
       en: 'One-Stop China Sourcing Solution (A to Z)',
     },
     subtitle: {
-      ar: 'مكتب مشترياتك الخاص في قوانغجو يدير الصفقة بالكامل في 6 خطوات موثّقة',
+      ar: 'مكتب مشترياتك الخاص في جوانزو يدير الصفقة بالكامل في 6 خطوات موثّقة',
       en: 'Your private purchasing office in Guangzhou managing the entire deal in 6 verified steps',
     },
     heroLead: {
-      ar: 'بدلاً من تشتيت وقتك ورأس مالك بين وسطاء متعددين وشركات شحن منفصلة، يجمع لك مكتب حول العالم في قوانغجو كامل رحلة الصفقة تحت سقف واحد: من التحقق من المصنع والعيّنات إلى التعاقد ومتابعة الإنتاج والفحص الميداني وشهادات المطابقة حتى وصول الحاوية لمستودعك — للصفقات والمشاريع الجادة وبسرية تامة.',
+      ar: 'بدلاً من تشتيت وقتك ورأس مالك بين وسطاء متعددين وشركات شحن منفصلة، يجمع لك مكتب حول العالم في جوانزو كامل رحلة الصفقة تحت سقف واحد: من التحقق من المصنع والعيّنات إلى التعاقد ومتابعة الإنتاج والفحص الميداني وشهادات المطابقة حتى وصول الحاوية لمستودعك — للصفقات والمشاريع الجادة وبسرية تامة.',
       en: 'Instead of juggling unverified brokers and fragmented freight forwarders, Around Global runs your entire China supply chain under one roof in Guangzhou—from factory verification and golden samples to contracting, QC, conformity certificates, and warehouse delivery for serious deals and projects.',
     },
     seoTitle: {
-      ar: 'الحل المتكامل للاستيراد من الصين من الألف إلى الياء | حول العالم قوانغجو',
+      ar: 'الحل المتكامل للاستيراد من الصين من الألف إلى الياء | حول العالم جوانزو',
       en: 'One-Stop China Sourcing & Import Solution (A to Z) | Around Global',
     },
     seoDesc: {
-      ar: 'مكتب مشترياتك الخاص في قوانغجو يدير صفقتك في الصين بالكامل: تحقق من المصانع، عيّنات، تعاقد، فحص قبل الشحن، شهادات سابر وشحن آمن بسرية تامة.',
+      ar: 'مكتب مشترياتك الخاص في جوانزو يدير صفقتك في الصين بالكامل: تحقق من المصانع، عيّنات، تعاقد، فحص قبل الشحن، شهادات سابر وشحن آمن بسرية تامة.',
       en: 'End-to-end private purchasing office in Guangzhou: direct factory verification, contracting, piece-by-piece QC, SABER certificates & consolidated shipping.',
     },
     image: ASSETS.journeyPath,
@@ -230,7 +230,7 @@ export const FULL_SERVICES: FullServicePage[] = [
     whatsappProjectId: 'wholesale',
     highlights: [
       {
-        title: { ar: 'نقطة مسؤولية واحدة في قوانغجو', en: 'Single Point of Accountability in Guangzhou' },
+        title: { ar: 'نقطة مسؤولية واحدة في جوانزو', en: 'Single Point of Accountability in Guangzhou' },
         desc: {
           ar: 'فريق عربي وصيني وإنجليزي يتابع المورّد والمستودع والميناء دون فجوات تواصل أو تبادل لوم.',
           en: 'One trilingual team overseeing factory, warehouse, and port with zero handoff gaps.',
@@ -296,7 +296,7 @@ export const FULL_SERVICES: FullServicePage[] = [
         code: '06',
         title: { ar: 'تجميع المستودع والشحن حتى مستودعك', en: 'Warehouse Consolidation & Delivery' },
         desc: {
-          ar: 'تجميع متعدد المصانع في قوانغجو، إشراف التحميل وختم الحاوية، وشحن بحري/جوي حتى الوصول.',
+          ar: 'تجميع متعدد المصانع في جوانزو، إشراف التحميل وختم الحاوية، وشحن بحري/جوي حتى الوصول.',
           en: 'Multi-factory consolidation in Guangzhou, supervised container sealing, and freight to destination.',
         },
       },
@@ -335,11 +335,11 @@ export const FULL_SERVICES: FullServicePage[] = [
       en: 'Real manufacturer vs. middleman auditing before any deposit is wired',
     },
     heroLead: {
-      ar: 'أكثر من نصف الخسائر في الاستيراد من الصين تبدأ بالتعامل مع وسيط يقدّم نفسه كمصنع. فريقنا في قوانغجو وفوشان وإيوو يتحقق من السجل الرسمي الصيني (USCC)، يزور خط الإنتاج ميدانياً، ويفحص العيّنات المرجعية لتتعاقد مع المصنع الحقيقي مباشرة.',
+      ar: 'أكثر من نصف الخسائر في الاستيراد من الصين تبدأ بالتعامل مع وسيط يقدّم نفسه كمصنع. فريقنا في جوانزو وفوشان وإيوو يتحقق من السجل الرسمي الصيني (USCC)، يزور خط الإنتاج ميدانياً، ويفحص العيّنات المرجعية لتتعاقد مع المصنع الحقيقي مباشرة.',
       en: 'Most China sourcing losses begin when an importer wires a deposit to a broker posing as a factory. Our ground team across Guangzhou, Foshan, and Yiwu audits official Chinese business registries, walks the actual production line, and verifies golden samples first.',
     },
     seoTitle: {
-      ar: 'البحث والتحقق من المصانع الحقيقية في الصين | حول العالم قوانغجو',
+      ar: 'البحث والتحقق من المصانع الحقيقية في الصين | حول العالم جوانزو',
       en: 'China Factory Sourcing & Supplier Verification Audit | Around Global',
     },
     seoDesc: {
@@ -368,7 +368,7 @@ export const FULL_SERVICES: FullServicePage[] = [
         },
       },
       {
-        title: { ar: 'تجميع ومقارنة العيّنات في قوانغجو', en: 'Consolidated Sample Audit in Guangzhou' },
+        title: { ar: 'تجميع ومقارنة العيّنات في جوانزو', en: 'Consolidated Sample Audit in Guangzhou' },
         desc: {
           ar: 'نجمع عيّنات عدة مصانع في مكتبنا ونقارن الجودة ونرسل لك الأفضل في طرد واحد.',
           en: 'We collect competing factory samples at our office, compare build quality, and courier the best.',
@@ -404,7 +404,7 @@ export const FULL_SERVICES: FullServicePage[] = [
         code: '04',
         title: { ar: 'اعتماد العيّنة المرجعية والختم', en: 'Golden Sample Sign-Off & Seal' },
         desc: {
-          ar: 'الاحتفاظ بنسخة مختومة من العيّنة المرجعية في مكتب قوانغجو لمطابقة الإنتاج عليها لاحقاً.',
+          ar: 'الاحتفاظ بنسخة مختومة من العيّنة المرجعية في مكتب جوانزو لمطابقة الإنتاج عليها لاحقاً.',
           en: 'Retaining a sealed reference sample in our Guangzhou office to benchmark future mass production.',
         },
       },
@@ -543,7 +543,7 @@ export const FULL_SERVICES: FullServicePage[] = [
     code: '04',
     category: 'logistics',
     title: {
-      ar: 'الشحن والتجميع والتخزين المركزي في قوانغجو',
+      ar: 'الشحن والتجميع والتخزين المركزي في جوانزو',
       en: 'Guangzhou Consolidation Warehouse & Global Shipping',
     },
     subtitle: {
@@ -551,20 +551,20 @@ export const FULL_SERVICES: FullServicePage[] = [
       en: 'Buy from 10 factories, inspect, repack, and ship in one engineered container (FCL / LCL / Air / DDP)',
     },
     heroLead: {
-      ar: 'مستودعنا المركزي في قوانغجو هو نقطة التجميع الذكية لكل مشترياتك من مختلف المدن الصينية. نستلم البضائع من عدة مصانع، نفحص سلامة الكراتين، نُدعّم التغليف التصديري للقطع القابلة للكسر، ونهندس توزيع الأوزان داخل الحاوية مع خيارات شحن بحري (FCL/LCL) وجوي وسريع بنظام FOB أو CIF أو DDP.',
+      ar: 'مستودعنا المركزي في جوانزو هو نقطة التجميع الذكية لكل مشترياتك من مختلف المدن الصينية. نستلم البضائع من عدة مصانع، نفحص سلامة الكراتين، نُدعّم التغليف التصديري للقطع القابلة للكسر، ونهندس توزيع الأوزان داخل الحاوية مع خيارات شحن بحري (FCL/LCL) وجوي وسريع بنظام FOB أو CIF أو DDP.',
       en: 'Our central Guangzhou hub consolidates orders from factories across China into one safe shipment. We receive every delivery, re-inspect cartons, reinforce export crating for fragile slabs or glass, and engineer weight-balanced loading across FCL, LCL, Air, Express, FOB, CIF, and DDP.',
     },
     seoTitle: {
-      ar: 'مستودع التجميع والشحن البحري والجوي من قوانغجو | حول العالم',
+      ar: 'مستودع التجميع والشحن البحري والجوي من جوانزو | حول العالم',
       en: 'Guangzhou Warehouse Consolidation & FCL/LCL/Air Shipping | Around Global',
     },
     seoDesc: {
-      ar: 'تجميع البضائع من عدة مصانع صينية في مستودع قوانغجو، إعادة التغليف، والشحن البحري (FCL/LCL) والجوي والسريع بشروط FOB وCIF وDDP.',
+      ar: 'تجميع البضائع من عدة مصانع صينية في مستودع جوانزو، إعادة التغليف، والشحن البحري (FCL/LCL) والجوي والسريع بشروط FOB وCIF وDDP.',
       en: 'Multi-factory consolidation at our Guangzhou warehouse, reinforced export packing, and FCL, LCL, Air, Express shipping on FOB, CIF, or DDP terms.',
     },
     image: ASSETS.warehouseHub,
     ctaLabel: {
-      ar: 'خطّط لتجميع وشحن حاويتك من قوانغجو',
+      ar: 'خطّط لتجميع وشحن حاويتك من جوانزو',
       en: 'Plan Your Guangzhou Consolidation & Shipment',
     },
     whatsappProjectId: 'wholesale',
@@ -572,7 +572,7 @@ export const FULL_SERVICES: FullServicePage[] = [
       {
         title: { ar: 'تجميع من عدة مدن ومصانع', en: 'Multi-City, Multi-Factory Consolidation' },
         desc: {
-          ar: 'استلام منظّم من فوشان وإيوو وشينزين وقوانغجو مع جرد فوري وإشعارك فور وصول كل شحنة.',
+          ar: 'استلام منظّم من فوشان وإيوو وشينزين وجوانزو مع جرد فوري وإشعارك فور وصول كل شحنة.',
           en: 'Scheduled receiving from Foshan, Yiwu, Shenzhen, and Guangzhou with instant inventory sign-in.',
         },
       },
@@ -594,7 +594,7 @@ export const FULL_SERVICES: FullServicePage[] = [
     steps: [
       {
         code: '01',
-        title: { ar: 'استلام وجرد الشحنات في مستودع قوانغجو', en: 'Receiving & Intake Audit in Guangzhou' },
+        title: { ar: 'استلام وجرد الشحنات في مستودع جوانزو', en: 'Receiving & Intake Audit in Guangzhou' },
         desc: {
           ar: 'فحص العدد والوزن والحجم الفعلي (CBM) فور وصول شاحنات المصانع إلى مستودعنا.',
           en: 'Verifying carton count, gross weight, and exact CBM as factory trucks unload at our bay.',
@@ -627,7 +627,7 @@ export const FULL_SERVICES: FullServicePage[] = [
     ],
     deliverables: {
       ar: [
-        'تقرير استلام وجرد فعلي (CBM والوزن) من مستودع قوانغجو',
+        'تقرير استلام وجرد فعلي (CBM والوزن) من مستودع جوانزو',
         'قائمة تعبئة وفاتورة تجارية موحّدة لجميع المصانع',
         'صور وفيديو هندسة التحميل ورقم القفل الجمركي',
         'بوليصة الشحن البحرية أو الجوية (B/L أو AWB) وتتبع الرحلة',
@@ -775,7 +775,7 @@ export const FULL_SERVICES: FullServicePage[] = [
       en: 'China Trademark Registration & Private-Label OEM Sourcing | Around Global',
     },
     seoDesc: {
-      ar: 'حماية العلامة التجارية في الصين قبل التصنيع، عقود NNN/NDA لحماية القوالب والتصاميم، وتصنيع وتغليف منتجات OEM بسرية تامة عبر مكتب قوانغجو.',
+      ar: 'حماية العلامة التجارية في الصين قبل التصنيع، عقود NNN/NDA لحماية القوالب والتصاميم، وتصنيع وتغليف منتجات OEM بسرية تامة عبر مكتب جوانزو.',
       en: 'Protect your brand under China’s first-to-file rule, enforce NNN/NDA mold ownership contracts, and run private-label OEM production safely from Guangzhou.',
     },
     image: ASSETS.brandOem,
@@ -875,15 +875,15 @@ export const FULL_SERVICES: FullServicePage[] = [
       en: 'Minutes from the Canton Fair — welcome, technical negotiators, factory tours & full post-visit execution',
     },
     heroLead: {
-      ar: 'زيارتك لمعرض كانتون أو مصانع فوشان وقوانغجو تصبح أكثر إنتاجية وأماناً عندما يرافقك فريق يتقن العربية والصينية والإنجليزية ويفهم تفاصيل التفاوض والمواصفات الصناعية. نرتّب خطاب الدعوة والاستقبال والفندق وجدول المصانع، وبعد عودتك لبلدك نُكمل التعاقد والفحص والشحن من مكتبنا دون انقطاع.',
+      ar: 'زيارتك لمعرض كانتون أو مصانع فوشان وجوانزو تصبح أكثر إنتاجية وأماناً عندما يرافقك فريق يتقن العربية والصينية والإنجليزية ويفهم تفاصيل التفاوض والمواصفات الصناعية. نرتّب خطاب الدعوة والاستقبال والفندق وجدول المصانع، وبعد عودتك لبلدك نُكمل التعاقد والفحص والشحن من مكتبنا دون انقطاع.',
       en: 'Your Canton Fair or Foshan factory trip delivers far stronger outcomes when accompanied by Arabic-Chinese-English negotiators who understand technical specs and pricing. We coordinate invitation letters, airport pickup, hotels, and factory tours—then execute contracting, QC, and shipping after you fly home.',
     },
     seoTitle: {
-      ar: 'مرافقة معرض كانتون والترجمة التجارية وزيارات المصانع في قوانغجو | حول العالم',
+      ar: 'مرافقة معرض كانتون والترجمة التجارية وزيارات المصانع في جوانزو | حول العالم',
       en: 'Canton Fair Accompaniment, Translators & Factory Visits in Guangzhou | Around Global',
     },
     seoDesc: {
-      ar: 'استقبال المطار، خطابات الدعوة، مترجمون تجاريون عرب وصينيون في معرض كانتون ومصانع فوشان وقوانغجو، مع متابعة الفحص والشحن بعد عودتك.',
+      ar: 'استقبال المطار، خطابات الدعوة، مترجمون تجاريون عرب وصينيون في معرض كانتون ومصانع فوشان وجوانزو، مع متابعة الفحص والشحن بعد عودتك.',
       en: 'Official invitation letters, airport welcome, Arabic-Chinese commercial interpreters at the Canton Fair & Foshan factories, plus full post-trip execution.',
     },
     image: ASSETS.cantonFair,
@@ -901,9 +901,9 @@ export const FULL_SERVICES: FullServicePage[] = [
         },
       },
       {
-        title: { ar: 'ترتيب لوجستي متكامل في قوانغجو وفوشان', en: 'Seamless Guangzhou & Foshan Logistics' },
+        title: { ar: 'ترتيب لوجستي متكامل في جوانزو وفوشان', en: 'Seamless Guangzhou & Foshan Logistics' },
         desc: {
-          ar: 'خطابات دعوة رسمية، استقبال من مطار قوانغجو، ترشيح الفنادق، ومواصلات خاصة بين المصانع.',
+          ar: 'خطابات دعوة رسمية، استقبال من مطار جوانزو، ترشيح الفنادق، ومواصلات خاصة بين المصانع.',
           en: 'Invitation letters, Guangzhou airport pickup, hotel curation, and private factory transfers.',
         },
       },
@@ -926,7 +926,7 @@ export const FULL_SERVICES: FullServicePage[] = [
       },
       {
         code: '02',
-        title: { ar: 'الاستقبال في قوانغجو والبدء الميداني', en: 'Guangzhou Arrival & Fair Navigation' },
+        title: { ar: 'الاستقبال في جوانزو والبدء الميداني', en: 'Guangzhou Arrival & Fair Navigation' },
         desc: {
           ar: 'استقبال في المطار ومرافقة يومية في قاعات معرض كانتون وأسواق الجملة ومصانع فوشان.',
           en: 'Airport pickup and daily accompaniment across Canton Fair halls and Foshan factory clusters.',
@@ -954,7 +954,7 @@ export const FULL_SERVICES: FullServicePage[] = [
         'خطاب دعوة رسمي وخطة زيارة يومية للمعرض والمصانع',
         'مرافق ومترجم تجاري متخصص (عربي · صيني · إنجليزي)',
         'ملف مقارنات منظّم لكل المصانع والعروض والعيّنات المختارة',
-        'استمرار التنفيذ الميداني والفحص والشحن من مكتب قوانغجو',
+        'استمرار التنفيذ الميداني والفحص والشحن من مكتب جوانزو',
       ],
       en: [
         'Official invitation letter & structured daily fair/factory schedule',
@@ -974,7 +974,7 @@ export const FULL_SERVICES: FullServicePage[] = [
     slug: 'build-your-home-from-china',
     code: '08',
     category: 'flagship',
-    badge: { ar: 'الخدمة الأبرز ★ للفلل والمشاريع السكنية', en: 'Flagship Service ★ Villas & Residences' },
+    badge: { ar: 'الخدمة الأبرز · للفلل والمشاريع السكنية', en: 'Flagship Service · Villas & Residences' },
     title: {
       ar: 'كل مواد بيتك وتأثيثه في حاوية واحدة مفحوصة',
       en: 'Build & Furnish Your Home from China in One Inspected Container',
@@ -984,7 +984,7 @@ export const FULL_SERVICES: FullServicePage[] = [
       en: 'Porcelain, marble, doors, sanitaryware, kitchens, lighting & furniture — in person in Foshan or remotely from your plans',
     },
     heroLead: {
-      ar: 'صمّمنا هذه الخدمة الرائدة خصيصاً لأصحاب الفلل والمشاريع السكنية والمصممين الداخليين في السعودية والإمارات والخليج. نختصر عليك التشتت بين عشرات المعارض والمصانع في فوشان وقوانغجو، ونفحص كل قطعة ومقاس ودرجة لون، ثم نجمع كل مواد تشطيب وتأثيث بيتك في حاوية واحدة أو حاويتين مفحوصتين ومجهّزتين بشهادات سابر والمطابقة.',
+      ar: 'صمّمنا هذه الخدمة الرائدة خصيصاً لأصحاب الفلل والمشاريع السكنية والمصممين الداخليين في السعودية والإمارات والخليج. نختصر عليك التشتت بين عشرات المعارض والمصانع في فوشان وجوانزو، ونفحص كل قطعة ومقاس ودرجة لون، ثم نجمع كل مواد تشطيب وتأثيث بيتك في حاوية واحدة أو حاويتين مفحوصتين ومجهّزتين بشهادات سابر والمطابقة.',
       en: 'Built specifically for Gulf villa owners, residential developers, and interior designers. We replace months of fragmented showroom hunting across Foshan and Guangzhou with one unified sourcing, shade-checking, and engineered consolidation workflow—packing your entire villa into one or two verified containers complete with SABER certificates.',
     },
     seoTitle: {
@@ -992,7 +992,7 @@ export const FULL_SERVICES: FullServicePage[] = [
       en: 'Build & Furnish Your Villa from China in One Container | Around Global',
     },
     seoDesc: {
-      ar: 'توريد وفحص وتجميع كامل مواد بناء وتأثيث الفلل من فوشان وقوانغجو في حاوية واحدة: بورسلان، رخام، أبواب، أطقم صحية، مطابخ، إنارة، وأثاث مع شهادات سابر.',
+      ar: 'توريد وفحص وتجميع كامل مواد بناء وتأثيث الفلل من فوشان وجوانزو في حاوية واحدة: بورسلان، رخام، أبواب، أطقم صحية، مطابخ، إنارة، وأثاث مع شهادات سابر.',
       en: 'Turnkey villa materials & furnishing from Foshan & Guangzhou in one inspected container: porcelain, marble, doors, sanitaryware, kitchens, lighting & furniture.',
     },
     image: ASSETS.homeContainer,
@@ -1062,7 +1062,7 @@ export const FULL_SERVICES: FullServicePage[] = [
       ar: [
         'جدول تسعير ومطابقة كامل لبنود الفيلا حسب مخططك (BOQ)',
         'تقرير فحص مصوّر لكل صنف (بورسلان، أبواب، صحي، مطابخ، أثاث)',
-        'تجميع وتغليف خشبي وهندسة تحميل داخل حاوية واحدة في قوانغجو',
+        'تجميع وتغليف خشبي وهندسة تحميل داخل حاوية واحدة في جوانزو',
         'شهادات SABER / SASO / ECAS وشهادة المنشأ وبوليصة الشحن',
       ],
       en: [
@@ -1084,7 +1084,7 @@ export const FULL_SERVICES: FullServicePage[] = [
     slug: 'government-tenders',
     code: '09',
     category: 'flagship',
-    badge: { ar: 'مسار مؤسسي ★ B2G والمناقصات', en: 'Institutional B2G ★ Tenders & Projects' },
+    badge: { ar: 'مسار مؤسسي · B2G والمناقصات', en: 'Institutional B2G · Tenders & Projects' },
     title: {
       ar: 'التوريد للمشاريع الحكومية والمناقصات الكبرى',
       en: 'Government Tenders & Institutional B2G Supply',

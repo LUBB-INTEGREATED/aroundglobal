@@ -255,7 +255,7 @@ export const VILLA_ZONES = [
     chip: { ar: '4. هندسة تحميل الحاوية', en: '4. Engineered Container Load' },
     title: { ar: 'التجميع والفحص والتحميل الهندسي في حاوية واحدة', en: 'Consolidation & Engineered Single-Container Load' },
     summary: {
-      ar: 'نستقبل مشترياتك من 8 إلى 15 مصنعاً في مستودعنا المركزي بقوانغجو، نعيد فحصها وتوزيع الأوزان الثقيلة (البورسلان) والزجاج والأثاث بأمان كامل.',
+      ar: 'نستقبل مشترياتك من 8 إلى 15 مصنعاً في مستودعنا المركزي بجوانزو، نعيد فحصها وتوزيع الأوزان الثقيلة (البورسلان) والزجاج والأثاث بأمان كامل.',
       en: 'We receive goods from 8–15 Foshan & Guangzhou factories at our warehouse, re-inspect every batch, and balance heavy slabs with delicate furniture.',
     },
     containerNote: { ar: 'مشروع فيلا كاملة · حاوية إلى حاويتين 40ft HQ', en: 'Full Villa Project · 1 to 2 × 40ft HQ Containers' },
@@ -302,7 +302,7 @@ export const MARKETS_ENGINE = [
       en: 'Emirates Conformity Assessment (ECAS) · EQM Quality Mark · Attested Certificate of Origin',
     },
     modes: {
-      ar: 'حاويات كاملة (FCL) · شحن جزئي أسبوعي من قوانغجو · شحن جوي · إعادة تصدير',
+      ar: 'حاويات كاملة (FCL) · شحن جزئي أسبوعي من جوانزو · شحن جوي · إعادة تصدير',
       en: 'Full Container (FCL) · Weekly Guangzhou LCL · Air Freight · Free-Zone Re-Export',
     },
     clearance: {
@@ -323,7 +323,7 @@ export const MARKETS_ENGINE = [
       en: 'Pre-Shipment Field Inspection Report · Certificate of Origin · Certified Packing Lists',
     },
     modes: {
-      ar: 'حاويات كاملة (FCL 20/40HQ) · تجميع متعدد المصانع في قوانغجو · خطوط ملاحية منتظمة',
+      ar: 'حاويات كاملة (FCL 20/40HQ) · تجميع متعدد المصانع في جوانزو · خطوط ملاحية منتظمة',
       en: 'Full Container (FCL 20/40HQ) · Multi-Factory Guangzhou Consolidation · Reliable Carrier Lines',
     },
     clearance: {
@@ -368,7 +368,7 @@ export const DOSSIERS = [
       en: 'Riyadh · 4 × 40ft HQ Containers · 44 Days from Sign-Off to Arrival',
     },
     summary: {
-      ar: 'توريد بورسلان مقاسات كبيرة، أبواب خشب، أطقم صحية، وأثاث ومجالس تفصيل من 11 مصنعاً في فوشان وقوانغجو. أثناء الفحص الميداني تم اكتشاف تفاوت في درجة لون دفعة بورسلان واستبدالها بالكامل قبل التحميل مع إصدار جميع شهادات سابر.',
+      ar: 'توريد بورسلان مقاسات كبيرة، أبواب خشب، أطقم صحية، وأثاث ومجالس تفصيل من 11 مصنعاً في فوشان وجوانزو. أثناء الفحص الميداني تم اكتشاف تفاوت في درجة لون دفعة بورسلان واستبدالها بالكامل قبل التحميل مع إصدار جميع شهادات سابر.',
       en: 'Sourced large-format porcelain, oak doors, sanitaryware, and custom majlis furniture across 11 factories in Foshan and Guangzhou. Field QC caught a porcelain batch shade mismatch and replaced it in full before loading, complete with SABER certificates.',
     },
     image: ASSETS.villaInterior,
@@ -391,7 +391,7 @@ export const DOSSIERS = [
       en: 'Jebel Ali, Dubai · 2 × 40ft HQ Containers · 32 Days',
     },
     summary: {
-      ar: 'استبعدنا شركتين وسيطتين غير مرخّصتين ووصلنا للمصانع الفعلية مباشرة، ثم جمعنا الأصناف في مستودعنا المركزي بقوانغجو وأعدنا فحص التعبئة والباركود وشحنّاها في حاويتين محكمتين مع شهادة ECAS.',
+      ar: 'استبعدنا شركتين وسيطتين غير مرخّصتين ووصلنا للمصانع الفعلية مباشرة، ثم جمعنا الأصناف في مستودعنا المركزي بجوانزو وأعدنا فحص التعبئة والباركود وشحنّاها في حاويتين محكمتين مع شهادة ECAS.',
       en: 'Filtered out two unlicensed trading middlemen to contract directly with real production lines, consolidated all SKUs at our Guangzhou hub, verified barcode packaging, and shipped two sealed containers with ECAS compliance.',
     },
     image: ASSETS.portBlueHour,
@@ -403,14 +403,14 @@ export const DOSSIERS = [
   },
   {
     id: 'CANTON',
-    tag: { ar: 'معرض كانتون · قوانغجو', en: 'Canton Fair · Guangzhou' },
+    tag: { ar: 'معرض كانتون · جوانزو', en: 'Canton Fair · Guangzhou' },
     status: { ar: 'خدمة ميدانية', en: 'On-the-Ground Service' },
     title: {
       ar: 'مرافقة التجار في معرض كانتون والمصانع',
       en: 'Canton Fair & Factory Floor Accompaniment',
     },
     meta: {
-      ar: 'قوانغجو وفوشان · خطوات من قاعات المعرض · مترجمون تجاريون',
+      ar: 'جوانزو وفوشان · خطوات من قاعات المعرض · مترجمون تجاريون',
       en: 'Guangzhou & Foshan · Steps from the Fair · Commercial Translators',
     },
     summary: {
@@ -459,7 +459,7 @@ export const GUIDES: GuideArticle[] = [
           en: '1. Reading the Legal Entity Name & Official Registry Scope',
         },
         body: {
-          ar: 'في النظام الصيني، يحتوي الاسم المسجّل للجهة القانونية على دلالات واضحة (مثل Manufacturing أو Industrial أو Technology مقابل Trading أو Import & Export). في مكتب حول العالم بقوانغجو، لا نكتفي بما يرسله البائع عبر منصات البيع؛ بل نتحقق من رقم السجل الائتماني الموحد (USCC) ورأس المال المسجل وسجل القضايا التجارية قبل أي خطوة.',
+          ar: 'في النظام الصيني، يحتوي الاسم المسجّل للجهة القانونية على دلالات واضحة (مثل Manufacturing أو Industrial أو Technology مقابل Trading أو Import & Export). في مكتب حول العالم بجوانزو، لا نكتفي بما يرسله البائع عبر منصات البيع؛ بل نتحقق من رقم السجل الائتماني الموحد (USCC) ورأس المال المسجل وسجل القضايا التجارية قبل أي خطوة.',
           en: 'In China’s corporate registry, entity naming and Unified Social Credit Code (USCC) records reveal whether a company operates manufacturing machinery or acts purely as a trading intermediary. Our Guangzhou team audits the official registry record and litigation history before requesting samples.',
         },
       },
@@ -513,7 +513,7 @@ export const GUIDES: GuideArticle[] = [
     sections: [
       {
         heading: {
-          ar: '1. لا تنتظر حتى تغادر الباخرة ميناء قوانغجو',
+          ar: '1. لا تنتظر حتى تغادر الباخرة ميناء جوانزو',
           en: '1. Never Wait Until the Vessel Sails from Guangzhou',
         },
         body: {
@@ -527,7 +527,7 @@ export const GUIDES: GuideArticle[] = [
           en: '2. Zero Discrepancy Across Invoice, Barcode & Cartons',
         },
         body: {
-          ar: 'أي اختلاف بسيط بين اسم الطراز (Model Number) أو بلد المنشأ أو الكمية في شهادة الإرسالية (SCoC) وبين الملصق الفعلي على الكرتون يعرّض الحاوية للفحص المطوّل والأرضيات. فريقنا في قوانغجو يراجع الملصقات قبل إغلاق أبواب الحاوية ويصدر الشهادات بالتنسيق مع جهات التقويم المعتمدة.',
+          ar: 'أي اختلاف بسيط بين اسم الطراز (Model Number) أو بلد المنشأ أو الكمية في شهادة الإرسالية (SCoC) وبين الملصق الفعلي على الكرتون يعرّض الحاوية للفحص المطوّل والأرضيات. فريقنا في جوانزو يراجع الملصقات قبل إغلاق أبواب الحاوية ويصدر الشهادات بالتنسيق مع جهات التقويم المعتمدة.',
           en: 'Any mismatch in model numbers, quantities, or origin marks between the SCoC certificate and physical carton labels triggers customs inspection and demurrage. Our Guangzhou inspectors audit every label before container sealing.',
         },
       },
@@ -590,7 +590,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     title: { ar: 'البحث والتحقق الميداني من المصانع', en: 'Factory Sourcing & On-Site Verification' },
     subtitle: { ar: 'نصل إلى خط الإنتاج الحقيقي ونستبعد الوسطاء', en: 'Direct to real production floors—zero middlemen' },
     summary: {
-      ar: 'نبحث لك في أقطاب الصناعة الصينية (قوانغجو، فوشان، إيوو، شينزين) عن المصانع المباشرة، نتحقق من الرخصة التجارية الرسمية ونزور خط الإنتاج قبل دفع أي عربون.',
+      ar: 'نبحث لك في أقطاب الصناعة الصينية (جوانزو، فوشان، إيوو، شينزين) عن المصانع المباشرة، نتحقق من الرخصة التجارية الرسمية ونزور خط الإنتاج قبل دفع أي عربون.',
       en: 'We source direct factories across Guangzhou, Foshan, Yiwu, and Shenzhen, verifying official business licenses and auditing production lines before any deposit is wired.',
     },
     deliverables: {
@@ -620,7 +620,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     title: { ar: 'كل مواد بيتك في حاوية واحدة مفحوصة', en: 'Build & Furnish Your Home in One Container' },
     subtitle: { ar: 'للفيلا والمشاريع السكنية والمصممين الداخليين', en: 'Turnkey sourcing for villas, compounds & interior designers' },
     summary: {
-      ar: 'من البورسلان والرخام والأبواب إلى الأطقم الصحية والمطابخ والإنارة والأثاث والستائر. نستلم مخططاتك (PDF / AutoCAD) أو نرافقك في فوشان وقوانغجو، ونجمع كل شيء في حاوية مفحوصة.',
+      ar: 'من البورسلان والرخام والأبواب إلى الأطقم الصحية والمطابخ والإنارة والأثاث والستائر. نستلم مخططاتك (PDF / AutoCAD) أو نرافقك في فوشان وجوانزو، ونجمع كل شيء في حاوية مفحوصة.',
       en: 'From large-format porcelain, marble, and doors to sanitaryware, kitchens, lighting, and custom furniture. Send your PDF/AutoCAD plans or visit Foshan & Guangzhou with our team.',
     },
     deliverables: {
@@ -635,11 +635,11 @@ export const SERVICES_LIST: ServiceItem[] = [
     title: { ar: 'مستودع التجميع المركزي والشحن والجمارك', en: 'Guangzhou Consolidation Warehouse & Shipping' },
     subtitle: { ar: 'اشترِ من 10 مصانع، واشحن في حاوية واحدة', en: 'Buy from 10 factories, ship in 1 engineered container' },
     summary: {
-      ar: 'نستقبل بضائعك من عدة مدن صينية في مستودعنا المركزي بقوانغجو، نعيد فحصها وتدعيم تغليفها، ونصدر شهادات SABER / SASO / ECAS / COC قبل الشحن البحري (FCL/LCL) أو الجوي حتى ميناء بلدك.',
+      ar: 'نستقبل بضائعك من عدة مدن صينية في مستودعنا المركزي بجوانزو، نعيد فحصها وتدعيم تغليفها، ونصدر شهادات SABER / SASO / ECAS / COC قبل الشحن البحري (FCL/LCL) أو الجوي حتى ميناء بلدك.',
       en: 'Receive orders from multiple Chinese cities at our Guangzhou consolidation hub, reinforce export packing, issue SABER/ECAS/COC certificates, and ship FCL, LCL, Air, or DDP.',
     },
     deliverables: {
-      ar: ['استلام وتجميع وفحص بضائع متعددة المصانع في قوانغجو', 'إصدار شهادات المطابقة والجمارك قبل إبحار الباخرة', 'شحن بحري (FCL/LCL) وجوي وتنسيق التخليص حتى مستودعك'],
+      ar: ['استلام وتجميع وفحص بضائع متعددة المصانع في جوانزو', 'إصدار شهادات المطابقة والجمارك قبل إبحار الباخرة', 'شحن بحري (FCL/LCL) وجوي وتنسيق التخليص حتى مستودعك'],
       en: ['Multi-factory receiving, QC, and consolidation in Guangzhou', 'Pre-sailing SABER, SASO, G-Mark, ECAS, CE & COC issuance', 'Ocean FCL/LCL, air cargo, and destination customs coordination'],
     },
     image: ASSETS.warehouseHub,
@@ -665,7 +665,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     title: { ar: 'مرافقة معرض كانتون وزيارات المصانع', en: 'Canton Fair & Factory Visit Accompaniment' },
     subtitle: { ar: 'مكتبنا على بُعد خطوات من قاعات معرض كانتون', en: 'Our Guangzhou office is minutes from the Canton Fair complex' },
     summary: {
-      ar: 'نستقبلك في قوانغجو ونوفر خطابات الدعوة والترتيبات اللوجستية ومترجمين تجاريين عرب وصينيين يفاوضون لصالحك داخل المعرض والمصانع، ثم ننفّذ كامل الصفقات بعد عودتك.',
+      ar: 'نستقبلك في جوانزو ونوفر خطابات الدعوة والترتيبات اللوجستية ومترجمين تجاريين عرب وصينيين يفاوضون لصالحك داخل المعرض والمصانع، ثم ننفّذ كامل الصفقات بعد عودتك.',
       en: 'We welcome you in Guangzhou with invitation letters, logistics, and Arabic-Chinese commercial negotiators at the fair and factories—then execute every order after you return home.',
     },
     deliverables: {
@@ -709,11 +709,11 @@ export const FAQS = [
   },
   {
     q: {
-      ar: 'كيف أتحقق من وجود مكتبكم الفعلي في قوانغجو قبل البدء؟',
+      ar: 'كيف أتحقق من وجود مكتبكم الفعلي في جوانزو قبل البدء؟',
       en: 'How can I verify your physical office in Guangzhou before starting?',
     },
     a: {
-      ar: 'نرحّب بك عبر اتصال فيديو مباشر من داخل مكتبنا أو مستودع التجميع في قوانغجو للتعرّف على الفريق والاطلاع على نماذج تقارير الفحص، كما يمكنك زيارتنا شخصياً في أي وقت خلال زيارتك لمعرض كانتون أو المصانع.',
+      ar: 'نرحّب بك عبر اتصال فيديو مباشر من داخل مكتبنا أو مستودع التجميع في جوانزو للتعرّف على الفريق والاطلاع على نماذج تقارير الفحص، كما يمكنك زيارتنا شخصياً في أي وقت خلال زيارتك لمعرض كانتون أو المصانع.',
       en: 'We welcome a live video call directly from our Guangzhou office or consolidation warehouse to meet our team and review sample inspection dossiers—and you are always welcome to visit us in person near the Canton Fair.',
     },
   },
@@ -745,13 +745,14 @@ export const UI_COPY = {
       guides: 'الأدلة',
       cta: 'ابدأ صفقتك الآن',
       langSwitch: 'EN',
-      guangzhou: 'قوانغجو',
+      guangzhou: 'جوانزو',
     },
     ch01: {
-      eyebrow: 'الفصل 01 · مكتب مشترياتك الخاص في قوانغجو منذ 2022',
+      eyebrow: 'الفصل 01 · مكتب مشترياتك الخاص في جوانزو منذ 2022',
       h1Line1: 'استورد أي منتج.',
       h1Line2: 'بأمان تام.',
       sub: 'شريك واحد على أرض المصنع في الصين: نتحقق من المورّد، ونفحص البضاعة قطعةً بقطعة قبل الشحن، ونوصلها إلى مستودعك — وصفقتك ومورّدوك سرّ بيننا.',
+      subShort: 'نتحقق من المورّد ونفحص بضاعتك في الصين قبل الشحن.',
       field1Label: 'نوع البضاعة أو المشروع',
       field2Label: 'ميناء أو مدينة الوصول',
       submitAria: 'ابدأ صفقتك عبر واتساب',
@@ -760,10 +761,10 @@ export const UI_COPY = {
         { value: 370, prefix: '+', suffix: '', label: 'حاوية مشحونة ومفحوصة' },
         { value: 100, prefix: '', suffix: '%', label: 'سرية تامة للموردين والصفقات' },
       ],
-      badge1Title: 'بوابة الفحص الميداني · قوانغجو',
+      badge1Title: 'بوابة الفحص الميداني · جوانزو',
       badge1Sub: 'تقرير مصوّر قبل تحميل الحاوية',
       badge2Title: 'حاوية 40ft HQ جاهزة للشحن',
-      badge2Sub: 'قوانغجو ← جدة · دبي · عدن · الدار البيضاء',
+      badge2Sub: 'جوانزو ← جدة · دبي · عدن · الدار البيضاء',
       certsTitle: 'نُصدر شهادات المطابقة والجمارك قبل شحن الحاوية',
     },
     ch02: {
@@ -775,7 +776,7 @@ export const UI_COPY = {
       imgBadgeGood: 'مصنع موثّق وبضاعة مفحوصة',
       imgBadgeBad: 'طلب عشوائي بدون فحص ميداني',
       riskLabel: 'الخطر عند الاستيراد وحدك',
-      protectLabel: 'حمايتنا في قوانغجو',
+      protectLabel: 'حمايتنا في جوانزو',
       cards: [
         {
           riskTitle: 'وسيط يدّعي أنه مصنع',
@@ -801,7 +802,7 @@ export const UI_COPY = {
       pill: 'الفصل 03 · المسار الكامل من الألف إلى الياء',
       h2Start: 'رحلة صفقتك مع ',
       h2Accent: 'حول العالم',
-      sub: 'أربع محطات موثّقة على أرض الواقع في قوانغجو — تعرف في كل خطوة ما الذي يحدث وما الذي تستلمه بيدك.',
+      sub: 'أربع محطات موثّقة على أرض الواقع في جوانزو — تعرف في كل خطوة ما الذي يحدث وما الذي تستلمه بيدك.',
       deliverLabel: 'تستلم:',
       stations: [
         {
@@ -825,7 +826,7 @@ export const UI_COPY = {
         {
           step: 'المحطة 04 · الشحن والتسليم',
           title: 'شحن آمن حتى مستودعك',
-          desc: 'تجميع البضائع في مستودعنا بقوانغجو، إشراف على التحميل وختم الحاوية، ومتابعة الشحن حتى التسليم.',
+          desc: 'تجميع البضائع في مستودعنا بجوانزو، إشراف على التحميل وختم الحاوية، ومتابعة الشحن حتى التسليم.',
           deliverable: 'بوليصة الشحن + التسليم',
         },
       ],
@@ -834,7 +835,7 @@ export const UI_COPY = {
       pill: 'الفصل 04 · داخل بوابة الفحص الميداني',
       h2Start: 'نفتح كل صندوق ',
       h2Accent: 'قبل أن تُغلق الحاوية',
-      sub: 'كل شحنة تمر عبر قائمة فحص هندسية صارمة على أرض المصنع أو في مستودعنا المركزي بقوانغجو قبل الموافقة على الدفعة النهائية.',
+      sub: 'كل شحنة تمر عبر قائمة فحص هندسية صارمة على أرض المصنع أو في مستودعنا المركزي بجوانزو قبل الموافقة على الدفعة النهائية.',
       widgetTitle: 'نموذج تقرير فحص ميداني · #QC-2048',
       attachments: 'المرفقات: 54 صورة عالية الدقة · 3 مقاطع فيديو من المصنع',
       cta: 'اطلب فحص شحنتك',
@@ -844,7 +845,7 @@ export const UI_COPY = {
       pill: 'الفصل 05 · الخدمة الأبرز لأصحاب الفلل والمشاريع',
       h2Start: 'كل مواد بيتك، ',
       h2Accent: 'في حاوية واحدة مفحوصة',
-      sub: 'نرافقك شخصياً في مصانع فوشان وقوانغجو، أو ننفّذ لك كامل التوريد عن بُعد من مخططاتك (PDF / AutoCAD) — بورسلان، رخام، أبواب، أطقم صحية، مطابخ، إنارة، أثاث وستائر في حاوية واحدة موحّدة ومفحوصة.',
+      sub: 'نرافقك شخصياً في مصانع فوشان وجوانزو، أو ننفّذ لك كامل التوريد عن بُعد من مخططاتك (PDF / AutoCAD) — بورسلان، رخام، أبواب، أطقم صحية، مطابخ، إنارة، أثاث وستائر في حاوية واحدة موحّدة ومفحوصة.',
       cta: 'أرسل مخطط بيتك (PDF / AutoCAD) على واتساب',
       badgeTitle: 'مشروع فيلا كاملة · حاويتان 40ft HQ',
       pinHint: 'اضغط على الأرقام (1–4) على المجسّم لاستعراض ما نُورّده ونفحصه في كل نطاق',
@@ -865,7 +866,7 @@ export const UI_COPY = {
         {
           code: 'المسار 02',
           title: 'المقاولون وأصحاب الفلل',
-          desc: 'تسعير وتوريد جداول الكميات (BOQ) ومواد التشطيب والتأثيث الفندقي والسكني من فوشان وقوانغجو في حاويات مفحوصة.',
+          desc: 'تسعير وتوريد جداول الكميات (BOQ) ومواد التشطيب والتأثيث الفندقي والسكني من فوشان وجوانزو في حاويات مفحوصة.',
           cta: 'أرسل جدول الكميات',
           projectId: 'home-building',
         },
@@ -884,9 +885,9 @@ export const UI_COPY = {
           projectId: 'tender',
         },
       ],
-      whEyebrow: 'مستودع التجميع المركزي · قوانغجو',
+      whEyebrow: 'مستودع التجميع المركزي · جوانزو',
       whTitle: 'اشترِ من 10 مصانع، واشحن في حاوية واحدة',
-      whDesc: 'بدلاً من شحن طلبات متفرقة بتكاليف مضاعفة ومخاطر تلف عالية، نستقبل جميع مشترياتك من مختلف المدن الصينية في مستودعنا بقوانغجو، نعيد فحصها وتغليفها هندسياً وتحميلها في حاوية واحدة (FCL أو LCL) موثّقة بالصور والفيديو.',
+      whDesc: 'بدلاً من شحن طلبات متفرقة بتكاليف مضاعفة ومخاطر تلف عالية، نستقبل جميع مشترياتك من مختلف المدن الصينية في مستودعنا بجوانزو، نعيد فحصها وتغليفها هندسياً وتحميلها في حاوية واحدة (FCL أو LCL) موثّقة بالصور والفيديو.',
       whPoints: [
         'استلام وتفريغ مجدول من عدة مصانع',
         'إعادة فحص وتدعيم التغليف التصديري',
@@ -897,7 +898,7 @@ export const UI_COPY = {
     },
     ch08: {
       pill: 'الفصل 08 · محرك الموانئ والشهادات الجمركية',
-      h2Start: 'من ميناء قوانغجو ',
+      h2Start: 'من ميناء جوانزو ',
       h2Accent: 'إلى ميناء بلدك مباشرة',
       sub: 'اختر سوقك المستهدف للاطلاع على الموانئ المعتمدة، الشهادات الإلزامية التي نصدرها قبل الإبحار، وخيارات الشحن المتاحة.',
       boxPorts: 'الموانئ الرئيسية المعتمدة',
@@ -928,7 +929,7 @@ export const UI_COPY = {
         },
         {
           title: 'تحقّق مرئي مباشر',
-          desc: 'اتصال فيديو حي من مكتبنا ومستودعنا في قوانغجو قبل البدء لتتحقق بنفسك من الفريق والمقر.',
+          desc: 'اتصال فيديو حي من مكتبنا ومستودعنا في جوانزو قبل البدء لتتحقق بنفسك من الفريق والمقر.',
         },
       ],
     },
@@ -941,7 +942,7 @@ export const UI_COPY = {
       allCases: 'تصفّح ملفات الأعمال',
     },
     ch12_13: {
-      pillGuides: 'الفصل 12 · أدلة الميدان من قوانغجو',
+      pillGuides: 'الفصل 12 · أدلة الميدان من جوانزو',
       h2GuidesStart: 'معرفة عملية ',
       h2GuidesAccent: 'تحمي رأس مالك في الصين',
       readGuide: 'اقرأ الدليل الكامل',
@@ -950,17 +951,17 @@ export const UI_COPY = {
       h2FaqAccent: 'كل تاجر وصاحب مشروع',
     },
     ch14: {
-      eyebrow: 'الفصل 14 · مكتب الصفقات في قوانغجو',
+      eyebrow: 'الفصل 14 · مكتب الصفقات في جوانزو',
       h2Start: 'جاهز لتوريد صفقتك القادمة ',
       h2Accent: 'بأمان وسرية تامة؟',
-      sub: 'اختر نوع مشروعك بضغطة واحدة وأرسل ملخّص طلبك مباشرة إلى فريقنا العربي في قوانغجو عبر واتساب — للصفقات والمشاريع الجادة.',
+      sub: 'اختر نوع مشروعك بضغطة واحدة وأرسل ملخّص طلبك مباشرة إلى فريقنا العربي في جوانزو عبر واتساب — للصفقات والمشاريع الجادة.',
       selectPrompt: '1. اختر نوع المشروع أو البضاعة:',
       destPrompt: '2. حدّد بلد أو ميناء الوصول:',
-      cta: 'إرسال الطلب إلى فريق قوانغجو عبر واتساب',
-      directBoxTitle: 'التواصل المباشر مع مكتب قوانغجو',
+      cta: 'إرسال الطلب إلى فريق جوانزو عبر واتساب',
+      directBoxTitle: 'التواصل المباشر مع مكتب جوانزو',
       directBoxHours: 'فريق عربي · صيني · إنجليزي — على مقربة من معرض كانتون',
       ceoLine: 'بإشراف المدير التنفيذي: عبدالله الشريحي',
-      footerRights: 'جميع الحقوق محفوظة © 2022–2026 حول العالم للاستيراد والتصدير (Around Global). قوانغجو، الصين.',
+      footerRights: 'جميع الحقوق محفوظة © 2022–2026 حول العالم للاستيراد والتصدير (Around Global). جوانزو، الصين.',
       footerCols: {
         services: 'الخدمات الأساسية',
         company: 'عن حول العالم',
@@ -968,7 +969,7 @@ export const UI_COPY = {
       },
     },
     modal: {
-      title: 'ابدأ صفقتك مع فريق قوانغجو',
+      title: 'ابدأ صفقتك مع فريق جوانزو',
       sub: 'أكمل هذه الخطوات السريعة لنُجهّز لك رسالة منظّمة على واتساب ونردّ عليك بخطة العمل والمستندات المطلوبة.',
       projectLabel: 'نوع المشروع أو البضاعة',
       destLabel: 'بلد / ميناء الوصول',
@@ -982,7 +983,7 @@ export const UI_COPY = {
     },
   },
   en: {
-    brandName: 'Around Global Import & Export',
+    brandName: 'Around Global Trading Co.',
     brandShort: 'Around Global',
     tagline: 'Global Reach. Local Impact.',
     promise: 'Your private purchasing office in China — your deal and your suppliers stay between us.',
@@ -1003,6 +1004,7 @@ export const UI_COPY = {
       h1Line1: 'Import Any Product.',
       h1Line2: 'With Total Safety.',
       sub: 'One partner on the factory floor in China: we verify real manufacturers, inspect your goods piece by piece before shipping, and deliver to your warehouse — while your deal and suppliers stay strictly between us.',
+      subShort: 'We verify your supplier and inspect your goods in China before shipping.',
       field1Label: 'Goods or Project Type',
       field2Label: 'Destination Port / Country',
       submitAria: 'Start your deal on WhatsApp',
@@ -1211,7 +1213,7 @@ export const UI_COPY = {
       directBoxTitle: 'Direct Line to Our Guangzhou Office',
       directBoxHours: 'Arabic · Chinese · English Team — Minutes from the Canton Fair',
       ceoLine: 'Led by CEO: Abdullah Alsharhi',
-      footerRights: '© 2022–2026 Around Global Import & Export. Guangzhou, China. All rights reserved.',
+      footerRights: '© 2022–2026 Around Global Trading Co. · Guangzhou, China. All rights reserved.',
       footerCols: {
         services: 'Core Services',
         company: 'Around Global',

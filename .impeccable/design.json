@@ -1,0 +1,385 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T19:26:31Z",
+  "title": "Design System: Around Global",
+  "extensions": {
+    "colorMeta": {
+      "navy": {
+        "role": "primary",
+        "displayName": "Guangzhou Navy",
+        "canonical": "#0B2D61",
+        "oklch": "oklch(30.7% 0.100 259.2)",
+        "tonalRamp": [
+          "#041127",
+          "#152848",
+          "#28426B",
+          "#426398",
+          "#6587BD",
+          "#8FACDA",
+          "#BBD3F8",
+          "#DDF0FF"
+        ]
+      },
+      "midnight": {
+        "role": "primary",
+        "displayName": "Midnight Ledger",
+        "canonical": "#061938",
+        "oklch": "oklch(21.9% 0.066 259.4)",
+        "tonalRamp": [
+          "#091220",
+          "#1C293D",
+          "#32435D",
+          "#4E6486",
+          "#7187AA",
+          "#99ACCA",
+          "#C3D2EA",
+          "#E3EFFF"
+        ]
+      },
+      "action": {
+        "role": "secondary",
+        "displayName": "Port Saffron",
+        "canonical": "#F0B429",
+        "oklch": "oklch(80.4% 0.156 82.5)",
+        "tonalRamp": [
+          "#210B00",
+          "#402100",
+          "#613900",
+          "#8B5700",
+          "#AF7C00",
+          "#CFA44E",
+          "#EECC8C",
+          "#FFEBB9"
+        ]
+      },
+      "verified": {
+        "role": "tertiary",
+        "displayName": "Inspection Teal",
+        "canonical": "#0E7C86",
+        "oklch": "oklch(53.6% 0.089 205.0)",
+        "tonalRamp": [
+          "#00171B",
+          "#003036",
+          "#004C54",
+          "#0C707A",
+          "#42949D",
+          "#78B7BF",
+          "#AADBE1",
+          "#D0F7FB"
+        ]
+      },
+      "mint": {
+        "role": "tertiary",
+        "displayName": "Seal Mint",
+        "canonical": "#8ED1CE",
+        "oklch": "oklch(81.5% 0.068 192.4)",
+        "tonalRamp": [
+          "#001615",
+          "#072F2E",
+          "#1A4B4A",
+          "#326F6D",
+          "#589290",
+          "#86B5B3",
+          "#B5DAD8",
+          "#D8F6F4"
+        ]
+      },
+      "risk": {
+        "role": "tertiary",
+        "displayName": "Loss Red",
+        "canonical": "#B42318",
+        "oklch": "oklch(50.0% 0.182 29.5)",
+        "tonalRamp": [
+          "#2F0000",
+          "#540000",
+          "#7C130C",
+          "#AF2C20",
+          "#D75747",
+          "#F48878",
+          "#FFB7A9",
+          "#FFDACE"
+        ]
+      },
+      "sand": {
+        "role": "neutral",
+        "displayName": "Market Sand",
+        "canonical": "#F6EFE3",
+        "oklch": "oklch(95.4% 0.018 81.3)",
+        "tonalRamp": [
+          "#14110D",
+          "#2C2823",
+          "#46423A",
+          "#686259",
+          "#8B857C",
+          "#AFAAA2",
+          "#D4D0CA",
+          "#F1EEE9"
+        ]
+      },
+      "clay": {
+        "role": "neutral",
+        "displayName": "Clay",
+        "canonical": "#9A5B13",
+        "oklch": "oklch(53.2% 0.114 62.6)",
+        "tonalRamp": [
+          "#220A00",
+          "#411F00",
+          "#623600",
+          "#8D5312",
+          "#B2773F",
+          "#D29F72",
+          "#F1C8A5",
+          "#FFE8CB"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Guide Paper",
+        "canonical": "#FBF8F3",
+        "oklch": "oklch(98.0% 0.007 80.7)",
+        "tonalRamp": [
+          "#121110",
+          "#2A2926",
+          "#44423F",
+          "#65635F",
+          "#888682",
+          "#ACAAA7",
+          "#D2D1CE",
+          "#F0EEEC"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#3D4654",
+        "oklch": "oklch(39.2% 0.027 259.2)",
+        "tonalRamp": [
+          "#0E1217",
+          "#242931",
+          "#3C434D",
+          "#5B6472",
+          "#7E8795",
+          "#A4ABB8",
+          "#CBD1DB",
+          "#EAEFF7"
+        ]
+      },
+      "meta": {
+        "role": "neutral",
+        "displayName": "Meta Slate",
+        "canonical": "#5E6B7E",
+        "oklch": "oklch(52.4% 0.034 257.8)",
+        "tonalRamp": [
+          "#0D1219",
+          "#222934",
+          "#3A4350",
+          "#586476",
+          "#7B8799",
+          "#A1ACBB",
+          "#C9D2DE",
+          "#E8EFF9"
+        ]
+      },
+      "fog": {
+        "role": "neutral",
+        "displayName": "Fog",
+        "canonical": "#F4F6F9",
+        "oklch": "oklch(97.2% 0.005 258.3)",
+        "tonalRamp": [
+          "#111213",
+          "#28292A",
+          "#414244",
+          "#626366",
+          "#858689",
+          "#A9ABAD",
+          "#D0D1D3",
+          "#EDEEF0"
+        ]
+      },
+      "hair": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#E3E8EE",
+        "oklch": "oklch(92.9% 0.010 252.8)",
+        "tonalRamp": [
+          "#101214",
+          "#27292C",
+          "#404346",
+          "#606468",
+          "#82878B",
+          "#A8ABAF",
+          "#CED1D5",
+          "#ECEFF1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page H1 inside hero bands."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles (.section-title)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and step titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Arabic reading text at 1.8 line height."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Pills, metadata, form labels."
+      },
+      "latin": {
+        "displayName": "Latin numerals",
+        "purpose": "Codes, prices, times, measurements with tabular numerals."
+      }
+    },
+    "shadows": [
+      {
+        "name": "pill-lift",
+        "value": "0 22px 55px -16px rgb(11 45 97 / 0.18), 0 4px 14px -2px rgb(11 45 97 / 0.06)",
+        "purpose": "Navigation pill, primary buttons, floating WhatsApp."
+      },
+      {
+        "name": "card-lift",
+        "value": "0 28px 65px -24px rgb(11 45 97 / 0.22)",
+        "purpose": "Hero image cards, closing CTA card, dropdown panels."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Hotspot ripples and the redaction sweep."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Action Button",
+      "kind": "button",
+      "refersTo": "button-action",
+      "description": "The one filled call-to-action per section: saffron with a navy label.",
+      "html": "<button class=\"ds-btn-action\">ابدأ صفقتك الآن</button>",
+      "css": ".ds-btn-action{background:#F0B429;color:#0B2D61;font-family:Cairo,system-ui,sans-serif;font-weight:600;font-size:14px;padding:16px 24px;border:0;border-radius:999px;box-shadow:0 22px 55px -16px rgb(11 45 97/.18),0 4px 14px -2px rgb(11 45 97/.06);cursor:pointer;transition:background .15s}.ds-btn-action:hover{background:#E0A11B}.ds-btn-action:focus-visible{outline:2px solid #0B2D61;outline-offset:3px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined alternative action on light surfaces.",
+      "html": "<button class=\"ds-btn-secondary\">احسب جاهزية شحنتك</button>",
+      "css": ".ds-btn-secondary{background:#fff;color:#0B2D61;font-family:Cairo,system-ui,sans-serif;font-weight:600;font-size:14px;padding:16px 20px;border:1px solid #D9E0EA;border-radius:999px;cursor:pointer;transition:border-color .15s,background .15s}.ds-btn-secondary:hover{border-color:#0B2D61;background:#F4F6F9}.ds-btn-secondary:focus-visible{outline:2px solid #0B2D61;outline-offset:3px}"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip-selected",
+      "description": "Navy fill marks the selected option; unselected chips are outlined.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip ds-chip-on\">السعودية</button><button class=\"ds-chip\">الإمارات</button></div>",
+      "css": ".ds-chips{display:flex;gap:8px;font-family:Cairo,system-ui,sans-serif}.ds-chip{background:#fff;color:#0B2D61;border:1px solid #D9E0EA;border-radius:999px;padding:8px 14px;font-weight:600;font-size:13px;cursor:pointer}.ds-chip:hover{border-color:#0B2D61}.ds-chip-on{background:#0B2D61;color:#fff;border-color:#0B2D61}"
+    },
+    {
+      "name": "Verified Badge",
+      "kind": "chip",
+      "refersTo": "badge-verified",
+      "description": "The seal: only for things Around Global checked or protects.",
+      "html": "<span class=\"ds-verified\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/><path d=\"m9 12 2 2 4-4\"/></svg>زاره فريقنا</span>",
+      "css": ".ds-verified{display:inline-flex;align-items:center;gap:6px;background:#E3F3F2;color:#0A5C6B;border-radius:999px;padding:4px 10px;font-family:Cairo,system-ui,sans-serif;font-weight:600;font-size:12px}"
+    },
+    {
+      "name": "Risk Notice",
+      "kind": "custom",
+      "refersTo": "notice-risk",
+      "description": "Warnings and money-at-risk moments.",
+      "html": "<div class=\"ds-risk\"><strong>تنبيه</strong> لا تحوّل العربون قبل التحقق من المصنع.</div>",
+      "css": ".ds-risk{background:#FEF3F2;border:1px solid #F4C7C3;color:#B42318;border-radius:16px;padding:16px 20px;font-family:Cairo,system-ui,sans-serif;font-size:14px;line-height:1.7}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "White field, hairline border, navy focus.",
+      "html": "<input class=\"ds-input\" placeholder=\"رقم واتساب\" />",
+      "css": ".ds-input{width:100%;min-height:48px;padding:12px 16px;border:1px solid #E3E8EE;border-radius:16px;background:#fff;color:#0B2D61;font-family:Cairo,system-ui,sans-serif;font-size:16px}.ds-input::placeholder{color:#5E6B7E}.ds-input:focus{outline:none;border-color:#0B2D61;box-shadow:0 0 0 3px rgb(11 45 97/.15)}"
+    },
+    {
+      "name": "Section Hero Bands",
+      "kind": "custom",
+      "refersTo": "navy",
+      "description": "Each section owns its hero surface; the button stays saffron.",
+      "html": "<div class=\"ds-bands\"><div class=\"ds-b\" style=\"background:#0B2D61;color:#fff\">الخدمات</div><div class=\"ds-b\" style=\"background:#F6EFE3;color:#9A5B13\">الأسواق</div><div class=\"ds-b\" style=\"background:#FBF8F3;color:#0B2D61\">الأدلة</div><div class=\"ds-b ds-grid\" style=\"color:#0B2D61\">الأدوات</div><div class=\"ds-b\" style=\"background:#061938;color:#8ED1CE\">الثقة</div></div>",
+      "css": ".ds-bands{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;font-family:Cairo,system-ui,sans-serif;font-weight:600;font-size:13px}.ds-b{border-radius:14px;padding:14px;height:64px;border:1px solid #E3E8EE}.ds-grid{background-color:#F4F6F9;background-image:linear-gradient(#E3E8EE 1px,transparent 1px),linear-gradient(90deg,#E3E8EE 1px,transparent 1px);background-size:12px 12px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Deal Desk in Guangzhou",
+    "overview": "The site behaves like the desk a trader would sit at in the Guangzhou office: calm navy structure, paperwork laid out plainly, and a few marks that mean something. A green-teal stamp means our team checked it. A red note means money is at risk. One warm saffron button means \"start the conversation\". Nothing else competes for the eye.",
+    "keyCharacteristics": [
+      "One action color, one verification color, one risk color; everything else is navy and neutral.",
+      "Each site section owns its hero surface; buttons and navigation never change.",
+      "Arabic-first type with zero letter-spacing; logical (start/end) layout so RTL and LTR mirror.",
+      "Soft, long, navy-tinted shadows on pills and cards; generous radii."
+    ],
+    "rules": [
+      {
+        "name": "The One Button Rule",
+        "body": "Saffron is the only filled call-to-action color, used once per section. Chrome actions (the floating WhatsApp pill on desktop, the WhatsApp button in the phone bar) stay navy; secondary actions are outlined.",
+        "section": "colors"
+      },
+      {
+        "name": "The Seal Rule",
+        "body": "Teal is a seal, not a decoration. If removing it would not remove a claim that Around Global checked or protects something, it must not be teal.",
+        "section": "colors"
+      },
+      {
+        "name": "The Section Surface Rule",
+        "body": "A visitor knows where they are from the hero band: Services navy, Markets sand, Guides paper, Tools fog grid, trust pages midnight, Suppliers white, Home white with its 3D stage. The closing band before the footer follows the section.",
+        "section": "colors"
+      },
+      {
+        "name": "The Weight Ceiling Rule",
+        "body": "Nothing is heavier than 700. Large headings take 700; small headings, labels and buttons take 600; body text stays at 400 to 500."
+      },
+      {
+        "name": "The Zero Tracking Rule",
+        "body": "Arabic text never takes letter-spacing; emphasis comes from weight and size, not color.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do use saffron (action) for exactly one filled button per section, with a navy label.",
+      "Do reserve teal for verification and protection claims, with a glyph (shield, check) so meaning never depends on color alone.",
+      "Do start every inner page with its section's hero band and pass tone=\"dark\" to breadcrumbs on navy or midnight.",
+      "Do keep small grey text at meta or darker, and white text on dark surfaces at 70% opacity or more.",
+      "Do use risk red for warnings, losses and errors."
+    ],
+    "donts": [
+      "Don't use navy or teal as a filled call-to-action, or switch a button's color on hover to another role.",
+      "Don't use amber or yellow for warnings; yellow means action here.",
+      "Don't set saffron as text, icon or border on white, fog, sand or paper.",
+      "Don't add a new accent hue per page; sections differ by surface, not by accent.",
+      "Don't write raw hex in components; use the theme tokens in src/index.css.",
+      "Don't use colored side stripes (border-start above 1px) on callouts or cards."
+    ]
+  }
+}

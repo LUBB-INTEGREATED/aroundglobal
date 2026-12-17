@@ -138,7 +138,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
           en: 'Reading the Chinese Business License (USCC) Step by Step',
         },
         body: {
-          ar: 'كل منشأة قانونية في الصين تحمل رمز ائتمان اجتماعي موحّد من 18 خانة. يتيح لنا هذا الرمز في مكتب قوانغجو مراجعة السجل الحكومي الرسمي (نظام NECIPS) خلال دقائق للتحقق من رأس المال، تاريخ التأسيس، القضايا القانونية، وما إذا كان بند «التصنيع والإنتاج» مدرجاً فعلياً ضمن نطاق النشاط المسموح به.',
+          ar: 'كل منشأة قانونية في الصين تحمل رمز ائتمان اجتماعي موحّد من 18 خانة. يتيح لنا هذا الرمز في مكتب جوانزو مراجعة السجل الحكومي الرسمي (نظام NECIPS) خلال دقائق للتحقق من رأس المال، تاريخ التأسيس، القضايا القانونية، وما إذا كان بند «التصنيع والإنتاج» مدرجاً فعلياً ضمن نطاق النشاط المسموح به.',
           en: 'Every legal entity in China carries an 18-digit Unified Social Credit Code (USCC). From our Guangzhou office, we cross-check this code in China’s official corporate registry within minutes to verify incorporation date, legal disputes, and whether manufacturing is actually listed in their registered business scope.',
         },
       },
@@ -177,7 +177,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
     },
     fieldNote: {
       title: {
-        ar: 'ملاحظة ميدانية حقيقية من قوانغجو',
+        ar: 'ملاحظة ميدانية حقيقية من جوانزو',
         en: 'Real Field Note from Guangzhou',
       },
       body: {
@@ -192,7 +192,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
           en: 'When Does a Private Purchasing Office Outperform Solo Sourcing?',
         },
         body: {
-          ar: 'وجود مكتب مشتريات خاص يعمل لصالحك وحدك في قوانغجو يجمع لك أفضل ما في العالمين: الوصول المباشر إلى خطوط الإنتاج الحقيقية دون وسطاء، مع فحص قانوني وميداني ومالي موثّق بالصوت والصورة، وتجميع من عدة مصانع حقيقية في حاوية واحدة محمية بميثاق سرية تام.',
+          ar: 'وجود مكتب مشتريات خاص يعمل لصالحك وحدك في جوانزو يجمع لك أفضل ما في العالمين: الوصول المباشر إلى خطوط الإنتاج الحقيقية دون وسطاء، مع فحص قانوني وميداني ومالي موثّق بالصوت والصورة، وتجميع من عدة مصانع حقيقية في حاوية واحدة محمية بميثاق سرية تام.',
           en: 'Working through a private purchasing office in Guangzhou gives you the best of both worlds: direct access to audited primary factories, documented legal and on-site verification, and multi-factory consolidation into one container protected under strict NDA.',
         },
       },
@@ -204,7 +204,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
         en: 'Have a Chinese Supplier You Want Audited Before Paying?',
       },
       desc: {
-        ar: 'فريقنا في قوانغجو يراجع الرخصة الصينية ويزور المصنع ميدانياً ويقدّم لك تقريراً موثقاً بالصور والفيديو — للصفقات والمشاريع الجادة.',
+        ar: 'فريقنا في جوانزو يراجع الرخصة الصينية ويزور المصنع ميدانياً ويقدّم لك تقريراً موثقاً بالصور والفيديو — للصفقات والمشاريع الجادة.',
         en: 'Our Guangzhou team audits the Chinese license, visits the workshop in person, and delivers a photo & video verification dossier for serious deals.',
       },
       buttonLabel: { ar: 'اطلب خدمة البحث والتحقق من المصانع', en: 'Explore Sourcing & Verification' },
@@ -274,7 +274,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
       en: 'SABER Certificate Guide (PCoC & SCoC) for China to Saudi Arabia | Around Global',
     },
     seoDesc: {
-      ar: 'تجنب توقف حاويتك في جدة أو الدمام: دليل عملي لإصدار شهادات سابر PCoC وSCoC وSASO وG-Mark من قوانغجو قبل شحن البضاعة.',
+      ar: 'تجنب توقف حاويتك في جدة أو الدمام: دليل عملي لإصدار شهادات سابر PCoC وSCoC وSASO وG-Mark من جوانزو قبل شحن البضاعة.',
       en: 'Prevent container holds in Jeddah or Dammam: a practical guide to issuing SABER PCoC, SCoC, SASO, and G-Mark approvals in Guangzhou before sailing.',
     },
     quickAnswerTitle: {
@@ -309,7 +309,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
     ],
     comparisonTable: {
       title: {
-        ar: 'الأخطاء الـ 5 الأكثر شيوعاً في سابر وكيف يعالجها مكتب قوانغجو',
+        ar: 'الأخطاء الـ 5 الأكثر شيوعاً في سابر وكيف يعالجها مكتب جوانزو',
         en: 'The 5 Most Costly SABER Mistakes & How Our Guangzhou Desk Prevents Them',
       },
       headers: {
@@ -341,11 +341,11 @@ export const PILLAR_GUIDES: PillarGuide[] = [
     },
     fieldNote: {
       title: {
-        ar: 'ملاحظة ميدانية حقيقية من قوانغجو',
+        ar: 'ملاحظة ميدانية حقيقية من جوانزو',
         en: 'Real Field Note from Guangzhou',
       },
       body: {
-        ar: 'أثناء فحص شحنة أدوات صحية وخلاطات متجهة إلى ميناء الملك عبدالعزيز بالدمام، اكتشف فريقنا في المستودع أن المصنع نسي طباعة كفاءة ترشيد المياه وبلد المنشأ بالليزر على دفعة من الخلاطات. عالجنا الأمر داخل قوانغجو خلال 48 ساعة قبل الإبحار، فخرجت الحاوية من جمارك الدمام بسلاسة تامة دون أي إيقاف.',
+        ar: 'أثناء فحص شحنة أدوات صحية وخلاطات متجهة إلى ميناء الملك عبدالعزيز بالدمام، اكتشف فريقنا في المستودع أن المصنع نسي طباعة كفاءة ترشيد المياه وبلد المنشأ بالليزر على دفعة من الخلاطات. عالجنا الأمر داخل جوانزو خلال 48 ساعة قبل الإبحار، فخرجت الحاوية من جمارك الدمام بسلاسة تامة دون أي إيقاف.',
         en: 'During warehouse inspection of sanitaryware mixers bound for King Abdulaziz Port in Dammam, our team caught that the factory had omitted laser-etched water efficiency and origin markings on one batch. We corrected the batch in Guangzhou within 48 hours prior to sailing, enabling smooth Dammam customs clearance with zero holds.',
       },
     },
@@ -368,7 +368,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
         en: 'Need SABER (PCoC & SCoC) Prepared for Your China Shipment?',
       },
       desc: {
-        ar: 'نتولى مطابقة المواصفات والملصقات وإصدار سابر وSASO وشهادة المنشأ بالتوازي مع الفحص الميداني في قوانغجو.',
+        ar: 'نتولى مطابقة المواصفات والملصقات وإصدار سابر وSASO وشهادة المنشأ بالتوازي مع الفحص الميداني في جوانزو.',
         en: 'We align product markings, test documentation, SABER, SASO, and Certificate of Origin alongside field QC in Guangzhou.',
       },
       buttonLabel: { ar: 'استكشف خدمة الشهادات والجمارك', en: 'Explore Certificates & Customs' },
@@ -470,7 +470,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
           en: 'What Happens When Your Brand Grows Without China Registration?',
         },
         body: {
-          ar: 'كثير من أصحاب المتاجر والعلامات الخاصة يبدؤون التصنيع OEM في قوانغجو أو شينزين دون تسجيل العلامة داخل الصين، وبعد نجاح المنتج في السوق العربي يفاجؤون بأن جهة أخرى سجّلت العلامة في الصين وسجّلتها لدى الجمارك الصينية، ما يعرّض الشحنات للتوقيف ويجبر صاحب العلامة على تغيير الاسم أو الدخول في نزاعات طويلة.',
+          ar: 'كثير من أصحاب المتاجر والعلامات الخاصة يبدؤون التصنيع OEM في جوانزو أو شينزين دون تسجيل العلامة داخل الصين، وبعد نجاح المنتج في السوق العربي يفاجؤون بأن جهة أخرى سجّلت العلامة في الصين وسجّلتها لدى الجمارك الصينية، ما يعرّض الشحنات للتوقيف ويجبر صاحب العلامة على تغيير الاسم أو الدخول في نزاعات طويلة.',
           en: 'Many private-label founders launch OEM production in Guangzhou or Shenzhen without filing locally in China. Once their product gains traction in Arab markets, they discover a third party registered their brand with Chinese authorities and customs—putting future export shipments at risk of detention.',
         },
       },
@@ -481,7 +481,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
         en: 'OEM Brand Protection Comparison: Unprotected vs. China-Registered',
       },
       headers: {
-        ar: ['بند الحماية', 'التصنيع دون تسجيل صيني', 'التصنيع المحمي عبر مكتب قوانغجو'],
+        ar: ['بند الحماية', 'التصنيع دون تسجيل صيني', 'التصنيع المحمي عبر مكتب جوانزو'],
         en: ['Protection Layer', 'Unregistered OEM Production', 'Protected via Guangzhou Office'],
       },
       rows: [
@@ -505,7 +505,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
     },
     fieldNote: {
       title: {
-        ar: 'ملاحظة ميدانية حقيقية من قوانغجو',
+        ar: 'ملاحظة ميدانية حقيقية من جوانزو',
         en: 'Real Field Note from Guangzhou',
       },
       body: {
@@ -594,7 +594,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
     publishedDate: '2026-03-08',
     image: ASSETS.homeContainer,
     title: {
-      ar: 'الدليل الشامل لتشطيب وتأثيث فيلتك من فوشان وقوانغجو في حاوية واحدة',
+      ar: 'الدليل الشامل لتشطيب وتأثيث فيلتك من فوشان وجوانزو في حاوية واحدة',
       en: 'Complete Checklist: Finishing & Furnishing Your Villa from Foshan & Guangzhou in One Container',
     },
     excerpt: {
@@ -602,11 +602,11 @@ export const PILLAR_GUIDES: PillarGuide[] = [
       en: 'A practical roadmap for villa owners and contractors: ideal lead times, sourcing sequence from porcelain and doors to kitchens and furniture, and single-container consolidation.',
     },
     seoTitle: {
-      ar: 'دليل استيراد مواد بناء وتأثيث الفيلا من فوشان وقوانغجو | حول العالم',
+      ar: 'دليل استيراد مواد بناء وتأثيث الفيلا من فوشان وجوانزو | حول العالم',
       en: 'Import Villa Building Materials & Furniture from Foshan China | Around Global',
     },
     seoDesc: {
-      ar: 'دليل تشطيب وتأثيث الفلل من الصين (فوشان وقوانغجو): البورسلان، الرخام، الأبواب، الأدوات الصحية، الإنارة والأثاث في حاوية واحدة مفحوصة.',
+      ar: 'دليل تشطيب وتأثيث الفلل من الصين (فوشان وجوانزو): البورسلان، الرخام، الأبواب، الأدوات الصحية، الإنارة والأثاث في حاوية واحدة مفحوصة.',
       en: 'Step-by-step villa sourcing checklist from Foshan and Guangzhou: porcelain, marble, doors, sanitaryware, lighting, and furniture packed into one inspected container.',
     },
     quickAnswerTitle: {
@@ -617,8 +617,8 @@ export const PILLAR_GUIDES: PillarGuide[] = [
       ar: [
         'ابدأ التخطيط قبل مرحلة اللياسة والبلاط بشهرين إلى ثلاثة أشهر لتتوافق مواعيد التصنيع والشحن مع جدول الموقع دون تأخير.',
         'قسّم طلبك إلى 5 مجموعات مترابطة (الأرضيات والرخام، الأبواب والنوافذ، الصحي والمطابخ، الإنارة والبيت الذكي، الأثاث) مع ترقيم كل غرفة في المخطط.',
-        'لا تشحن من كل مصنع منفرداً؛ جمّع كل المشتريات في مستودعنا بقوانغجو مع فحص الدرجة اللونية (Shade) والمقاسات قبل التحميل.',
-        'يمكنك الزيارة شخصياً إلى فوشان وقوانغجو برفقتنا، أو تنفيذ كامل الطلب عن بُعد عبر مخططات AutoCAD/PDF وشحن العيّنات الحقيقية إلى بابك.',
+        'لا تشحن من كل مصنع منفرداً؛ جمّع كل المشتريات في مستودعنا بجوانزو مع فحص الدرجة اللونية (Shade) والمقاسات قبل التحميل.',
+        'يمكنك الزيارة شخصياً إلى فوشان وجوانزو برفقتنا، أو تنفيذ كامل الطلب عن بُعد عبر مخططات AutoCAD/PDF وشحن العيّنات الحقيقية إلى بابك.',
       ],
       en: [
         'Start sourcing 2–3 months ahead of tiling and interior finishing so production and ocean transit stay perfectly aligned with site milestones.',
@@ -630,11 +630,11 @@ export const PILLAR_GUIDES: PillarGuide[] = [
     introSections: [
       {
         heading: {
-          ar: 'لماذا فوشان وقوانغجو هما المركز الأول لتشطيب الفلل؟',
+          ar: 'لماذا فوشان وجوانزو هما المركز الأول لتشطيب الفلل؟',
           en: 'Why Foshan & Guangzhou Are the Global Epicenter for Villa Finishing',
         },
         body: {
-          ar: 'تقع مدينة فوشان على بُعد أقل من ساعة من مكتبنا في قوانغجو، وتضم أكبر مجمعات صناعة البورسلان والرخام والأبواب والأثاث والمطابخ والأدوات الصحية في العالم. القرب الجغرافي يتيح لفريقنا زيارة عدة مصانع ومعارض في يوم واحد، وفحص كل قطعة داخل مستودعنا المركزي قبل شحنها مباشرة إلى ميناء بلدك.',
+          ar: 'تقع مدينة فوشان على بُعد أقل من ساعة من مكتبنا في جوانزو، وتضم أكبر مجمعات صناعة البورسلان والرخام والأبواب والأثاث والمطابخ والأدوات الصحية في العالم. القرب الجغرافي يتيح لفريقنا زيارة عدة مصانع ومعارض في يوم واحد، وفحص كل قطعة داخل مستودعنا المركزي قبل شحنها مباشرة إلى ميناء بلدك.',
           en: 'Less than an hour from our Guangzhou headquarters, Foshan houses the world’s largest industrial clusters for porcelain slabs, natural marble, custom doors, kitchens, sanitaryware, and luxury furniture. Our proximity allows us to visit multiple factories in a single day and inspect every crate inside our consolidation hub before dispatch.',
         },
       },
@@ -645,7 +645,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
         en: 'Villa Container Sourcing & Packaging Checklist by Category',
       },
       headers: {
-        ar: ['الفئة', 'الأصناف الرئيسية', 'نقطة الفحص الحاسمة في قوانغجو'],
+        ar: ['الفئة', 'الأصناف الرئيسية', 'نقطة الفحص الحاسمة في جوانزو'],
         en: ['Category', 'Core Villa Items', 'Critical Guangzhou QC Checkpoint'],
       },
       rows: [
@@ -673,11 +673,11 @@ export const PILLAR_GUIDES: PillarGuide[] = [
     },
     fieldNote: {
       title: {
-        ar: 'ملاحظة ميدانية حقيقية من قوانغجو',
+        ar: 'ملاحظة ميدانية حقيقية من جوانزو',
         en: 'Real Field Note from Guangzhou',
       },
       body: {
-        ar: 'في ملف شحن لفيلا سكنية بالرياض (ملف #AG-114)، جمعنا مواد التشطيب والأبواب والإنارة والأثاث من 11 مصنعاً مختلفاً في فوشان وقوانغجو، وأعدنا ترقيم كل صندوق باسم الغرفة (المجلس، المطبخ، الجناح الرئيسي) مع تحميل المواد الثقيلة كالبورسلان في أرضية الحاوية والأثاث في الجزء العلوي المحمي، فوصلت الحاوية سليمة بنسبة 100% وسهُل توزيعها في الموقع خلال ساعات.',
+        ar: 'في ملف شحن لفيلا سكنية بالرياض (ملف #AG-114)، جمعنا مواد التشطيب والأبواب والإنارة والأثاث من 11 مصنعاً مختلفاً في فوشان وجوانزو، وأعدنا ترقيم كل صندوق باسم الغرفة (المجلس، المطبخ، الجناح الرئيسي) مع تحميل المواد الثقيلة كالبورسلان في أرضية الحاوية والأثاث في الجزء العلوي المحمي، فوصلت الحاوية سليمة بنسبة 100% وسهُل توزيعها في الموقع خلال ساعات.',
         en: 'For a private Riyadh villa shipment (Dossier #AG-114), we consolidated finishes, doors, lighting, and furniture from 11 factories across Foshan and Guangzhou. Every crate was relabeled by room name (Majlis, Kitchen, Master Suite), with heavy porcelain braced at the container base and upholstered furniture suspended cleanly on top—arriving 100% intact for effortless room-by-room site unloading.',
       },
     },
@@ -688,7 +688,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
           en: 'Visiting Foshan in Person vs. Ordering Remotely',
         },
         body: {
-          ar: 'إذا رغبت بالحضور إلى الصين، نرتّب جدولك في فوشان وقوانغجو ونرافقك بالمترجمين المتخصصين لإنهاء اختياراتك في 4 إلى 6 أيام مركّزة. وإذا كان وقتك لا يسمح بالسفر، نعمل مباشرة على مخططاتك الهندسية، نرسل لك فيديوهات عالية الدقة وعيّنات أقمشة وبورسلان ورخام عبر البريد السريع، ولا نبدأ التصنيع إلا بعد اعتمادك الصريح.',
+          ar: 'إذا رغبت بالحضور إلى الصين، نرتّب جدولك في فوشان وجوانزو ونرافقك بالمترجمين المتخصصين لإنهاء اختياراتك في 4 إلى 6 أيام مركّزة. وإذا كان وقتك لا يسمح بالسفر، نعمل مباشرة على مخططاتك الهندسية، نرسل لك فيديوهات عالية الدقة وعيّنات أقمشة وبورسلان ورخام عبر البريد السريع، ولا نبدأ التصنيع إلا بعد اعتمادك الصريح.',
           en: 'If you prefer visiting China, we plan a focused 4–6 day itinerary across vetted Foshan showrooms with Arabic-Chinese specialists. If you cannot travel, we work directly from your architectural plans, send HD inspection videos and physical stone/fabric samples by courier, and never launch production without your sign-off.',
         },
       },
@@ -734,7 +734,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
           en: 'What happens if a marble slab or light fixture differs from the approved sample?',
         },
         a: {
-          ar: 'نكتشف ذلك أثناء الفحص الميداني في قوانغجو قبل دفع الرصيد النهائي للمصنع، ونُلزم المصنع بالاستبدال الفوري قبل الشحن.',
+          ar: 'نكتشف ذلك أثناء الفحص الميداني في جوانزو قبل دفع الرصيد النهائي للمصنع، ونُلزم المصنع بالاستبدال الفوري قبل الشحن.',
           en: 'We catch discrepancies during our Guangzhou field inspection before releasing final factory balance and require immediate replacement prior to container loading.',
         },
       },
@@ -779,7 +779,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
     },
     quickAnswerBullets: {
       ar: [
-        'احتفظ بـ «العيّنة الذهبية» (Golden Sample) مختومة في مكتب قوانغجو لتكون المرجع الوحيد عند فحص الإنتاج النهائي.',
+        'احتفظ بـ «العيّنة الذهبية» (Golden Sample) مختومة في مكتب جوانزو لتكون المرجع الوحيد عند فحص الإنتاج النهائي.',
         'انفّذ الفحص الميداني عند اكتمال 80%–100% من الإنتاج وتعبئة البضاعة، وقبل تحويل آخر دفعة (عادة 70%) للمصنع.',
         'يغطي التقرير الميداني 6 محاور: الكمية الفعلية، الأبعاد والوزن، اختبار التشغيل، المظهر واللون، التغليف وملصقات المنشأ، وصور الكراتين المفتوحة.',
         'أغلق الحلقة بـ «إشراف تحميل الحاوية» مع توثيق رقم القفل الجمركي (Container Seal) بالفيديو حتى لحظة إغلاق الباب.',
@@ -841,7 +841,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
     },
     fieldNote: {
       title: {
-        ar: 'ملاحظة ميدانية حقيقية من قوانغجو',
+        ar: 'ملاحظة ميدانية حقيقية من جوانزو',
         en: 'Real Field Note from Guangzhou',
       },
       body: {
@@ -868,7 +868,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
         en: 'Goods Ready in China and Need Independent QC Before Paying?',
       },
       desc: {
-        ar: 'نرسل مفتّشنا الميداني إلى المصنع أو نستلم البضاعة في مستودعنا بقوانغجو لفحصها قطعة بقطعة وتوثيقها بالصور والفيديو.',
+        ar: 'نرسل مفتّشنا الميداني إلى المصنع أو نستلم البضاعة في مستودعنا بجوانزو لفحصها قطعة بقطعة وتوثيقها بالصور والفيديو.',
         en: 'We dispatch our field inspector to the factory or check cargo inside our Guangzhou hub with full photo and video proof.',
       },
       buttonLabel: { ar: 'افتح خدمة فحص الجودة قبل الشحن', en: 'Open Quality Inspection Service' },
@@ -882,7 +882,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
           en: 'Can I book pre-shipment inspection even if I sourced the supplier myself?',
         },
         a: {
-          ar: 'نعم، نوفر فحصاً مستقلاً لأي شحنة جادة في قوانغجو وفوشان والمناطق الصناعية الصينية مع التزام كامل بالسرية وعدم مشاركة بيانات موردك.',
+          ar: 'نعم، نوفر فحصاً مستقلاً لأي شحنة جادة في جوانزو وفوشان والمناطق الصناعية الصينية مع التزام كامل بالسرية وعدم مشاركة بيانات موردك.',
           en: 'Yes. We conduct standalone pre-shipment inspections for serious commercial orders across Guangzhou, Foshan, and major industrial hubs under strict NDA.',
         },
       },
@@ -902,7 +902,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
           en: 'Can I join a live video call during the inspection?',
         },
         a: {
-          ar: 'بكل تأكيد؛ نتيح الاتصال المرئي المباشر من داخل المصنع أو مستودع قوانغجو لتشاهد بضاعتك بنفسك قبل إغلاق الكراتين.',
+          ar: 'بكل تأكيد؛ نتيح الاتصال المرئي المباشر من داخل المصنع أو مستودع جوانزو لتشاهد بضاعتك بنفسك قبل إغلاق الكراتين.',
           en: 'Absolutely. We support live video walkthroughs directly from the factory floor or our Guangzhou warehouse before cartons are sealed.',
         },
       },
@@ -926,7 +926,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
     publishedDate: '2026-03-20',
     image: ASSETS.cantonFair,
     title: {
-      ar: 'دليل التاجر العربي لمعرض كانتون في قوانغجو: المراحل، التحضير، والتفاوض الذكي',
+      ar: 'دليل التاجر العربي لمعرض كانتون في جوانزو: المراحل، التحضير، والتفاوض الذكي',
       en: 'Arab Trader’s Complete Guide to the Canton Fair in Guangzhou: Phases, Prep & Negotiation',
     },
     excerpt: {
@@ -934,11 +934,11 @@ export const PILLAR_GUIDES: PillarGuide[] = [
       en: 'Maximize your April or October Canton Fair trip without overwhelm: the 3 exhibition phases, post-fair factory visits, and how our Guangzhou desk follows through after you fly home.',
     },
     seoTitle: {
-      ar: 'دليل معرض كانتون في قوانغجو للتاجر العربي: المراحل والمرافقة | حول العالم',
+      ar: 'دليل معرض كانتون في جوانزو للتاجر العربي: المراحل والمرافقة | حول العالم',
       en: 'Canton Fair Guangzhou Guide for Arab Importers & Traders | Around Global',
     },
     seoDesc: {
-      ar: 'كل ما تحتاجه قبل السفر إلى معرض كانتون في قوانغجو: المراحل الثلاث، التسجيل، المرافقة والترجمة التجارية، وزيارة المصانع الحقيقية ومتابعة الشحن.',
+      ar: 'كل ما تحتاجه قبل السفر إلى معرض كانتون في جوانزو: المراحل الثلاث، التسجيل، المرافقة والترجمة التجارية، وزيارة المصانع الحقيقية ومتابعة الشحن.',
       en: 'Plan your Canton Fair Guangzhou visit: all 3 phases, buyer badge prep, trilingual trade interpretation, factory verification visits & post-fair consolidation.',
     },
     quickAnswerTitle: {
@@ -947,10 +947,10 @@ export const PILLAR_GUIDES: PillarGuide[] = [
     },
     quickAnswerBullets: {
       ar: [
-        'يُقام معرض كانتون مرتين سنوياً (منتصف أبريل ومنتصف أكتوبر) في قوانغجو، وينقسم إلى 3 مراحل متخصصة — اختر المرحلة المطابقة لقطاعك فقط.',
+        'يُقام معرض كانتون مرتين سنوياً (منتصف أبريل ومنتصف أكتوبر) في جوانزو، وينقسم إلى 3 مراحل متخصصة — اختر المرحلة المطابقة لقطاعك فقط.',
         'لا توقّع عقداً نهائياً داخل الجناح؛ استخدم المعرض لجمع العيّنات والفرز الأولي، ثم خصّص يومين لزيارة المصانع المرشّحة فعلياً.',
         'الترجمة التجارية المتخصصة تصنع فارقاً ضخماً في التفاوض على شروط الإنتاج والجودة ومواصفات السوق العربي مقارنة بالمترجم العام.',
-        'أخطر مرحلة هي ما بعد عودتك إلى بلدك: وجود مكتبنا في قوانغجو على بُعد دقائق من المعرض يضمن متابعة العيّنات والتصنيع والفحص والشحن حتى باب مستودعك.',
+        'أخطر مرحلة هي ما بعد عودتك إلى بلدك: وجود مكتبنا في جوانزو على بُعد دقائق من المعرض يضمن متابعة العيّنات والتصنيع والفحص والشحن حتى باب مستودعك.',
       ],
       en: [
         'The Canton Fair runs twice yearly (mid-April and mid-October) in Guangzhou across 3 specialized phases—book only the phase matching your sector.',
@@ -973,7 +973,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
     ],
     comparisonTable: {
       title: {
-        ar: 'جدول مراحل معرض كانتون الثلاث في قوانغجو',
+        ar: 'جدول مراحل معرض كانتون الثلاث في جوانزو',
         en: 'The 3 Canton Fair Phases in Guangzhou at a Glance',
       },
       headers: {
@@ -997,11 +997,11 @@ export const PILLAR_GUIDES: PillarGuide[] = [
     },
     fieldNote: {
       title: {
-        ar: 'ملاحظة ميدانية حقيقية من قوانغجو',
+        ar: 'ملاحظة ميدانية حقيقية من جوانزو',
         en: 'Real Field Note from Guangzhou',
       },
       body: {
-        ar: 'مكتبنا يقع في قلب قوانغجو على بُعد دقائق من قاعات معرض كانتون. في كل موسم نستقبل تجاراً ومقاولين عرباً يجمعون عشرات الكتالوجات والعيّنات في المعرض ثم يسلموننا الملف الكامل قبل السفر، فنقوم بفرز المصانع الحقيقية عن الوسطاء، وزيارتها في فوشان وشينزين ودونغقوان، وتوحيد شحناتهم في حاويات مفحوصة.',
+        ar: 'مكتبنا يقع في قلب جوانزو على بُعد دقائق من قاعات معرض كانتون. في كل موسم نستقبل تجاراً ومقاولين عرباً يجمعون عشرات الكتالوجات والعيّنات في المعرض ثم يسلموننا الملف الكامل قبل السفر، فنقوم بفرز المصانع الحقيقية عن الوسطاء، وزيارتها في فوشان وشينزين ودونغقوان، وتوحيد شحناتهم في حاويات مفحوصة.',
         en: 'Our Guangzhou office sits minutes from the Canton Fair Pazhou complex. Every season, Arab traders and contractors hand us their fair catalogs and collected samples before flying home—we filter true factories from booth-renting brokers, audit them across Foshan, Shenzhen, and Dongguan, and consolidate their orders into inspected containers.',
       },
     },
@@ -1012,7 +1012,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
           en: 'Cannot Travel This Season? We Walk the Fair on Your Behalf',
         },
         body: {
-          ar: 'إذا تعذّر سفرك إلى قوانغجو، يمكن لفريقنا زيارة أجنحة قطاعك المحدد داخل معرض كانتون، تصوير المنتجات والعيّنات بالفيديو المباشر، تجميع عروض المصانع، ومقارنة المواصفات لك دون أن تغادر مكتبك.',
+          ar: 'إذا تعذّر سفرك إلى جوانزو، يمكن لفريقنا زيارة أجنحة قطاعك المحدد داخل معرض كانتون، تصوير المنتجات والعيّنات بالفيديو المباشر، تجميع عروض المصانع، ومقارنة المواصفات لك دون أن تغادر مكتبك.',
           en: 'If your schedule keeps you home, our Guangzhou specialists walk your target halls inside the Canton Fair, shoot live booth demos, gather verified factory quotations, and courier shortlisted samples straight to you.',
         },
       },
@@ -1024,7 +1024,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
         en: 'Planning Your Next Canton Fair Visit or Remote Representation?',
       },
       desc: {
-        ar: 'نوفر الاستقبال والترجمة التجارية، جولات المصانع في فوشان وقوانغجو، ومتابعة كل طلباتك بعد المعرض حتى وصول الحاوية.',
+        ar: 'نوفر الاستقبال والترجمة التجارية، جولات المصانع في فوشان وجوانزو، ومتابعة كل طلباتك بعد المعرض حتى وصول الحاوية.',
         en: 'We handle reception, commercial interpretation, Foshan/Guangzhou factory tours, and complete post-fair order follow-up.',
       },
       buttonLabel: { ar: 'افتح خدمة مرافقة معرض كانتون', en: 'Open Canton Fair Service' },
@@ -1103,7 +1103,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
     },
     quickAnswerBullets: {
       ar: [
-        'FOB (التسليم على ظهر السفينة في الصين): الخيار الأكثر شفافية وتحكماً للتاجر لأنه يمنحك ومكتبك في قوانغجو سيطرة كاملة على خط الملاحة وتفاصيل البوليصة.',
+        'FOB (التسليم على ظهر السفينة في الصين): الخيار الأكثر شفافية وتحكماً للتاجر لأنه يمنحك ومكتبك في جوانزو سيطرة كاملة على خط الملاحة وتفاصيل البوليصة.',
         'CIF (التكلفة والتأمين والشحن للميناء): قد يبدو مريحاً ظاهرياً، لكنه يعرّضك أحياناً لرسوم تفريغ ومناولة مرتفعة ومفاجئة في ميناء الوصول إذا اختار المصنع وكيلاً عشوائياً.',
         'DDP (التسليم خالص الجمارك حتى بابك): مثالي للمشاريع والفلل والشحنات التي تريد فيها راحة البال مع تسليم شامل عبر مسارات معتمدة.',
         'FCL (حاوية كاملة 20ft / 40ft HQ) أفضل للأمان والسرعة وتوحيد البضاعة، بينما LCL (شحن جزئي) مناسب للشحنات الصغيرة أو التجريبية.',
@@ -1138,7 +1138,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
       },
       rows: [
         {
-          ar: ['EXW (تسليم أرض المصنع)', 'تجهيز البضاعة داخل المصنع فقط', 'التجميع من عدة مصانع داخل مستودع قوانغجو', 'نحتاج نقلاً داخلياً وإجراءات تصدير من الصين'],
+          ar: ['EXW (تسليم أرض المصنع)', 'تجهيز البضاعة داخل المصنع فقط', 'التجميع من عدة مصانع داخل مستودع جوانزو', 'نحتاج نقلاً داخلياً وإجراءات تصدير من الصين'],
           en: ['EXW (Ex Works)', 'Goods packed at factory gate only', 'Multi-factory consolidation into our Guangzhou hub', 'Requires domestic pickup & China export clearance'],
         },
         {
@@ -1157,11 +1157,11 @@ export const PILLAR_GUIDES: PillarGuide[] = [
     },
     fieldNote: {
       title: {
-        ar: 'ملاحظة ميدانية حقيقية من قوانغجو',
+        ar: 'ملاحظة ميدانية حقيقية من جوانزو',
         en: 'Real Field Note from Guangzhou',
       },
       body: {
-        ar: 'عندما يشتري عميل من 6 أو 10 مصانع مختلفة، نعتمد استلام البضاعة من المصانع إلى مستودع التجميع المركزي في قوانغجو (EXW / تسليم مستودعنا)، ثم نفحصها ونصدر بوليصة شحن موحّدة لحاوية كاملة (FCL) — ما يختصر إجراءات 10 شحنات جزئية متفرقة إلى بيان جمركي واحد منظم وأكثر أماناً.',
+        ar: 'عندما يشتري عميل من 6 أو 10 مصانع مختلفة، نعتمد استلام البضاعة من المصانع إلى مستودع التجميع المركزي في جوانزو (EXW / تسليم مستودعنا)، ثم نفحصها ونصدر بوليصة شحن موحّدة لحاوية كاملة (FCL) — ما يختصر إجراءات 10 شحنات جزئية متفرقة إلى بيان جمركي واحد منظم وأكثر أماناً.',
         en: 'When a client orders from 6 to 10 different factories, we receive all deliveries into our central Guangzhou consolidation warehouse, run unified QC, and ship under a single clean FCL Bill of Lading—turning ten scattered LCL clearances into one protected customs declaration.',
       },
     },
@@ -1184,7 +1184,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
         en: 'Unsure Between LCL, 20ft FCL, or 40ft HQ Container?',
       },
       desc: {
-        ar: 'جرّب حاسبة جاهزية الاستيراد التفاعلية أو تواصل مع فريق الشحن والتجميع في قوانغجو لتحديد المسار الأنسب.',
+        ar: 'جرّب حاسبة جاهزية الاستيراد التفاعلية أو تواصل مع فريق الشحن والتجميع في جوانزو لتحديد المسار الأنسب.',
         en: 'Try our interactive Import Readiness Calculator or review options with our Guangzhou logistics and consolidation desk.',
       },
       buttonLabel: { ar: 'افتح خدمة الشحن والتجميع المركزي', en: 'Open Shipping & Logistics Service' },
@@ -1208,7 +1208,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
           en: 'Can cargo from multiple factories travel on one Bill of Lading?',
         },
         a: {
-          ar: 'نعم، هذه من أبرز ميزات مستودعنا المركزي في قوانغجو؛ نجمع بضائعك ونوحد الفواتير وقائمة التعبئة في ملف شحن واحد مرتّب للتخليص.',
+          ar: 'نعم، هذه من أبرز ميزات مستودعنا المركزي في جوانزو؛ نجمع بضائعك ونوحد الفواتير وقائمة التعبئة في ملف شحن واحد مرتّب للتخليص.',
           en: 'Yes. Consolidating multiple factory orders into one unified commercial invoice, packing list, and Bill of Lading is a core function of our Guangzhou warehouse.',
         },
       },
@@ -1218,7 +1218,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
           en: 'Do you handle air freight for urgent orders or golden samples?',
         },
         a: {
-          ar: 'نعم، نشحن العيّنات والطلبات العاجلة عبر الشحن الجوي المباشر من مطار قوانغجو وهونغ كونغ مع التتبع الكامل.',
+          ar: 'نعم، نشحن العيّنات والطلبات العاجلة عبر الشحن الجوي المباشر من مطار جوانزو وهونغ كونغ مع التتبع الكامل.',
           en: 'Yes. We arrange priority air cargo out of Guangzhou and Hong Kong airports for urgent commercial batches and golden samples.',
         },
       },
@@ -1250,7 +1250,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
       en: '7 Costly Mistakes Arab Importers Make When Buying from China (And How to Avoid Them)',
     },
     excerpt: {
-      ar: 'خلاصة خبرة ميدانية من أكثر من 370 حاوية في قوانغجو: من مطاردة أرخص عرض سعر إلى التحويل لحسابات شخصية وإهمال الفحص قبل الشحن.',
+      ar: 'خلاصة خبرة ميدانية من أكثر من 370 حاوية في جوانزو: من مطاردة أرخص عرض سعر إلى التحويل لحسابات شخصية وإهمال الفحص قبل الشحن.',
       en: 'Lessons distilled from 370+ inspected containers in Guangzhou—from chasing the cheapest quote to wiring personal accounts and skipping pre-shipment QC.',
     },
     seoTitle: {
@@ -1297,7 +1297,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
         en: 'The 7 Costly Import Mistakes & Field Prevention Playbook',
       },
       headers: {
-        ar: ['الخطأ المكلف', 'النتيجة المعتادة', 'الوقاية عبر مكتب قوانغجو'],
+        ar: ['الخطأ المكلف', 'النتيجة المعتادة', 'الوقاية عبر مكتب جوانزو'],
         en: ['Costly Mistake', 'Typical Consequence', 'Guangzhou Office Safeguard'],
       },
       rows: [
@@ -1333,18 +1333,18 @@ export const PILLAR_GUIDES: PillarGuide[] = [
     },
     fieldNote: {
       title: {
-        ar: 'ملاحظة ميدانية حقيقية من قوانغجو',
+        ar: 'ملاحظة ميدانية حقيقية من جوانزو',
         en: 'Real Field Note from Guangzhou',
       },
       body: {
-        ar: 'قاعدة نطبقها مع كل عميل جديد قبل تحويل أول دولار: نعرض عليك مكالمة فيديو مباشرة من داخل مكتبنا ومستودعنا في قوانغجو لتتعرّف على الفريق، وتطمئن أن معاملاتك تُدار عبر شركة قائمة ومعتمدة، وبحساب رسمي، وتحت ميثاق سرية لا ينكشف فيه اسمك أو موردوك لأي طرف.',
+        ar: 'قاعدة نطبقها مع كل عميل جديد قبل تحويل أول دولار: نعرض عليك مكالمة فيديو مباشرة من داخل مكتبنا ومستودعنا في جوانزو لتتعرّف على الفريق، وتطمئن أن معاملاتك تُدار عبر شركة قائمة ومعتمدة، وبحساب رسمي، وتحت ميثاق سرية لا ينكشف فيه اسمك أو موردوك لأي طرف.',
         en: 'Before any new client commits a single dollar, we offer a live video walkthrough of our Guangzhou office and consolidation warehouse—confirming you are working with an established company, an official corporate bank account, and ironclad NDA confidentiality.',
       },
     },
     closingSections: [
       {
         heading: {
-          ar: 'خلاصة الطريق الآمن: استورد كأن لديك مكتباً خاصاً في قوانغجو',
+          ar: 'خلاصة الطريق الآمن: استورد كأن لديك مكتباً خاصاً في جوانزو',
           en: 'The Safe Path: Import as If You Own a Private Office in Guangzhou',
         },
         body: {
@@ -1360,7 +1360,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
         en: 'Want to Eliminate All 7 Risks on Your Next China Shipment?',
       },
       desc: {
-        ar: 'فريق حول العالم في قوانغجو يدير صفقتك من البحث والفحص حتى التجميع والشحن والشهادات بسرية تامة — للصفقات والمشاريع الجادة.',
+        ar: 'فريق حول العالم في جوانزو يدير صفقتك من البحث والفحص حتى التجميع والشحن والشهادات بسرية تامة — للصفقات والمشاريع الجادة.',
         en: 'Around Global Guangzhou manages sourcing, field QC, consolidation, certificates, and shipping end-to-end under strict NDA.',
       },
       buttonLabel: { ar: 'افتح خدمة الحل المتكامل من الألف إلى الياء', en: 'Open One-Stop Solution Service' },
@@ -1374,7 +1374,7 @@ export const PILLAR_GUIDES: PillarGuide[] = [
           en: 'How is financial safety guaranteed when working with Around Global?',
         },
         a: {
-          ar: 'جميع التعاملات المالية تتم عبر الحساب البنكي الرسمي للشركة فقط مع مستندات وفواتير واضحة، مع إمكانية التحقق المرئي المباشر من مكتبنا في قوانغجو قبل البدء.',
+          ar: 'جميع التعاملات المالية تتم عبر الحساب البنكي الرسمي للشركة فقط مع مستندات وفواتير واضحة، مع إمكانية التحقق المرئي المباشر من مكتبنا في جوانزو قبل البدء.',
           en: 'All transfers run strictly through our official corporate company bank account with documented invoices, backed by live video verification from our Guangzhou office.',
         },
       },
