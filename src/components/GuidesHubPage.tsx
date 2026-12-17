@@ -56,7 +56,7 @@ export const GuidesHubPage: React.FC<GuidesHubPageProps> = ({
               </span>
             </div>
 
-            <h1 className="text-[30px] sm:text-4xl xl:text-[48px] font-black text-navy leading-[1.15] text-balance">
+            <h1 className="text-[30px] sm:text-4xl xl:text-[48px] font-bold text-navy leading-[1.15] text-balance">
               {isRtl ? (
                 <>
                   أدلة الاستيراد والفحص والشهادات من{' '}
@@ -91,7 +91,7 @@ export const GuidesHubPage: React.FC<GuidesHubPageProps> = ({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveCat(cat.id)}
-                className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-150 cursor-pointer border ${
+                className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-colors duration-150 cursor-pointer border ${
                   active
                     ? 'bg-navy text-white border-navy shadow-sm'
                     : 'bg-white text-navy border-edge hover:border-navy'
@@ -108,7 +108,7 @@ export const GuidesHubPage: React.FC<GuidesHubPageProps> = ({
           {filtered.map((guide) => (
             <article
               key={guide.slug}
-              className="group rounded-[26px] border border-hair bg-white overflow-hidden flex flex-col justify-between transition-all duration-200 hover:shadow-xl hover:border-navy/40"
+              className="group rounded-[26px] border border-hair bg-white overflow-hidden flex flex-col justify-between transition-[border-color,box-shadow] duration-200 hover:shadow-xl hover:border-navy/40"
             >
               <div>
                 <a
@@ -125,7 +125,7 @@ export const GuidesHubPage: React.FC<GuidesHubPageProps> = ({
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     referrerPolicy="no-referrer"
                   />
-                  <div className="absolute top-3.5 start-3.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm border border-hair text-[11px] font-extrabold text-navy">
+                  <div className="absolute top-3.5 start-3.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm border border-hair text-xs font-semibold text-navy">
                     <span className="font-latin text-accent">{guide.code}</span>
                     <span aria-hidden="true">·</span>
                     <span>{guide.categoryLabel[lang]}</span>
@@ -133,12 +133,12 @@ export const GuidesHubPage: React.FC<GuidesHubPageProps> = ({
                 </a>
 
                 <div className="p-5 sm:p-6 space-y-3">
-                  <div className="flex items-center gap-2 text-xs font-bold text-meta">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-meta">
                     <Clock className="w-3.5 h-3.5 text-accent shrink-0" />
                     <span>{guide.readTime[lang]}</span>
                   </div>
 
-                  <h2 className="text-lg sm:text-[19px] font-extrabold text-navy leading-snug underline-offset-4 group-hover:underline">
+                  <h2 className="text-lg sm:text-[19px] font-semibold text-navy leading-snug underline-offset-4 group-hover:underline">
                     <a
                       href={lang === 'en' ? `/en/guides/${guide.slug}` : `/guides/${guide.slug}`}
                       onClick={(e) => {
@@ -163,7 +163,7 @@ export const GuidesHubPage: React.FC<GuidesHubPageProps> = ({
                     e.preventDefault();
                     onNavigate(`/guides/${guide.slug}`);
                   }}
-                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-navy underline-offset-4 group-hover:underline"
+                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-navy underline-offset-4 group-hover:underline"
                 >
                   <BookOpen className="w-4 h-4 shrink-0" />
                   <span>{isRtl ? 'اقرأ الدليل الكامل' : 'Read Full Guide'}</span>
@@ -177,13 +177,13 @@ export const GuidesHubPage: React.FC<GuidesHubPageProps> = ({
         {/* Bottom Readiness Calculator & Direct Desk Banner */}
         <div className="rounded-[28px] xl:rounded-[34px] bg-fog border border-hair p-6 sm:p-8 xl:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-7 space-y-3">
-            <div className="inline-flex items-center gap-2 text-xs font-extrabold text-accent">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-accent">
               <Sparkles className="w-4 h-4" />
               <span>
                 {isRtl ? 'طبّق المعرفة على صفقتك الآن' : 'Apply These Playbooks to Your Deal'}
               </span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-navy leading-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold text-navy leading-tight">
               {isRtl
                 ? 'استخرج خطة الشهادات ونمط الحاوية الأنسب لصفقتك في 60 ثانية'
                 : 'Map Your Mandatory Certificates & Container Plan in 60 Seconds'}
@@ -205,7 +205,7 @@ export const GuidesHubPage: React.FC<GuidesHubPageProps> = ({
                 e.preventDefault();
                 onNavigate('/tools/import-readiness-calculator');
               }}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-sm font-bold transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-sm font-semibold transition-colors"
             >
               <Calculator className="w-4 h-4 shrink-0" />
               <span>{isRtl ? 'حاسبة جاهزية الاستيراد' : 'Readiness Calculator'}</span>
@@ -213,7 +213,7 @@ export const GuidesHubPage: React.FC<GuidesHubPageProps> = ({
             <button
               type="button"
               onClick={() => onOpenModal({ source: 'guides_hub_cta' })}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-extrabold pill-shadow transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-semibold pill-shadow transition-colors cursor-pointer"
             >
               <Lock className="w-4 h-4 shrink-0" />
               <span>{isRtl ? 'تواصل مع مكتب جوانزو' : 'Message Guangzhou Desk'}</span>

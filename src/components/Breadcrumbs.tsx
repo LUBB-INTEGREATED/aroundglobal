@@ -26,7 +26,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ lang, items, onNavigat
   return (
     <nav
       aria-label={isRtl ? 'مسار التنقل' : 'Breadcrumb'}
-      className={`flex flex-wrap items-center gap-1.5 text-xs sm:text-[13px] font-bold ${dark ? 'text-white/70' : 'text-meta'}`}
+      className={`flex flex-wrap items-center gap-1.5 text-xs sm:text-[13px] font-semibold ${dark ? 'text-white/70' : 'text-meta'}`}
     >
       <a
         href={lang === 'en' ? '/en' : '/'}

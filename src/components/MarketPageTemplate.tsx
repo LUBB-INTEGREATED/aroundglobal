@@ -71,7 +71,7 @@ export const MarketPageTemplate: React.FC<MarketPageTemplateProps> = ({
                       e.preventDefault();
                       onNavigate(`/markets/${m.slug}`);
                     }}
-                    className={`px-3 py-1.5 rounded-full text-xs font-bold transition-colors border ${
+                    className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors border ${
                       active
                         ? 'bg-navy text-white border-navy'
                         : 'bg-white text-navy border-sand-deep hover:border-navy'
@@ -95,7 +95,7 @@ export const MarketPageTemplate: React.FC<MarketPageTemplateProps> = ({
                 </span>
               </div>
 
-              <h1 className="text-[30px] sm:text-4xl xl:text-[44px] font-black text-navy leading-[1.16] text-balance">
+              <h1 className="text-[30px] sm:text-4xl xl:text-[44px] font-bold text-navy leading-[1.16] text-balance">
                 {market.heroTitle[lang]}
               </h1>
 
@@ -108,7 +108,7 @@ export const MarketPageTemplate: React.FC<MarketPageTemplateProps> = ({
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-extrabold pill-shadow transition-colors"
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-semibold pill-shadow transition-colors"
                 >
                   <MessageCircle className="w-4 h-4 shrink-0" />
                   <span>
@@ -122,7 +122,7 @@ export const MarketPageTemplate: React.FC<MarketPageTemplateProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('/tools/import-readiness-calculator')}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-full bg-white border border-sand-deep text-navy hover:border-navy text-sm font-bold cursor-pointer transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-full bg-white border border-sand-deep text-navy hover:border-navy text-sm font-semibold cursor-pointer transition-colors"
                 >
                   <Calculator className="w-4 h-4 text-accent shrink-0" />
                   <span>{isRtl ? 'حاسبة جاهزية الشحنة' : 'Readiness Planner'}</span>
@@ -148,10 +148,10 @@ export const MarketPageTemplate: React.FC<MarketPageTemplateProps> = ({
         {/* Destination Ports Grid */}
         <section className="space-y-6">
           <div className="space-y-2">
-            <p className="text-xs font-extrabold text-accent">
+            <p className="text-xs font-semibold text-accent">
               {isRtl ? 'الموانئ والمحطات الجمركية المعتمدة' : 'Supported Destination Ports'}
             </p>
-            <h2 className="text-2xl sm:text-3xl font-black text-navy">
+            <h2 className="text-2xl sm:text-3xl font-bold text-navy">
               {isRtl
                 ? `الموانئ التي نشحن إليها في ${market.shortName.ar}`
                 : `Primary Ports We Serve in ${market.shortName.en}`}
@@ -168,9 +168,9 @@ export const MarketPageTemplate: React.FC<MarketPageTemplateProps> = ({
                   <div className="w-10 h-10 rounded-xl bg-accent-tint text-accent flex items-center justify-center shrink-0">
                     <Anchor className="w-5 h-5" />
                   </div>
-                  <span className="text-xs font-bold text-meta">{port.type[lang]}</span>
+                  <span className="text-xs font-semibold text-meta">{port.type[lang]}</span>
                 </div>
-                <h3 className="text-lg font-extrabold text-navy">{port.name[lang]}</h3>
+                <h3 className="text-lg font-semibold text-navy">{port.name[lang]}</h3>
                 <p className="text-base sm:text-sm text-ink leading-relaxed">{port.note[lang]}</p>
               </div>
             ))}
@@ -182,10 +182,10 @@ export const MarketPageTemplate: React.FC<MarketPageTemplateProps> = ({
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-center">
             <div className="xl:col-span-7 space-y-5">
               <div className="space-y-2">
-                <p className="text-xs font-extrabold text-accent">
+                <p className="text-xs font-semibold text-accent">
                   {isRtl ? 'الشهادات الإلزامية قبل الإبحار' : 'Mandatory Pre-Sailing Compliance'}
                 </p>
-                <h2 className="text-2xl sm:text-3xl font-black text-navy">
+                <h2 className="text-2xl sm:text-3xl font-bold text-navy">
                   {isRtl
                     ? 'الشهادات والاختبارات التي نُنجزها قبل شحن الحاوية'
                     : 'Certificates & Testing Completed Before Loading'}
@@ -200,11 +200,11 @@ export const MarketPageTemplate: React.FC<MarketPageTemplateProps> = ({
                   >
                     <div className="flex items-center gap-2 text-accent">
                       <FileBadge className="w-4 h-4 shrink-0" />
-                      <span className="font-latin text-xs font-extrabold" dir="ltr">
+                      <span className="font-latin text-xs font-semibold" dir="ltr">
                         {cert.code}
                       </span>
                     </div>
-                    <h3 className="text-base font-extrabold text-navy">
+                    <h3 className="text-base font-semibold text-navy">
                       {cert.name[lang]}
                     </h3>
                     <p className="text-xs sm:text-sm text-ink leading-relaxed">
@@ -236,7 +236,7 @@ export const MarketPageTemplate: React.FC<MarketPageTemplateProps> = ({
         <section className="grid grid-cols-1 xl:grid-cols-12 gap-8">
           {/* Modes */}
           <div className="xl:col-span-6 space-y-4">
-            <h2 className="text-2xl font-black text-navy">
+            <h2 className="text-2xl font-bold text-navy">
               {isRtl ? 'خيارات الشحن المتاحة من جوانزو' : 'Available Guangzhou Freight Modes'}
             </h2>
             <div className="space-y-3.5">
@@ -249,10 +249,10 @@ export const MarketPageTemplate: React.FC<MarketPageTemplateProps> = ({
                     <Plane className="w-5 h-5" />
                   </div>
                   <div className="space-y-1">
-                    <p className="font-latin text-xs font-bold text-accent" dir="ltr">
+                    <p className="font-latin text-xs font-semibold text-accent" dir="ltr">
                       {sm.mode}
                     </p>
-                    <h3 className="text-base font-extrabold text-navy">{sm.title[lang]}</h3>
+                    <h3 className="text-base font-semibold text-navy">{sm.title[lang]}</h3>
                     <p className="text-base sm:text-sm text-ink leading-relaxed">{sm.desc[lang]}</p>
                   </div>
                 </div>
@@ -262,7 +262,7 @@ export const MarketPageTemplate: React.FC<MarketPageTemplateProps> = ({
 
           {/* Pitfalls */}
           <div className="xl:col-span-6 space-y-4">
-            <h2 className="text-2xl font-black text-navy">
+            <h2 className="text-2xl font-bold text-navy">
               {isRtl ? 'أخطاء جمركية نمنعها قبل الإبحار' : 'Customs Pitfalls We Prevent Pre-Sailing'}
             </h2>
             <div className="space-y-4">
@@ -273,7 +273,7 @@ export const MarketPageTemplate: React.FC<MarketPageTemplateProps> = ({
                 >
                   <div className="p-4 sm:p-5 bg-risk-tint border-b border-risk-line flex items-start gap-2.5">
                     <AlertTriangle className="w-4 h-4 text-risk shrink-0 mt-1" />
-                    <p className="text-base sm:text-sm font-extrabold text-navy">{pit.risk[lang]}</p>
+                    <p className="text-base sm:text-sm font-semibold text-navy">{pit.risk[lang]}</p>
                   </div>
                   <div className="p-4 sm:p-5 bg-verified-tint/40 flex items-start gap-2.5">
                     <ShieldCheck className="w-4 h-4 text-verified shrink-0 mt-1" />
@@ -288,7 +288,7 @@ export const MarketPageTemplate: React.FC<MarketPageTemplateProps> = ({
         {/* Related Services & Guides */}
         <section className="pt-6 border-t border-hair grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-7 space-y-4">
-            <h3 className="text-xl font-black text-navy">
+            <h3 className="text-xl font-bold text-navy">
               {isRtl ? 'الخدمات الأكثر طلباً لهذا السوق' : 'Most Requested Services for This Market'}
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
@@ -302,10 +302,10 @@ export const MarketPageTemplate: React.FC<MarketPageTemplateProps> = ({
                   }}
                   className="rounded-2xl border border-hair bg-white p-4 flex flex-col justify-between gap-3 hover:border-navy transition-colors"
                 >
-                  <h4 className="text-sm font-extrabold text-navy leading-snug">
+                  <h4 className="text-sm font-semibold text-navy leading-snug">
                     {svc.title[lang]}
                   </h4>
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-navy">
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-navy">
                     <span>{isRtl ? 'التفاصيل' : 'View'}</span>
                     <ForwardIcon className="w-3.5 h-3.5" />
                   </span>
@@ -315,7 +315,7 @@ export const MarketPageTemplate: React.FC<MarketPageTemplateProps> = ({
           </div>
 
           <div className="lg:col-span-5 space-y-4">
-            <h3 className="text-xl font-black text-navy">
+            <h3 className="text-xl font-bold text-navy">
               {isRtl ? 'أدلة عملية قبل الشحن' : 'Recommended Field Guides'}
             </h3>
             <div className="space-y-3">
@@ -329,7 +329,7 @@ export const MarketPageTemplate: React.FC<MarketPageTemplateProps> = ({
                   }}
                   className="block rounded-2xl border border-hair bg-fog hover:border-navy p-4 transition-colors"
                 >
-                  <p className="text-base sm:text-sm font-extrabold text-navy leading-snug">
+                  <p className="text-base sm:text-sm font-semibold text-navy leading-snug">
                     {g.title[lang]}
                   </p>
                 </a>
@@ -339,7 +339,7 @@ export const MarketPageTemplate: React.FC<MarketPageTemplateProps> = ({
                 onClick={() =>
                   onOpenModal({ destId: market.whatsappDestId, source: `market_footer_${market.slug}` })
                 }
-                className="w-full py-3.5 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-bold transition-colors cursor-pointer"
+                className="w-full py-3.5 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-semibold transition-colors cursor-pointer"
               >
                 {isRtl ? 'تحدث مع فريق الشحن والجمارك الآن' : 'Speak with Our Freight & Customs Desk'}
               </button>

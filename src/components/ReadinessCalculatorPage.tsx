@@ -231,7 +231,7 @@ export const ReadinessCalculatorPage: React.FC<ReadinessCalculatorPageProps> = (
                 </span>
               </div>
 
-              <h1 className="text-[30px] sm:text-4xl xl:text-[44px] font-black text-navy leading-[1.16] text-balance">
+              <h1 className="text-[30px] sm:text-4xl xl:text-[44px] font-bold text-navy leading-[1.16] text-balance">
                 {isRtl ? (
                   <>
                     حاسبة جاهزية الشحنة والحاوية{' '}
@@ -277,7 +277,7 @@ export const ReadinessCalculatorPage: React.FC<ReadinessCalculatorPageProps> = (
           <div className="xl:col-span-6 rounded-[28px] bg-white border border-hair card-shadow p-5 sm:p-7 space-y-6">
             {/* Step 1 */}
             <div className="space-y-3">
-              <p className="text-xs sm:text-sm font-extrabold text-navy">
+              <p className="text-xs sm:text-sm font-semibold text-navy">
                 <span className="font-latin text-accent me-1.5">01.</span>
                 {isRtl ? 'نوع المشروع أو البضاعة' : 'Project or Goods Type'}
               </p>
@@ -289,7 +289,7 @@ export const ReadinessCalculatorPage: React.FC<ReadinessCalculatorPageProps> = (
                       key={item.id}
                       type="button"
                       onClick={() => setProject(item.id)}
-                      className={`px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold text-start transition-all cursor-pointer border ${
+                      className={`px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-start transition-colors cursor-pointer border ${
                         active
                           ? 'bg-navy text-white border-navy shadow-sm'
                           : 'bg-fog text-ink border-hair hover:border-navy'
@@ -304,7 +304,7 @@ export const ReadinessCalculatorPage: React.FC<ReadinessCalculatorPageProps> = (
 
             {/* Step 2 */}
             <div className="space-y-3 pt-4 border-t border-hair">
-              <p className="text-xs sm:text-sm font-extrabold text-navy">
+              <p className="text-xs sm:text-sm font-semibold text-navy">
                 <span className="font-latin text-accent me-1.5">02.</span>
                 {isRtl ? 'الحجم التقديري للشحنة' : 'Estimated Shipment Volume'}
               </p>
@@ -316,7 +316,7 @@ export const ReadinessCalculatorPage: React.FC<ReadinessCalculatorPageProps> = (
                       key={item.id}
                       type="button"
                       onClick={() => setVolume(item.id)}
-                      className={`px-3.5 sm:px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer border ${
+                      className={`px-3.5 sm:px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer border ${
                         active
                           ? 'bg-navy text-white border-navy shadow-sm'
                           : 'bg-fog text-ink border-hair hover:border-navy'
@@ -331,7 +331,7 @@ export const ReadinessCalculatorPage: React.FC<ReadinessCalculatorPageProps> = (
 
             {/* Step 3 */}
             <div className="space-y-3 pt-4 border-t border-hair">
-              <p className="text-xs sm:text-sm font-extrabold text-navy">
+              <p className="text-xs sm:text-sm font-semibold text-navy">
                 <span className="font-latin text-accent me-1.5">03.</span>
                 {isRtl ? 'بلد الوصول' : 'Destination Country'}
               </p>
@@ -343,7 +343,7 @@ export const ReadinessCalculatorPage: React.FC<ReadinessCalculatorPageProps> = (
                       key={item.id}
                       type="button"
                       onClick={() => setCountry(item.id)}
-                      className={`px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold text-center transition-all cursor-pointer border ${
+                      className={`px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-center transition-colors cursor-pointer border ${
                         active
                           ? 'bg-navy text-white border-navy shadow-sm'
                           : 'bg-fog text-ink border-hair hover:border-navy'
@@ -358,7 +358,7 @@ export const ReadinessCalculatorPage: React.FC<ReadinessCalculatorPageProps> = (
 
             {/* Step 4 */}
             <div className="space-y-3 pt-4 border-t border-hair">
-              <p className="text-xs sm:text-sm font-extrabold text-navy">
+              <p className="text-xs sm:text-sm font-semibold text-navy">
                 <span className="font-latin text-accent me-1.5">04.</span>
                 {isRtl ? 'الإطار الزمني المستهدف للوصول' : 'Target Readiness Window'}
               </p>
@@ -370,7 +370,7 @@ export const ReadinessCalculatorPage: React.FC<ReadinessCalculatorPageProps> = (
                       key={item.id}
                       type="button"
                       onClick={() => setWindowOpt(item.id)}
-                      className={`px-3.5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-center transition-all cursor-pointer border ${
+                      className={`px-3.5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-center transition-colors cursor-pointer border ${
                         active
                           ? 'bg-navy text-white border-navy shadow-sm'
                           : 'bg-fog text-ink border-hair hover:border-navy'
@@ -388,10 +388,10 @@ export const ReadinessCalculatorPage: React.FC<ReadinessCalculatorPageProps> = (
           <div className="xl:col-span-6 rounded-[28px] bg-navy text-white card-shadow p-5 sm:p-8 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/12">
               <div>
-                <p className="text-xs font-bold text-mint">
+                <p className="text-xs font-semibold text-mint">
                   {isRtl ? 'خطة الجاهزية الفورية لشحنتك' : 'Instant Shipment Readiness Plan'}
                 </p>
-                <h2 className="text-lg sm:text-xl font-black mt-0.5">
+                <h2 className="text-lg sm:text-xl font-bold mt-0.5">
                   {projectObj[lang]} · {countryObj[lang]}
                 </h2>
               </div>
@@ -401,7 +401,7 @@ export const ReadinessCalculatorPage: React.FC<ReadinessCalculatorPageProps> = (
                   e.preventDefault();
                   onNavigate(`/markets/${countryObj.slug}`);
                 }}
-                className="text-xs font-bold text-white underline underline-offset-4 hover:decoration-2"
+                className="text-xs font-semibold text-white underline underline-offset-4 hover:decoration-2"
               >
                 {isRtl ? `دليل موانئ ${countryObj.ar}` : `${countryObj.en} Ports Guide`}
               </a>
@@ -409,7 +409,7 @@ export const ReadinessCalculatorPage: React.FC<ReadinessCalculatorPageProps> = (
 
             {/* Recommended Strategy */}
             <div className="rounded-2xl bg-white/[0.07] border border-white/12 p-4 sm:p-5 space-y-2">
-              <div className="flex items-center gap-2 text-xs font-bold text-mint">
+              <div className="flex items-center gap-2 text-xs font-semibold text-mint">
                 <Ship className="w-4 h-4 shrink-0" />
                 <span>{isRtl ? 'استراتيجية الشحن والتجميع الموصى بها' : 'Recommended Shipping & Consolidation Strategy'}</span>
               </div>
@@ -418,7 +418,7 @@ export const ReadinessCalculatorPage: React.FC<ReadinessCalculatorPageProps> = (
 
             {/* Mandatory Certificates Checklist */}
             <div className="space-y-3">
-              <div className="flex items-center gap-2 text-xs font-bold text-mint">
+              <div className="flex items-center gap-2 text-xs font-semibold text-mint">
                 <FileBadge className="w-4 h-4 shrink-0" />
                 <span>{isRtl ? 'قائمة الشهادات الإلزامية قبل الشحن' : 'Mandatory Pre-Sailing Certificates Checklist'}</span>
               </div>
@@ -434,7 +434,7 @@ export const ReadinessCalculatorPage: React.FC<ReadinessCalculatorPageProps> = (
 
             {/* Phase-by-Phase Realistic Timeline */}
             <div className="space-y-3">
-              <div className="flex items-center gap-2 text-xs font-bold text-mint">
+              <div className="flex items-center gap-2 text-xs font-semibold text-mint">
                 <Clock className="w-4 h-4 shrink-0" />
                 <span>{isRtl ? 'الجدول الزمني التقديري لكل مرحلة' : 'Realistic Phase-by-Phase Timeline'}</span>
               </div>
@@ -444,8 +444,8 @@ export const ReadinessCalculatorPage: React.FC<ReadinessCalculatorPageProps> = (
                     key={i}
                     className="rounded-xl bg-midnight/70 border border-white/10 p-3 space-y-1"
                   >
-                    <p className="text-[11px] font-bold text-white/70">{step.stage[lang]}</p>
-                    <p className="text-base sm:text-sm font-black text-mint">{step.days[lang]}</p>
+                    <p className="text-xs font-semibold text-white/70">{step.stage[lang]}</p>
+                    <p className="text-base sm:text-sm font-semibold text-mint">{step.days[lang]}</p>
                   </div>
                 ))}
               </div>
@@ -466,7 +466,7 @@ export const ReadinessCalculatorPage: React.FC<ReadinessCalculatorPageProps> = (
                 data-track="calculator_complete"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-action hover:bg-action-hover text-on-action text-base font-extrabold transition-colors shadow-lg text-center"
+                className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-action hover:bg-action-hover text-on-action text-base font-semibold transition-colors shadow-lg text-center"
               >
                 <MessageCircle className="w-5 h-5 shrink-0" />
                 <span>
@@ -476,7 +476,7 @@ export const ReadinessCalculatorPage: React.FC<ReadinessCalculatorPageProps> = (
                 </span>
                 <ForwardIcon className="w-4 h-4 shrink-0" />
               </a>
-              <p className="flex items-center justify-center gap-1.5 text-[11.5px] text-white/70">
+              <p className="flex items-center justify-center gap-1.5 text-xs text-white/70">
                 <Lock className="w-3.5 h-3.5 text-mint shrink-0" />
                 <span>
                   {isRtl

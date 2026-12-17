@@ -974,7 +974,7 @@ export const FULL_SERVICES: FullServicePage[] = [
     slug: 'build-your-home-from-china',
     code: '08',
     category: 'flagship',
-    badge: { ar: 'الخدمة الأبرز ★ للفلل والمشاريع السكنية', en: 'Flagship Service ★ Villas & Residences' },
+    badge: { ar: 'الخدمة الأبرز · للفلل والمشاريع السكنية', en: 'Flagship Service · Villas & Residences' },
     title: {
       ar: 'كل مواد بيتك وتأثيثه في حاوية واحدة مفحوصة',
       en: 'Build & Furnish Your Home from China in One Inspected Container',
@@ -1084,7 +1084,7 @@ export const FULL_SERVICES: FullServicePage[] = [
     slug: 'government-tenders',
     code: '09',
     category: 'flagship',
-    badge: { ar: 'مسار مؤسسي ★ B2G والمناقصات', en: 'Institutional B2G ★ Tenders & Projects' },
+    badge: { ar: 'مسار مؤسسي · B2G والمناقصات', en: 'Institutional B2G · Tenders & Projects' },
     title: {
       ar: 'التوريد للمشاريع الحكومية والمناقصات الكبرى',
       en: 'Government Tenders & Institutional B2G Supply',

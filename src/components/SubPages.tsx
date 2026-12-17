@@ -251,7 +251,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
                       : 'Anonymized Shipping Dossiers · 100% NDA Protected'}
                   </span>
                 </div>
-                <h1 className="text-[30px] sm:text-4xl xl:text-[44px] font-black text-white leading-[1.15] text-balance">
+                <h1 className="text-[30px] sm:text-4xl xl:text-[44px] font-bold text-white leading-[1.15] text-balance">
                   {isRtl ? (
                     <>
                       نماذج حقيقية من أرض الميدان في{' '}
@@ -301,7 +301,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setDossierFilter(tab.id)}
-                  className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer border ${
+                  className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer border ${
                     active
                       ? 'bg-navy text-white border-navy shadow-sm'
                       : 'bg-white text-navy border-edge hover:border-navy'
@@ -318,7 +318,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
             {visibleDossiers.map((d) => (
               <article
                 key={d.id}
-                className="rounded-[28px] border border-hair overflow-hidden bg-white flex flex-col justify-between hover:shadow-xl hover:border-navy/40 transition-all"
+                className="rounded-[28px] border border-hair overflow-hidden bg-white flex flex-col justify-between hover:shadow-xl hover:border-navy/40 transition-[border-color,box-shadow]"
               >
                 <div>
                   <div className="relative aspect-[16/10] bg-fog overflow-hidden">
@@ -328,15 +328,15 @@ export const SubPages: React.FC<SubPagesProps> = ({
                       className="w-full h-full object-cover"
                       referrerPolicy="no-referrer"
                     />
-                    <span className="absolute top-3.5 start-3.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm border border-hair text-[11px] font-extrabold text-navy">
+                    <span className="absolute top-3.5 start-3.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm border border-hair text-xs font-semibold text-navy">
                       {d.tag[lang]} · <span className="text-verified-deep">{d.status[lang]}</span>
                     </span>
                   </div>
                   <div className="p-6 space-y-2.5">
-                    <h2 className="text-lg sm:text-xl font-extrabold text-navy leading-snug">
+                    <h2 className="text-lg sm:text-xl font-bold text-navy leading-snug">
                       {d.title[lang]}
                     </h2>
-                    <p className="text-xs font-bold text-meta">{d.meta[lang]}</p>
+                    <p className="text-xs font-semibold text-meta">{d.meta[lang]}</p>
                     <p className="text-base sm:text-sm text-ink leading-relaxed">{d.summary[lang]}</p>
                   </div>
                 </div>
@@ -344,10 +344,10 @@ export const SubPages: React.FC<SubPagesProps> = ({
                   <div className="grid grid-cols-3 gap-2 rounded-2xl bg-fog p-3 border border-hair">
                     {d.metrics.map((m, idx) => (
                       <div key={idx} className="text-center min-w-0">
-                        <p className="font-latin text-xs sm:text-sm font-bold text-navy truncate" dir="ltr">
+                        <p className="font-latin text-xs sm:text-sm font-semibold text-navy truncate" dir="ltr">
                           {m.value}
                         </p>
-                        <p className="text-[10.5px] font-semibold text-meta leading-tight">
+                        <p className="text-xs font-semibold text-meta leading-tight">
                           {m.label[lang]}
                         </p>
                       </div>
@@ -362,7 +362,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
                         source: `case_${d.id}`,
                       })
                     }
-                    className="w-full py-3 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-sm font-bold cursor-pointer transition-colors"
+                    className="w-full py-3 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-sm font-semibold cursor-pointer transition-colors"
                   >
                     {isRtl ? 'ناقش مشروعاً مشابهاً' : 'Discuss a Similar Project'}
                   </button>
@@ -439,7 +439,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
                   : 'Privacy & Commercial Confidentiality Policy · Updated 2026'}
               </span>
             </div>
-            <h1 className="text-[30px] sm:text-4xl lg:text-[44px] font-black text-navy leading-[1.16]">
+            <h1 className="text-[30px] sm:text-4xl lg:text-[44px] font-bold text-navy leading-[1.16]">
               {isRtl
                 ? 'سياسة الخصوصية وحماية بيانات الصفقات'
                 : 'Privacy Policy & Commercial Data Protection'}
@@ -457,7 +457,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
                 key={idx}
                 className="rounded-[24px] border border-hair bg-fog/75 p-5 sm:p-7 space-y-2.5"
               >
-                <h2 className="text-lg sm:text-xl font-black text-navy">
+                <h2 className="text-lg sm:text-xl font-bold text-navy">
                   {sec.title[lang]}
                 </h2>
                 <p className="text-base text-ink leading-[1.85]">
@@ -469,7 +469,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
 
           <div className="rounded-[24px] bg-verified-tint border border-mint p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
-              <p className="text-base sm:text-sm font-extrabold text-navy">
+              <p className="text-base sm:text-sm font-semibold text-navy">
                 {isRtl ? 'استفسارات الخصوصية واتفاقيات NDA:' : 'Privacy & NDA Inquiries:'}
               </p>
               <p className="font-latin text-xs sm:text-sm font-semibold text-verified-deep" dir="ltr">
@@ -482,7 +482,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
                 e.preventDefault();
                 onNavigate('/confidentiality');
               }}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-xs sm:text-sm font-bold transition-colors shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-xs sm:text-sm font-semibold transition-colors shrink-0"
             >
               <span>{isRtl ? 'استعرض ميثاق السرية والأمان' : 'View Confidentiality Vault'}</span>
               <ForwardIcon className="w-4 h-4 shrink-0" />
@@ -548,10 +548,10 @@ export const SubPages: React.FC<SubPagesProps> = ({
                       : 'Founded 2022 · Guangzhou HQ Steps from the Canton Fair'}
                   </span>
                 </div>
-                <h1 className="text-[30px] sm:text-4xl xl:text-[44px] font-black text-white leading-[1.15]">
+                <h1 className="text-[30px] sm:text-4xl xl:text-[44px] font-bold text-white leading-[1.15]">
                   {copy.brandName}
                 </h1>
-                <p className="text-base sm:text-lg font-extrabold text-mint">
+                <p className="text-base sm:text-lg font-semibold text-mint">
                   {isRtl
                     ? 'انتشار عالمي، وأثر محلي — مكتب مشترياتك الخاص في الصين'
                     : 'Global Reach. Local Impact. — Your Private Purchasing Office in China'}
@@ -564,14 +564,14 @@ export const SubPages: React.FC<SubPagesProps> = ({
 
                 <div className="rounded-2xl bg-white/[0.07] border border-white/10 px-5 py-4 flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <p className="text-xs font-bold text-white/70">
+                    <p className="text-xs font-semibold text-white/70">
                       {isRtl ? 'المدير التنفيذي والمؤسس' : 'Chief Executive Officer'}
                     </p>
-                    <p className="text-base font-black text-white">
+                    <p className="text-base font-semibold text-white">
                       {isRtl ? CONTACT.ceoAr : CONTACT.ceoEn}
                     </p>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-mint">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-mint">
                     <MapPin className="w-4 h-4 shrink-0" />
                     <span>{isRtl ? 'جوانزو، الصين' : 'Guangzhou, China'}</span>
                   </span>
@@ -604,10 +604,10 @@ export const SubPages: React.FC<SubPagesProps> = ({
                 key={idx}
                 className="rounded-[24px] bg-fog border border-hair p-5 sm:p-6 text-center space-y-1.5"
               >
-                <p className="font-latin text-3xl sm:text-4xl font-black text-navy" dir="ltr">
+                <p className="font-latin text-3xl sm:text-4xl font-bold text-navy" dir="ltr">
                   {stat.value}
                 </p>
-                <p className="text-xs sm:text-sm font-bold text-ink">{stat.label[lang]}</p>
+                <p className="text-xs sm:text-sm font-semibold text-ink">{stat.label[lang]}</p>
               </div>
             ))}
           </section>
@@ -618,7 +618,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
               <div className="w-11 h-11 rounded-2xl bg-accent-tint text-accent flex items-center justify-center">
                 <Eye className="w-5 h-5" />
               </div>
-              <h2 className="text-xl font-black text-navy">
+              <h2 className="text-xl font-bold text-navy">
                 {isRtl ? 'رؤيتنا' : 'Our Vision'}
               </h2>
               <p className="text-base text-ink leading-[1.8]">
@@ -632,7 +632,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
               <div className="w-11 h-11 rounded-2xl bg-accent-tint text-accent flex items-center justify-center">
                 <Target className="w-5 h-5" />
               </div>
-              <h2 className="text-xl font-black text-navy">
+              <h2 className="text-xl font-bold text-navy">
                 {isRtl ? 'رسالتنا' : 'Our Mission'}
               </h2>
               <p className="text-base text-ink leading-[1.8]">
@@ -651,14 +651,14 @@ export const SubPages: React.FC<SubPagesProps> = ({
                   <Award className="w-3.5 h-3.5" />
                   <span>{isRtl ? 'قيمنا الجوهرية' : 'CORE VALUES'}</span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-black">
+                <h2 className="text-2xl sm:text-3xl font-bold">
                   {isRtl ? 'مترابطون · مبتكرون · موثوقون' : 'Connected · Innovative · Trusted'}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => onOpenModal({ source: 'about_values_cta' })}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-extrabold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-semibold transition-colors cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4 shrink-0" />
                 <span>{isRtl ? 'تواصل مع فريق جوانزو' : 'Connect with Guangzhou Team'}</span>
@@ -671,7 +671,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
                   key={idx}
                   className="rounded-2xl bg-white/[0.07] border border-white/12 p-5 space-y-2"
                 >
-                  <h3 className="text-lg font-extrabold text-mint">{v.title[lang]}</h3>
+                  <h3 className="text-lg font-semibold text-mint">{v.title[lang]}</h3>
                   <p className="text-base sm:text-sm text-white/80 leading-relaxed">{v.desc[lang]}</p>
                 </div>
               ))}
@@ -731,7 +731,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
                   <span>{isRtl ? 'مكتب جوانزو المباشر' : 'Direct Guangzhou Deal Desk'}</span>
                 </span>
                 <span
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-fog border border-hair text-xs font-bold text-navy font-latin tabular-nums"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-fog border border-hair text-xs font-semibold text-navy font-latin tabular-nums"
                   dir="ltr"
                   suppressHydrationWarning
                 >
@@ -740,7 +740,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
                 </span>
               </div>
 
-              <h1 className="text-[30px] sm:text-4xl xl:text-[44px] font-black text-navy leading-[1.16] text-balance">
+              <h1 className="text-[30px] sm:text-4xl xl:text-[44px] font-bold text-navy leading-[1.16] text-balance">
                 {isRtl ? (
                   <>
                     تواصل مباشرة مع{' '}
@@ -772,10 +772,10 @@ export const SubPages: React.FC<SubPagesProps> = ({
                     <Phone className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[11px] font-bold text-on-action">
+                    <p className="text-xs font-semibold text-on-action">
                       {isRtl ? 'واتساب · هاتف · وي شات' : 'WhatsApp · Phone · WeChat'}
                     </p>
-                    <p className="font-latin text-sm font-extrabold text-navy" dir="ltr">
+                    <p className="font-latin text-sm font-semibold text-navy" dir="ltr">
                       {CONTACT.phoneDisplay}
                     </p>
                   </div>
@@ -789,10 +789,10 @@ export const SubPages: React.FC<SubPagesProps> = ({
                     <Mail className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[11px] font-bold text-meta">
+                    <p className="text-xs font-semibold text-meta">
                       {isRtl ? 'البريد الرسمي' : 'Official Email'}
                     </p>
-                    <p className="font-latin text-xs sm:text-sm font-extrabold text-navy truncate" dir="ltr">
+                    <p className="font-latin text-xs sm:text-sm font-semibold text-navy truncate" dir="ltr">
                       {CONTACT.email}
                     </p>
                   </div>
@@ -800,7 +800,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
               </div>
 
               {/* Official Payment Safety Seal */}
-              <div className="rounded-2xl bg-navy text-white px-4 py-3.5 flex items-start gap-2.5 text-xs sm:text-sm font-bold">
+              <div className="rounded-2xl bg-navy text-white px-4 py-3.5 flex items-start gap-2.5 text-xs sm:text-sm font-semibold">
                 <CheckCircle2 className="w-4 h-4 text-mint shrink-0 mt-0.5" />
                 <span>
                   {isRtl
@@ -819,7 +819,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
                   referrerPolicy="no-referrer"
                 />
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 px-2 text-xs font-bold text-meta">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-2 text-xs font-semibold text-meta">
                 <span className="inline-flex items-center gap-1.5">
                   <MapPin className="w-4 h-4 text-accent" />
                   <span>
@@ -838,7 +838,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
             {/* Structured Inquiry Form */}
             <div className="lg:col-span-8 rounded-[28px] bg-fog border border-hair p-6 sm:p-8 space-y-5">
               <div className="space-y-1.5">
-                <h2 className="text-xl sm:text-2xl font-black text-navy">
+                <h2 className="text-xl sm:text-2xl font-bold text-navy">
                   {isRtl ? 'اطلب عرض سعر' : 'Request a quote'}
                 </h2>
                 <p className="text-base text-ink">
@@ -858,8 +858,8 @@ export const SubPages: React.FC<SubPagesProps> = ({
                   <QrCode className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-accent">WeChat · جوانزو</p>
-                  <h3 className="text-base font-black text-navy">
+                  <p className="text-xs font-semibold text-accent">WeChat · جوانزو</p>
+                  <h3 className="text-base font-semibold text-navy">
                     {isRtl ? 'التواصل عبر وي شات (WeChat)' : 'Connect on WeChat'}
                   </h3>
                 </div>
@@ -894,17 +894,17 @@ export const SubPages: React.FC<SubPagesProps> = ({
                   </svg>
                 </div>
                 <div className="space-y-0.5">
-                  <p className="text-[11px] font-bold text-meta">
+                  <p className="text-xs font-semibold text-meta">
                     {isRtl ? 'ابحث برقم المكتب الرسمي على WeChat:' : 'Add official desk number on WeChat:'}
                   </p>
-                  <p className="font-latin text-sm font-black text-navy" dir="ltr">
+                  <p className="font-latin text-sm font-semibold text-navy" dir="ltr">
                     {CONTACT.phoneDisplay}
                   </p>
                 </div>
               </div>
 
               <div className="space-y-2 text-xs text-ink leading-relaxed">
-                <p className="flex items-center gap-2 font-bold text-navy">
+                <p className="flex items-center gap-2 font-semibold text-navy">
                   <Lock className="w-3.5 h-3.5 text-verified shrink-0" />
                   <span>{isRtl ? 'ميثاق سرية NDA تلقائي من أول رسالة' : 'Default NDA from first contact'}</span>
                 </p>
@@ -927,14 +927,14 @@ export const SubPages: React.FC<SubPagesProps> = ({
   return (
     <main className="pt-28 sm:pt-32 lg:pt-36 pb-24 bg-fog overflow-x-clip">
       <div className="max-w-[760px] mx-auto px-4 sm:px-6 text-center space-y-6">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-hair text-xs font-extrabold text-accent">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-hair text-xs font-semibold text-accent">
           <Compass className="w-4 h-4" />
           <span className="font-latin" dir="ltr">
             404 · Route Not Found
           </span>
         </div>
 
-        <h1 className="text-[32px] sm:text-5xl font-black text-navy leading-[1.16] text-balance">
+        <h1 className="text-[32px] sm:text-5xl font-bold text-navy leading-[1.16] text-balance">
           {isRtl
             ? 'عذراً، هذه الصفحة غير موجودة في مسار الشحن'
             : 'This Page Could Not Be Located'}
@@ -953,7 +953,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
               e.preventDefault();
               onNavigate('/');
             }}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-sm font-bold transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-sm font-semibold transition-colors"
           >
             <Home className="w-4 h-4 shrink-0" />
             <span>{isRtl ? 'العودة إلى الرئيسية' : 'Back to Home'}</span>
@@ -965,7 +965,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
               e.preventDefault();
               onNavigate('/services');
             }}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-sm font-bold transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-sm font-semibold transition-colors"
           >
             <Layers className="w-4 h-4 text-accent shrink-0" />
             <span>{isRtl ? 'تصفّح جميع الخدمات' : 'Explore All Services'}</span>
@@ -975,7 +975,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
             href={buildWhatsAppUrl({ lang, source: 'page_404' })}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-bold transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-semibold transition-colors"
           >
             <MessageCircle className="w-4 h-4 shrink-0" />
             <span>{isRtl ? 'تواصل عبر واتساب' : 'WhatsApp Guangzhou'}</span>

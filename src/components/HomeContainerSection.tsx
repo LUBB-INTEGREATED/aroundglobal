@@ -46,7 +46,7 @@ export const HomeContainerSection: React.FC<HomeContainerSectionProps> = ({
                     key={zone.id}
                     type="button"
                     onClick={() => setSelectedId(zone.id)}
-                    className={`px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-[13px] font-bold transition-all duration-150 cursor-pointer border ${
+                    className={`px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-[13px] font-semibold transition-colors duration-150 cursor-pointer border ${
                       active
                         ? 'bg-navy text-white border-navy shadow-sm'
                         : 'bg-white text-navy border-edge hover:border-navy'
@@ -59,7 +59,7 @@ export const HomeContainerSection: React.FC<HomeContainerSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedId(2)}
-                className="px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-[13px] font-bold bg-white text-navy border border-edge hover:border-navy transition-colors cursor-pointer"
+                className="px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-[13px] font-semibold bg-white text-navy border border-edge hover:border-navy transition-colors cursor-pointer"
               >
                 {EXTRA_VILLA_CHIP[lang]}
               </button>
@@ -67,17 +67,17 @@ export const HomeContainerSection: React.FC<HomeContainerSectionProps> = ({
 
             {/* Active Zone Detail Card */}
             <div className="rounded-2xl bg-white border border-hair p-4 sm:p-5 space-y-2.5">
-              <div className="flex items-center gap-2 text-xs font-bold text-accent">
+              <div className="flex items-center gap-2 text-xs font-semibold text-accent">
                 <Layers className="w-4 h-4 shrink-0" />
                 <span>
                   {lang === 'ar' ? `النطاق 0${activeZone.id}` : `Zone 0${activeZone.id}`}
                 </span>
               </div>
-              <h3 className="text-base sm:text-lg font-extrabold text-navy">
+              <h3 className="text-base sm:text-lg font-semibold text-navy">
                 {activeZone.title[lang]}
               </h3>
               <p className="text-base sm:text-sm text-ink leading-relaxed">{activeZone.summary[lang]}</p>
-              <div className="pt-2 flex items-start sm:items-center gap-2 text-xs font-bold text-navy">
+              <div className="pt-2 flex items-start sm:items-center gap-2 text-xs font-semibold text-navy">
                 <CheckCircle2 className="w-4 h-4 text-verified shrink-0 mt-0.5 sm:mt-0" />
                 <span>{activeZone.containerNote[lang]}</span>
               </div>
@@ -88,7 +88,7 @@ export const HomeContainerSection: React.FC<HomeContainerSectionProps> = ({
               <button
                 type="button"
                 onClick={() => onSendPlan(activeZone.title[lang])}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-bold transition-colors pill-shadow cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-semibold transition-colors pill-shadow cursor-pointer"
               >
                 <span>{copy.cta}</span>
                 <ArrowIcon className="w-4 h-4 shrink-0" />
@@ -104,7 +104,7 @@ export const HomeContainerSection: React.FC<HomeContainerSectionProps> = ({
                     e.preventDefault();
                     onOpenFlagship();
                   }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-extrabold text-navy underline-offset-4 hover:underline"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold text-navy underline-offset-4 hover:underline"
                 >
                   <span>
                     {lang === 'ar'
@@ -143,10 +143,10 @@ export const HomeContainerSection: React.FC<HomeContainerSectionProps> = ({
                       style={{ left: `${zone.x}%`, top: `${zone.y}%` }}
                       aria-label={zone.title[lang]}
                       aria-pressed={active}
-                      className={`absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 xl:w-11 xl:h-11 rounded-full font-latin text-xs sm:text-sm font-bold flex items-center justify-center transition-all duration-200 cursor-pointer z-20 ${
+                      className={`absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 xl:w-11 xl:h-11 rounded-full font-latin text-xs sm:text-sm font-semibold flex items-center justify-center transition-[background-color,color,box-shadow,scale] duration-200 cursor-pointer z-20 ${
                         active
                           ? 'bg-navy text-white ring-3 sm:ring-4 ring-white shadow-lg scale-110 hotspot-pulse'
-                          : 'bg-white text-navy ring-2 sm:ring-3 ring-navy/25 shadow-md hover:ring-navy hover:scale-105'
+                          : 'bg-white text-navy ring-2 sm:ring-3 ring-navy/25 shadow-md hover:ring-navy'
                       }`}
                     >
                       {zone.pin}
@@ -157,8 +157,8 @@ export const HomeContainerSection: React.FC<HomeContainerSectionProps> = ({
                 {/* Desktop (>=1280px) Bottom Glass Spec Overlay */}
                 <div className="hidden xl:flex absolute inset-x-6 bottom-5 rounded-2xl bg-white/94 backdrop-blur-md border border-white p-4 pill-shadow items-center justify-between gap-2">
                   <div>
-                    <p className="text-xs font-bold text-accent">{copy.badgeTitle}</p>
-                    <p className="text-base sm:text-sm font-extrabold text-navy">
+                    <p className="text-xs font-semibold text-accent">{copy.badgeTitle}</p>
+                    <p className="text-base sm:text-sm font-semibold text-navy">
                       {activeZone.title[lang]}
                     </p>
                   </div>
@@ -174,7 +174,7 @@ export const HomeContainerSection: React.FC<HomeContainerSectionProps> = ({
                   <CheckCircle2 className="w-4 h-4" />
                 </div>
                 <div className="min-w-0 space-y-0.5">
-                  <p className="text-xs font-extrabold text-navy">{copy.badgeTitle}</p>
+                  <p className="text-xs font-semibold text-navy">{copy.badgeTitle}</p>
                   <p className="text-xs font-semibold text-meta">
                     {activeZone.containerNote[lang]}
                   </p>

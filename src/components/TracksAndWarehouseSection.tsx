@@ -47,16 +47,16 @@ export const TracksAndWarehouseSection: React.FC<TracksAndWarehouseSectionProps>
             return (
               <div
                 key={track.code}
-                className="group rounded-[24px] xl:rounded-[26px] border border-hair bg-white p-5 sm:p-6 flex flex-col justify-between transition-all duration-200 hover:border-navy/40 hover:shadow-xl hover:-translate-y-0.5"
+                className="group rounded-[24px] xl:rounded-[26px] border border-hair bg-white p-5 sm:p-6 flex flex-col justify-between transition-[border-color,box-shadow] duration-200 hover:border-navy/40 hover:shadow-xl"
               >
                 <div className="space-y-3.5 sm:space-y-4">
                   <div className="flex items-center justify-between gap-2">
                     <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-accent-tint text-accent flex items-center justify-center group-hover:bg-accent group-hover:text-white transition-colors">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="text-xs font-bold text-meta">{track.code}</span>
+                    <span className="text-xs font-semibold text-meta">{track.code}</span>
                   </div>
-                  <h3 className="text-lg font-extrabold text-navy leading-snug">
+                  <h3 className="text-lg font-semibold text-navy leading-snug">
                     {track.title}
                   </h3>
                   <p className="text-base sm:text-sm text-ink leading-relaxed">{track.desc}</p>
@@ -66,7 +66,7 @@ export const TracksAndWarehouseSection: React.FC<TracksAndWarehouseSectionProps>
                   <button
                     type="button"
                     onClick={() => onSelectTrack(track.projectId)}
-                    className="inline-flex items-center gap-2 text-sm font-extrabold text-navy underline-offset-4 hover:underline group-hover:underline cursor-pointer py-1"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-navy underline-offset-4 hover:underline group-hover:underline cursor-pointer py-1"
                   >
                     <span>{track.cta}</span>
                     <ArrowIcon className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" />
@@ -84,8 +84,8 @@ export const TracksAndWarehouseSection: React.FC<TracksAndWarehouseSectionProps>
         >
           <div className="xl:col-span-6 p-5 sm:p-8 xl:p-12 flex flex-col justify-between gap-5 sm:gap-6">
             <div className="space-y-3 sm:space-y-4">
-              <p className="text-xs font-extrabold text-accent">{copy.whEyebrow}</p>
-              <h3 className="text-2xl sm:text-3xl xl:text-[34px] font-black text-navy leading-[1.2] text-balance">
+              <p className="text-xs font-semibold text-accent">{copy.whEyebrow}</p>
+              <h3 className="text-2xl sm:text-3xl xl:text-[34px] font-bold text-navy leading-[1.2] text-balance">
                 {copy.whTitle}
               </h3>
               <p className="text-base text-ink leading-[1.75]">{copy.whDesc}</p>
@@ -95,7 +95,7 @@ export const TracksAndWarehouseSection: React.FC<TracksAndWarehouseSectionProps>
               {copy.whPoints.map((pt, i) => (
                 <div
                   key={i}
-                  className="flex items-start sm:items-center gap-2.5 text-xs sm:text-[13.5px] font-bold text-navy"
+                  className="flex items-start sm:items-center gap-2.5 text-xs sm:text-[13px] font-semibold text-navy"
                 >
                   <CheckCircle2 className="w-4 h-4 text-verified shrink-0 mt-0.5 sm:mt-0" />
                   <span>{pt}</span>
@@ -107,7 +107,7 @@ export const TracksAndWarehouseSection: React.FC<TracksAndWarehouseSectionProps>
               <button
                 type="button"
                 onClick={onNavigateServices}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-sm font-bold transition-colors cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-sm font-semibold transition-colors cursor-pointer"
               >
                 <span>{copy.whCta}</span>
                 <ArrowIcon className="w-4 h-4" />

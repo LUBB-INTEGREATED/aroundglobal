@@ -97,7 +97,7 @@ export const JourneySection: React.FC<JourneySectionProps> = ({ lang }) => {
                   key={idx}
                   type="button"
                   onClick={() => setActiveStation(idx)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all duration-150 cursor-pointer border ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors duration-150 cursor-pointer border ${
                     active
                       ? 'bg-navy text-white border-navy shadow-sm'
                       : 'bg-white text-navy border-edge hover:border-navy'
@@ -158,10 +158,10 @@ export const JourneySection: React.FC<JourneySectionProps> = ({ lang }) => {
                   onClick={() => setActiveStation(idx)}
                   aria-label={copy.stations[idx].title}
                   style={{ left: `${pos.dotX}%`, top: `${pos.dotY}%` }}
-                  className={`flex absolute -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full items-center justify-center transition-transform duration-200 cursor-pointer z-20 ${
+                  className={`flex absolute -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full items-center justify-center transition-[background-color,box-shadow,scale] duration-200 cursor-pointer z-20 ${
                     isActive
                       ? 'bg-navy ring-[8px] ring-mint/55 scale-110'
-                      : 'bg-white border-2 border-navy ring-4 ring-white/70 hover:scale-110'
+                      : 'bg-white border-2 border-navy ring-4 ring-white/70'
                   }`}
                 >
                   <span className="w-2 h-2 rounded-full bg-white" />
@@ -177,26 +177,26 @@ export const JourneySection: React.FC<JourneySectionProps> = ({ lang }) => {
                   key={idx}
                   onMouseEnter={() => setActiveStation(idx)}
                   onClick={() => setActiveStation(idx)}
-                  className={`flex flex-col justify-between absolute ${layout.cardClass} w-[335px] rounded-[24px] bg-white/94 backdrop-blur-xl p-5 transition-all duration-300 cursor-pointer z-20 ${
+                  className={`flex flex-col justify-between absolute ${layout.cardClass} w-[335px] rounded-[24px] bg-white/94 backdrop-blur-xl p-5 transition-[border-color,box-shadow,opacity] duration-300 cursor-pointer z-20 ${
                     isActive
-                      ? 'border-2 border-navy card-shadow -translate-y-1'
+                      ? 'border-2 border-navy card-shadow'
                       : 'border border-hair pill-shadow opacity-95 hover:opacity-100'
                   }`}
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-accent">
+                      <span className="text-xs font-semibold text-accent">
                         {station.step}
                       </span>
                       {isActive && <CheckCircle2 className="w-4 h-4 text-accent shrink-0" />}
                     </div>
-                    <h3 className="text-[17px] font-extrabold text-navy leading-snug">
+                    <h3 className="text-[17px] font-semibold text-navy leading-snug">
                       {station.title}
                     </h3>
                     <p className="text-[13px] text-ink leading-relaxed">{station.desc}</p>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-dashed border-line flex items-center gap-2 text-xs font-bold text-navy">
+                  <div className="mt-4 pt-3 border-t border-dashed border-line flex items-center gap-2 text-xs font-semibold text-navy">
                     <FileCheck2 className="w-4 h-4 text-verified shrink-0" />
                     <span className="text-meta">{copy.deliverLabel}</span>
                     <span className="text-navy">{station.deliverable}</span>
@@ -234,7 +234,7 @@ export const JourneySection: React.FC<JourneySectionProps> = ({ lang }) => {
                 <article
                   key={idx}
                   onClick={() => setActiveStation(idx)}
-                  className={`relative rounded-[22px] p-5 bg-white border transition-all cursor-pointer ${
+                  className={`relative rounded-[22px] p-5 bg-white border transition-colors cursor-pointer ${
                     isActive
                       ? 'border-navy shadow-md'
                       : 'border-hair hover:border-navy/40'
@@ -251,16 +251,16 @@ export const JourneySection: React.FC<JourneySectionProps> = ({ lang }) => {
                   />
 
                   <div className="space-y-2">
-                    <div className="inline-flex items-center px-2.5 py-1 rounded-full bg-accent-tint text-xs font-bold text-accent">
+                    <div className="inline-flex items-center px-2.5 py-1 rounded-full bg-accent-tint text-xs font-semibold text-accent">
                       {station.step}
                     </div>
-                    <h3 className="text-[17px] font-extrabold text-navy leading-snug">
+                    <h3 className="text-[17px] font-semibold text-navy leading-snug">
                       {station.title}
                     </h3>
                     <p className="text-base sm:text-sm text-ink leading-relaxed">{station.desc}</p>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-dashed border-line flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+                  <div className="mt-4 pt-3 border-t border-dashed border-line flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
                     <span className="text-meta inline-flex items-center gap-1.5">
                       <FileCheck2 className="w-3.5 h-3.5 text-verified shrink-0" />
                       <span>{copy.deliverLabel}</span>

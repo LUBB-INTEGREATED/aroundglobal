@@ -82,7 +82,7 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
 
               {/* Step 1: Project Chips */}
               <div className="space-y-2.5">
-                <p className="text-xs font-bold text-mint">{c14.selectPrompt}</p>
+                <p className="text-xs font-semibold text-mint">{c14.selectPrompt}</p>
                 <div className="flex flex-wrap gap-2">
                   {PROJECT_TYPES.map((item) => {
                     const active = item.id === selectedProjectId;
@@ -91,7 +91,7 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
                         key={item.id}
                         type="button"
                         onClick={() => setSelectedProjectId(item.id)}
-                        className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-150 cursor-pointer border ${
+                        className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-colors duration-150 cursor-pointer border ${
                           active
                             ? 'bg-white text-navy border-white shadow-md'
                             : 'bg-white/8 text-white border-white/15 hover:bg-white/15'
@@ -107,7 +107,7 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
 
               {/* Step 2: Destination Selector */}
               <div className="space-y-2.5">
-                <p className="text-xs font-bold text-mint">{c14.destPrompt}</p>
+                <p className="text-xs font-semibold text-mint">{c14.destPrompt}</p>
                 <div className="flex flex-wrap gap-2">
                   {DESTINATIONS.map((d) => {
                     const active = d.id === selectedDestId;
@@ -116,7 +116,7 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
                         key={d.id}
                         type="button"
                         onClick={() => setSelectedDestId(d.id)}
-                        className={`px-3 sm:px-3.5 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer border text-start ${
+                        className={`px-3 sm:px-3.5 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer border text-start ${
                           active
                             ? 'bg-white text-navy border-white'
                             : 'bg-white/6 text-white/80 border-white/15 hover:bg-white/12'
@@ -135,7 +135,7 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 sm:gap-3 px-5 sm:px-7 py-4 rounded-full bg-action hover:bg-action-hover text-on-action text-base font-extrabold transition-all duration-150 shadow-lg hover:scale-[1.01] text-center"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 sm:gap-3 px-5 sm:px-7 py-4 rounded-full bg-action hover:bg-action-hover text-on-action text-base font-semibold transition-colors duration-150 shadow-lg text-center"
                 >
                   <MessageCircle className="w-5 h-5 shrink-0" />
                   <span>{c14.cta}</span>
@@ -148,7 +148,7 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
             <div className="xl:col-span-5 min-w-0">
               <div className="rounded-[24px] xl:rounded-[28px] bg-white/[0.08] backdrop-blur-md border border-white/15 p-5 sm:p-7 xl:p-8 space-y-5 sm:space-y-6">
                 <div className="space-y-1.5">
-                  <p className="text-xs font-bold text-mint">{c14.directBoxTitle}</p>
+                  <p className="text-xs font-semibold text-mint">{c14.directBoxTitle}</p>
                   <p className="text-xs sm:text-sm text-white/80">{c14.directBoxHours}</p>
                 </div>
 
@@ -166,7 +166,7 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
                       <p className="text-xs text-white/70">
                         {lang === 'ar' ? 'واتساب · هاتف · وي شات' : 'WhatsApp · Phone · WeChat'}
                       </p>
-                      <p className="font-latin text-base font-bold" dir="ltr">
+                      <p className="font-latin text-base font-semibold" dir="ltr">
                         {CONTACT.phoneDisplay}
                       </p>
                     </div>
@@ -197,7 +197,7 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
                       <p className="text-xs text-white/70">
                         {lang === 'ar' ? 'المقر والمستودع المركزي' : 'Office & Consolidation Hub'}
                       </p>
-                      <p className="text-xs sm:text-sm font-bold">
+                      <p className="text-xs sm:text-sm font-semibold">
                         {lang === 'ar'
                           ? 'جوانزو، الصين · Guangzhou, China'
                           : 'Guangzhou, China (Canton Fair District)'}
@@ -241,7 +241,7 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
                 />
               </a>
 
-              <p className="text-base sm:text-sm font-bold text-mint leading-relaxed">
+              <p className="text-base sm:text-sm font-semibold text-mint leading-relaxed">
                 {isRtl
                   ? 'مكتب مشترياتك الخاص في الصين — صفقتك ومورّدوك سرّ بيننا'
                   : 'Your Private Purchasing Office in China — Your Deal & Suppliers Stay Strictly Between Us'}
@@ -281,7 +281,7 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
               {/* Mint Financial Safety Notice */}
               <div className="rounded-2xl bg-verified/20 border border-mint/30 px-3.5 py-3 flex items-start gap-2.5">
                 <ShieldCheck className="w-4 h-4 text-mint shrink-0 mt-0.5" />
-                <p className="text-xs font-bold text-mint leading-relaxed">
+                <p className="text-xs font-semibold text-mint leading-relaxed">
                   {isRtl
                     ? 'نستقبل المدفوعات على حساب الشركة البنكي الرسمي فقط'
                     : 'Payments are accepted strictly via our official corporate company bank account only'}
@@ -291,7 +291,7 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
 
             {/* Col 2: Services (/services + all 9 service routes) */}
             <div className="lg:col-span-3 space-y-3">
-              <h3 className="text-sm font-extrabold text-white">
+              <h3 className="text-sm font-semibold text-white">
                 {isRtl ? 'الخدمات' : 'Services'}
               </h3>
               <ul className="space-y-2 text-[13px] leading-snug text-white/80">
@@ -302,7 +302,7 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
                       e.preventDefault();
                       onNavigate('/services');
                     }}
-                    className="font-bold text-mint hover:text-white transition-colors"
+                    className="font-semibold text-mint hover:text-white transition-colors"
                   >
                     {isRtl ? 'جميع الخدمات' : 'All Services'}
                   </a>
@@ -317,10 +317,6 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
                       }}
                       className="hover:text-mint transition-colors leading-snug block"
                     >
-                      {svc.slug === 'build-your-home-from-china' ||
-                      svc.slug === 'government-tenders'
-                        ? '★ '
-                        : ''}
                       {SERVICE_NAV_LABELS[svc.slug]?.[lang] || svc.title[lang]}
                     </a>
                   </li>
@@ -330,7 +326,7 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
 
             {/* Col 3: Markets & Trade Tools */}
             <div className="lg:col-span-3 space-y-3">
-              <h3 className="text-sm font-extrabold text-white">
+              <h3 className="text-sm font-semibold text-white">
                 {isRtl ? 'الأسواق وأدوات التاجر' : 'Markets & Trade Tools'}
               </h3>
               <ul className="space-y-2 text-[13px] leading-snug text-white/80">
@@ -355,7 +351,7 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
                       e.preventDefault();
                       onNavigate('/tools');
                     }}
-                    className="font-bold text-mint hover:text-white transition-colors block"
+                    className="font-semibold text-mint hover:text-white transition-colors block"
                   >
                     {isRtl ? 'مركز أدوات وأدلة التاجر' : 'Trade Intelligence & Tools Hub'}
                   </a>
@@ -410,7 +406,7 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
 
             {/* Col 4: Company & Guides */}
             <div className="col-span-2 sm:col-span-1 lg:col-span-2 space-y-3">
-              <h3 className="text-sm font-extrabold text-white">
+              <h3 className="text-sm font-semibold text-white">
                 {isRtl ? 'عن حول العالم' : 'About Around Global'}
               </h3>
               <ul className="space-y-2.5 text-[13px] text-white/80">
@@ -451,7 +447,7 @@ export const DealDeskFooter: React.FC<DealDeskFooterProps> = ({
                 <button
                   type="button"
                   onClick={onToggleLang}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors cursor-pointer"
                 >
                   <Globe className="w-3.5 h-3.5 text-mint" />
                   <span>{isRtl ? 'English' : 'العربية'}</span>

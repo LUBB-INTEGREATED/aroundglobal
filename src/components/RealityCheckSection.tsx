@@ -34,7 +34,7 @@ export const RealityCheckSection: React.FC<RealityCheckSectionProps> = ({ lang }
               role="tab"
               aria-selected={mode === 'protected'}
               onClick={() => setMode('protected')}
-              className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-5 py-2.5 rounded-xl sm:rounded-full text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-5 py-2.5 rounded-xl sm:rounded-full text-xs sm:text-sm font-semibold transition-colors duration-200 cursor-pointer ${
                 mode === 'protected'
                   ? 'bg-navy text-white shadow-sm'
                   : 'text-ink hover:text-navy'
@@ -48,7 +48,7 @@ export const RealityCheckSection: React.FC<RealityCheckSectionProps> = ({ lang }
               role="tab"
               aria-selected={mode === 'alone'}
               onClick={() => setMode('alone')}
-              className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-5 py-2.5 rounded-xl sm:rounded-full text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-5 py-2.5 rounded-xl sm:rounded-full text-xs sm:text-sm font-semibold transition-colors duration-200 cursor-pointer ${
                 mode === 'alone'
                   ? 'bg-navy text-white shadow-sm'
                   : 'text-ink hover:text-navy'
@@ -89,7 +89,7 @@ export const RealityCheckSection: React.FC<RealityCheckSectionProps> = ({ lang }
                 <div className="hidden xl:block absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-midnight/55 via-midnight/15 to-transparent pointer-events-none" />
                 <div className="hidden xl:flex absolute inset-x-4 bottom-4 flex-wrap items-center justify-between gap-2.5">
                   <div
-                    className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full backdrop-blur-md text-xs font-bold transition-all duration-200 ${
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full backdrop-blur-md text-xs font-semibold transition-colors duration-200 ${
                       mode === 'alone'
                         ? 'bg-risk text-white ring-2 ring-risk-soft scale-[1.03]'
                         : 'bg-white/90 text-ink'
@@ -102,7 +102,7 @@ export const RealityCheckSection: React.FC<RealityCheckSectionProps> = ({ lang }
                   </div>
 
                   <div
-                    className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full backdrop-blur-md text-xs font-bold transition-all duration-200 ${
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full backdrop-blur-md text-xs font-semibold transition-colors duration-200 ${
                       mode === 'protected'
                         ? 'bg-verified text-white ring-2 ring-mint scale-[1.03]'
                         : 'bg-white/90 text-navy'
@@ -117,7 +117,7 @@ export const RealityCheckSection: React.FC<RealityCheckSectionProps> = ({ lang }
               {/* Mobile & Tablet (<1280px) Clean Stacked Status Strips Below the Image (Zero Overlap) */}
               <div className="xl:hidden p-3.5 sm:p-4 bg-fog border-t border-hair space-y-2">
                 <div
-                  className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold border transition-colors ${
+                  className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold border transition-colors ${
                     mode === 'protected'
                       ? 'bg-verified-tint border-verified/40 text-navy'
                       : 'bg-white border-hair text-ink'
@@ -127,7 +127,7 @@ export const RealityCheckSection: React.FC<RealityCheckSectionProps> = ({ lang }
                   <span>{copy.imgBadgeGood}</span>
                 </div>
                 <div
-                  className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold border transition-colors ${
+                  className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold border transition-colors ${
                     mode === 'alone'
                       ? 'bg-risk-tint border-risk-line text-navy'
                       : 'bg-white border-hair text-meta'
@@ -149,17 +149,17 @@ export const RealityCheckSection: React.FC<RealityCheckSectionProps> = ({ lang }
               >
                 {/* Risk Half */}
                 <div
-                  className={`p-5 sm:p-6 transition-all duration-200 border-b md:border-b-0 md:border-e ${
+                  className={`p-5 sm:p-6 transition-[background-color,border-color,opacity] duration-200 border-b md:border-b-0 md:border-e ${
                     mode === 'alone'
                       ? 'bg-risk-tint border-risk-line opacity-100'
                       : 'bg-fog/60 border-hair opacity-80'
                   }`}
                 >
-                  <div className="flex items-center gap-2 text-xs font-bold text-risk mb-2">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-risk mb-2">
                     <XCircle className="w-4 h-4 shrink-0" />
                     <span>{copy.riskLabel}</span>
                   </div>
-                  <h3 className="text-base sm:text-[17px] font-extrabold text-navy mb-1.5">
+                  <h3 className="text-base sm:text-[17px] font-semibold text-navy mb-1.5">
                     {card.riskTitle}
                   </h3>
                   <p className="text-base sm:text-sm text-ink leading-relaxed">{card.riskDesc}</p>
@@ -167,17 +167,17 @@ export const RealityCheckSection: React.FC<RealityCheckSectionProps> = ({ lang }
 
                 {/* Protection Half */}
                 <div
-                  className={`p-5 sm:p-6 transition-all duration-200 ${
+                  className={`p-5 sm:p-6 transition-[background-color,border-color,opacity] duration-200 ${
                     mode === 'protected'
                       ? 'bg-verified-tint/55 opacity-100'
                       : 'bg-white opacity-80'
                   }`}
                 >
-                  <div className="flex items-center gap-2 text-xs font-bold text-verified-deep mb-2">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-verified-deep mb-2">
                     <ShieldCheck className="w-4 h-4 shrink-0" />
                     <span>{copy.protectLabel}</span>
                   </div>
-                  <h3 className="text-base sm:text-[17px] font-extrabold text-navy mb-1.5">
+                  <h3 className="text-base sm:text-[17px] font-semibold text-navy mb-1.5">
                     {card.protectTitle}
                   </h3>
                   <p className="text-base sm:text-sm text-ink leading-relaxed">{card.protectDesc}</p>

@@ -70,7 +70,7 @@ export const PortsEngineSection: React.FC<PortsEngineSectionProps> = ({ lang, on
                 />
                 {/* Desktop Overlay Pill */}
                 <div className="hidden xl:flex absolute inset-x-4 bottom-4 rounded-2xl bg-navy/92 backdrop-blur-md text-white px-4 py-3 items-center justify-between gap-3">
-                  <span className="text-xs font-bold text-mint">{market.label[lang]}</span>
+                  <span className="text-xs font-semibold text-mint">{market.label[lang]}</span>
                   <span className="font-latin text-xs font-semibold text-white" dir="ltr">
                     FCL · LCL · AIR · DDP
                   </span>
@@ -79,7 +79,7 @@ export const PortsEngineSection: React.FC<PortsEngineSectionProps> = ({ lang, on
 
               {/* Mobile & Tablet Bottom Bar */}
               <div className="xl:hidden px-4 py-3 bg-navy text-white flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-bold text-mint">{market.label[lang]}</span>
+                <span className="text-xs font-semibold text-mint">{market.label[lang]}</span>
                 <span className="font-latin text-xs font-semibold text-white" dir="ltr">
                   FCL · LCL · AIR · DDP
                 </span>
@@ -108,7 +108,7 @@ export const PortsEngineSection: React.FC<PortsEngineSectionProps> = ({ lang, on
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveId(m.id)}
-                    className={`px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-150 cursor-pointer border ${
+                    className={`px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-colors duration-150 cursor-pointer border ${
                       active
                         ? 'bg-navy text-white border-navy shadow-sm'
                         : 'bg-white text-navy border-edge hover:border-navy'
@@ -127,17 +127,17 @@ export const PortsEngineSection: React.FC<PortsEngineSectionProps> = ({ lang, on
                 return (
                   <div
                     key={`${market.id}-${idx}`}
-                    className="rounded-2xl bg-white border border-hair p-4 sm:p-5 space-y-2 transition-all duration-200 hover:border-navy/40"
+                    className="rounded-2xl bg-white border border-hair p-4 sm:p-5 space-y-2 transition-colors duration-200 hover:border-navy/40"
                   >
                     <div className="flex items-center gap-2.5">
                       <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-accent-tint text-accent flex items-center justify-center shrink-0">
                         <Icon className="w-4 h-4" />
                       </div>
-                      <h3 className="text-xs sm:text-[13px] font-extrabold text-meta">
+                      <h3 className="text-xs sm:text-[13px] font-semibold text-meta">
                         {box.label}
                       </h3>
                     </div>
-                    <p className="text-base sm:text-sm font-bold text-navy leading-relaxed">{box.value}</p>
+                    <p className="text-base sm:text-sm font-semibold text-navy leading-relaxed">{box.value}</p>
                   </div>
                 );
               })}
@@ -151,7 +151,7 @@ export const PortsEngineSection: React.FC<PortsEngineSectionProps> = ({ lang, on
                     e.preventDefault();
                     onNavigate(`/markets/${marketSlug}`);
                   }}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-xs sm:text-sm font-bold transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-xs sm:text-sm font-semibold transition-colors"
                 >
                   <span>
                     {lang === 'ar'
@@ -170,7 +170,7 @@ export const PortsEngineSection: React.FC<PortsEngineSectionProps> = ({ lang, on
                     e.preventDefault();
                     onNavigate('/tools/import-readiness-calculator');
                   }}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-xs sm:text-sm font-bold transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-xs sm:text-sm font-semibold transition-colors"
                 >
                   <Calculator className="w-4 h-4 text-accent shrink-0" />
                   <span>

@@ -72,11 +72,11 @@ export const ConfidentialityVaultSection: React.FC<ConfidentialityVaultSectionPr
             {/* Animated Redaction Widget */}
             <div className="rounded-[24px] xl:rounded-[28px] bg-white/[0.06] backdrop-blur-md border border-white/12 p-4 sm:p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
-                <span className="text-xs font-bold text-mint">{copy.redactHeader}</span>
+                <span className="text-xs font-semibold text-mint">{copy.redactHeader}</span>
                 <button
                   type="button"
                   onClick={() => setSealed((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/16 text-xs font-bold text-white transition-colors cursor-pointer shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/16 text-xs font-semibold text-white transition-colors cursor-pointer shrink-0"
                 >
                   <EyeOff className="w-3.5 h-3.5 text-mint" />
                   <span>{copy.redactActive}</span>
@@ -89,7 +89,7 @@ export const ConfidentialityVaultSection: React.FC<ConfidentialityVaultSectionPr
                     key={idx}
                     className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 rounded-2xl bg-midnight/65 border border-white/8 px-3.5 sm:px-4 py-3 sm:py-3.5 min-w-0"
                   >
-                    <span className="text-xs sm:text-[13px] font-bold text-white/80 leading-snug">
+                    <span className="text-xs sm:text-[13px] font-semibold text-white/80 leading-snug">
                       {row.label}
                     </span>
 
@@ -97,7 +97,7 @@ export const ConfidentialityVaultSection: React.FC<ConfidentialityVaultSectionPr
                       <span className="text-xs font-semibold text-white/70 select-none truncate">
                         {row.hiddenText}
                       </span>
-                      {/* Animated Redaction Sweep: solid mint so the midnight glyphs keep contrast (overrides the .redaction-bar gradient) */}
+                      {/* Animated Redaction Sweep: solid mint so the midnight glyphs keep contrast */}
                       <div
                         className="redaction-bar absolute inset-0 rounded-lg flex items-center justify-between px-2.5"
                         style={{
@@ -106,7 +106,7 @@ export const ConfidentialityVaultSection: React.FC<ConfidentialityVaultSectionPr
                           transitionDelay: `${idx * 140}ms`,
                         }}
                       >
-                        <span className="font-latin text-xs font-bold text-midnight tracking-widest truncate">
+                        <span className="font-latin text-xs font-semibold text-midnight tracking-widest truncate">
                           ████████████
                         </span>
                         <Lock className="w-3.5 h-3.5 text-midnight shrink-0" />
@@ -147,7 +147,7 @@ export const ConfidentialityVaultSection: React.FC<ConfidentialityVaultSectionPr
                 <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-mint/15 text-mint flex items-center justify-center">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="text-base sm:text-lg font-extrabold text-white">{pillar.title}</h3>
+                <h3 className="text-base sm:text-lg font-semibold text-white">{pillar.title}</h3>
                 <p className="text-base sm:text-sm text-white/80 leading-relaxed">{pillar.desc}</p>
               </div>
             );

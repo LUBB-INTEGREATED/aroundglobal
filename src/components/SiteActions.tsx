@@ -17,7 +17,7 @@ export function SiteActions({ basePath, lang }: { basePath: string; lang: 'ar' |
         target="_blank"
         rel="noopener noreferrer"
         data-wa-location="floating"
-        className="hidden lg:inline-flex fixed bottom-6 end-6 z-40 items-center gap-2.5 ps-4 pe-5 py-3.5 rounded-full bg-navy hover:bg-navy-deep text-white text-sm font-extrabold pill-shadow transition-colors"
+        className="hidden lg:inline-flex fixed bottom-6 end-6 z-40 items-center gap-2.5 ps-4 pe-5 py-3.5 rounded-full bg-navy hover:bg-navy-deep text-white text-sm font-semibold pill-shadow transition-colors"
       >
         <MessageCircle className="w-5 h-5 shrink-0 text-whatsapp" />
         <span>{wa.label}</span>
@@ -33,7 +33,7 @@ export function SiteActions({ basePath, lang }: { basePath: string; lang: 'ar' |
             href={wa.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-12 inline-flex items-center justify-center gap-2 rounded-full bg-navy active:bg-navy-deep text-white text-base font-extrabold"
+            className="min-h-12 inline-flex items-center justify-center gap-2 rounded-full bg-navy active:bg-navy-deep text-white text-base font-semibold"
           >
             <MessageCircle className="w-5 h-5 shrink-0 text-whatsapp" />
             <span>{isAr ? 'واتساب' : 'WhatsApp'}</span>
@@ -41,7 +41,7 @@ export function SiteActions({ basePath, lang }: { basePath: string; lang: 'ar' |
           <button
             type="button"
             onClick={openQuoteForm}
-            className="min-h-12 inline-flex items-center justify-center gap-2 rounded-full bg-white border border-edge active:bg-fog text-navy text-base font-extrabold cursor-pointer"
+            className="min-h-12 inline-flex items-center justify-center gap-2 rounded-full bg-white border border-edge active:bg-fog text-navy text-base font-semibold cursor-pointer"
           >
             <FileText className="w-5 h-5 shrink-0" />
             <span>{isAr ? 'اطلب عرض سعر' : 'Get a quote'}</span>

@@ -77,7 +77,7 @@ function SupplierLink({
 
 function VerifiedBadge({ lang, on }: { lang: Lang; on?: string | null }) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-verified-tint px-2.5 py-1 text-xs font-bold text-verified-deep">
+    <span className="inline-flex items-center gap-1 rounded-full bg-verified-tint px-2.5 py-1 text-xs font-semibold text-verified-deep">
       <BadgeCheck className="h-3.5 w-3.5" aria-hidden />
       {lang === 'ar' ? 'زاره فريقنا' : 'Visited by our team'}
       {on ? <span className="font-semibold">· {on}</span> : null}
@@ -108,7 +108,7 @@ function SupplierCardView({ s, lang, onNavigate }: { s: SupplierCard; lang: Lang
           )}
         </div>
         <div className="min-w-0 flex-1">
-          <h2 className={`text-base font-extrabold leading-snug ${NAVY}`}>
+          <h2 className={`text-base font-semibold leading-snug ${NAVY}`}>
             <SupplierLink slug={s.slug} lang={lang} onNavigate={onNavigate} className="hover:underline">
               {supplierName(s, lang)}
             </SupplierLink>
@@ -127,10 +127,10 @@ function SupplierCardView({ s, lang, onNavigate }: { s: SupplierCard; lang: Lang
       <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
         {s.verified ? <VerifiedBadge lang={lang} /> : null}
         {s.category ? (
-          <span className="rounded-full bg-fog px-2.5 py-1 text-xs font-bold text-ink">{s.category[lang]}</span>
+          <span className="rounded-full bg-fog px-2.5 py-1 text-xs font-semibold text-ink">{s.category[lang]}</span>
         ) : null}
         {s.cantonBooth ? (
-          <span className="rounded-full bg-fog px-2.5 py-1 text-xs font-bold text-ink">
+          <span className="rounded-full bg-fog px-2.5 py-1 text-xs font-semibold text-ink">
             {lang === 'ar' ? 'جناح ' : 'Booth '}
             <bdi dir="ltr">{s.cantonBooth}</bdi>
           </span>
@@ -151,7 +151,7 @@ function FindForMeCard({ lang, query }: { lang: Lang; query?: string }) {
   return (
     <div className="flex flex-col gap-4 rounded-2xl bg-navy p-6 text-white sm:flex-row sm:items-center sm:justify-between">
       <div className="space-y-1">
-        <p className="text-lg font-extrabold">{isAr ? 'لم تجد المورد المناسب؟' : "Can't find the right supplier?"}</p>
+        <p className="text-lg font-semibold">{isAr ? 'لم تجد المورد المناسب؟' : "Can't find the right supplier?"}</p>
         <p className="text-base text-white/80">
           {isAr
             ? 'أرسل لنا المنتج والكمية، وفريقنا في جوانزو يبحث ويتحقق لك.'
@@ -163,7 +163,7 @@ function FindForMeCard({ lang, query }: { lang: Lang; query?: string }) {
         target="_blank"
         rel="noopener noreferrer"
         data-wa-location="page"
-        className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-2xl bg-action px-5 font-bold text-on-action transition-colors hover:bg-action-hover"
+        className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-2xl bg-action px-5 font-semibold text-on-action transition-colors hover:bg-action-hover"
       >
         <MessageCircle className="h-5 w-5" aria-hidden />
         {isAr ? 'اطلب من فريقنا' : 'Ask our team'}
@@ -284,7 +284,7 @@ export function SupplierDirectoryPage({
                 className="min-h-14 w-full rounded-2xl border border-edge bg-white pe-4 ps-12 text-base text-navy placeholder:text-meta focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15"
               />
             </label>
-            <button type="submit" className="min-h-14 shrink-0 rounded-2xl bg-navy px-6 text-base font-bold text-white transition-colors hover:bg-navy-deep">
+            <button type="submit" className="min-h-14 shrink-0 rounded-2xl bg-navy px-6 text-base font-semibold text-white transition-colors hover:bg-navy-deep">
               {isAr ? 'بحث' : 'Search'}
             </button>
           </form>
@@ -295,7 +295,7 @@ export function SupplierDirectoryPage({
           aria-expanded={showFilters}
           aria-controls="supplier-filters"
           onClick={() => setShowFilters((v) => !v)}
-          className="inline-flex min-h-12 items-center gap-2 rounded-2xl border border-edge bg-white px-4 text-base font-bold text-navy lg:hidden"
+          className="inline-flex min-h-12 items-center gap-2 rounded-2xl border border-edge bg-white px-4 text-base font-semibold text-navy lg:hidden"
         >
           <SlidersHorizontal className="h-5 w-5" aria-hidden />
           {isAr ? 'الفلاتر' : 'Filters'}
@@ -310,7 +310,7 @@ export function SupplierDirectoryPage({
           className={`${showFilters ? 'grid' : 'hidden'} grid-cols-2 gap-3 lg:grid lg:grid-cols-5`}
         >
           <label className="col-span-2 space-y-1 lg:col-span-1">
-            <span className="text-sm font-bold text-ink">{isAr ? 'القطاع' : 'Category'}</span>
+            <span className="text-sm font-semibold text-ink">{isAr ? 'القطاع' : 'Category'}</span>
             <select className={selectCls} value={filters.category || ''} onChange={(e) => apply({ category: e.target.value || undefined })}>
               <option value="">{isAr ? 'كل القطاعات' : 'All categories'}</option>
               {result?.facets.categories.map((c) => (
@@ -321,7 +321,7 @@ export function SupplierDirectoryPage({
             </select>
           </label>
           <label className="col-span-2 space-y-1 sm:col-span-1">
-            <span className="text-sm font-bold text-ink">{isAr ? 'المدينة' : 'City'}</span>
+            <span className="text-sm font-semibold text-ink">{isAr ? 'المدينة' : 'City'}</span>
             <select className={selectCls} value={filters.city || ''} onChange={(e) => apply({ city: e.target.value || undefined })}>
               <option value="">{isAr ? 'كل المدن' : 'All cities'}</option>
               {result?.facets.cities.map((c) => (
@@ -332,7 +332,7 @@ export function SupplierDirectoryPage({
             </select>
           </label>
           <label className="space-y-1">
-            <span className="text-sm font-bold text-ink">{isAr ? 'نوع الشركة' : 'Company type'}</span>
+            <span className="text-sm font-semibold text-ink">{isAr ? 'نوع الشركة' : 'Company type'}</span>
             <select
               className={selectCls}
               value={filters.type || ''}
@@ -347,7 +347,7 @@ export function SupplierDirectoryPage({
             </select>
           </label>
           <label className="space-y-1">
-            <span className="text-sm font-bold text-ink">{isAr ? 'حجم الشركة' : 'Company size'}</span>
+            <span className="text-sm font-semibold text-ink">{isAr ? 'حجم الشركة' : 'Company size'}</span>
             <select
               className={selectCls}
               value={filters.size || ''}
@@ -368,13 +368,13 @@ export function SupplierDirectoryPage({
               checked={Boolean(filters.verified)}
               onChange={(e) => apply({ verified: e.target.checked || undefined })}
             />
-            <span className="text-base font-bold text-navy">{isAr ? 'زارهم فريقنا فقط' : 'Visited by our team only'}</span>
+            <span className="text-base font-semibold text-navy">{isAr ? 'زارهم فريقنا فقط' : 'Visited by our team only'}</span>
           </label>
         </section>
 
         <div id="results" className="scroll-mt-28 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3" aria-live="polite">
-            <p className={`text-base font-extrabold ${NAVY}`}>
+            <p className={`text-base font-semibold ${NAVY}`}>
               {state === 'loading'
                 ? isAr
                   ? 'جارٍ البحث…'
@@ -393,7 +393,7 @@ export function SupplierDirectoryPage({
                   setFilters({ page: 1 });
                   window.history.pushState({}, '', window.location.pathname);
                 }}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-bold text-navy hover:bg-hair"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-navy hover:bg-hair"
               >
                 <X className="h-4 w-4" aria-hidden />
                 {isAr ? 'مسح الفلاتر' : 'Clear filters'}
@@ -404,7 +404,7 @@ export function SupplierDirectoryPage({
           {state === 'unavailable' ? (
             <div className="rounded-2xl border border-hair bg-white p-8 text-center">
               <Store className="mx-auto h-8 w-8 text-meta" aria-hidden />
-              <p className={`mt-3 text-lg font-extrabold ${NAVY}`}>{isAr ? 'الدليل قيد التجهيز' : 'The directory is being prepared'}</p>
+              <p className={`mt-3 text-lg font-semibold ${NAVY}`}>{isAr ? 'الدليل قيد التجهيز' : 'The directory is being prepared'}</p>
               <p className="mt-1 text-base text-ink">
                 {isAr ? 'إلى أن يكتمل، فريقنا يبحث لك عن المورد مباشرة.' : 'Until it is ready, our team can find the supplier for you directly.'}
               </p>
@@ -416,7 +416,7 @@ export function SupplierDirectoryPage({
           ) : result && result.items.length === 0 && state === 'idle' ? (
             <div className="rounded-2xl border border-hair bg-white p-8 text-center">
               <SearchX className="mx-auto h-8 w-8 text-meta" aria-hidden />
-              <p className={`mt-3 text-lg font-extrabold ${NAVY}`}>{isAr ? 'لا توجد نتائج مطابقة' : 'No matching suppliers'}</p>
+              <p className={`mt-3 text-lg font-semibold ${NAVY}`}>{isAr ? 'لا توجد نتائج مطابقة' : 'No matching suppliers'}</p>
               <p className="mt-1 text-base text-ink">
                 {isAr ? 'جرّب كلمة أخرى أو امسح بعض الفلاتر.' : 'Try another word or clear some filters.'}
               </p>
@@ -437,7 +437,7 @@ export function SupplierDirectoryPage({
                 label={isAr ? 'السابق' : 'Previous'}
                 icon={isAr ? <ChevronRight className="h-5 w-5" /> : <ChevronLeft className="h-5 w-5" />}
               />
-              <span className="text-base font-bold text-ink">
+              <span className="text-base font-semibold text-ink">
                 {isAr
                   ? `صفحة ${nf.format(result.page)} من ${nf.format(totalPages)}`
                   : `Page ${nf.format(result.page)} of ${nf.format(totalPages)}`}
@@ -477,7 +477,7 @@ function PageButton({
       type="button"
       disabled={disabled}
       onClick={onClick}
-      className="inline-flex min-h-12 items-center gap-1 rounded-2xl border border-edge bg-white px-4 text-base font-bold text-navy disabled:opacity-40"
+      className="inline-flex min-h-12 items-center gap-1 rounded-2xl border border-edge bg-white px-4 text-base font-semibold text-navy disabled:opacity-40"
     >
       {iconAfter ? null : icon}
       {label}
@@ -532,7 +532,7 @@ export function SupplierProfilePage({
           {supplier === null || failed ? (
             <div className="rounded-2xl border border-hair bg-white p-8 text-center">
               <SearchX className="mx-auto h-8 w-8 text-meta" aria-hidden />
-              <h1 className={`mt-3 text-xl font-extrabold ${NAVY}`}>
+              <h1 className={`mt-3 text-xl font-bold ${NAVY}`}>
                 {failed
                   ? isAr
                     ? 'تعذّر تحميل بيانات المورد'
@@ -547,7 +547,7 @@ export function SupplierProfilePage({
                   e.preventDefault();
                   onNavigate('/suppliers');
                 }}
-                className="mt-4 inline-flex min-h-12 items-center rounded-2xl border border-edge bg-white px-5 font-bold text-navy transition-colors hover:border-navy hover:bg-fog"
+                className="mt-4 inline-flex min-h-12 items-center rounded-2xl border border-edge bg-white px-5 font-semibold text-navy transition-colors hover:border-navy hover:bg-fog"
               >
                 {isAr ? 'العودة إلى الدليل' : 'Back to the directory'}
               </a>
@@ -613,32 +613,32 @@ export function SupplierProfilePage({
               .filter(([, , v]) => v !== null && v !== undefined && v !== '')
               .map(([label, icon, value]) => (
                 <div key={label} className="flex items-center justify-between gap-4 bg-white px-5 py-4">
-                  <dt className="flex items-center gap-2 text-sm font-bold text-meta">
+                  <dt className="flex items-center gap-2 text-sm font-semibold text-meta">
                     {icon}
                     {label}
                   </dt>
-                  <dd className={`text-base font-bold ${NAVY}`}>{value}</dd>
+                  <dd className={`text-base font-semibold ${NAVY}`}>{value}</dd>
                 </div>
               ))}
           </dl>
 
           {products ? (
             <section className="space-y-2 rounded-2xl border border-hair bg-white p-6">
-              <h2 className={`text-lg font-extrabold ${NAVY}`}>{isAr ? 'المنتجات الرئيسية' : 'Main products'}</h2>
+              <h2 className={`text-lg font-semibold ${NAVY}`}>{isAr ? 'المنتجات الرئيسية' : 'Main products'}</h2>
               <p className="text-base leading-relaxed text-ink">{products}</p>
             </section>
           ) : null}
 
           {about ? (
             <section className="space-y-2 rounded-2xl border border-hair bg-white p-6">
-              <h2 className={`text-lg font-extrabold ${NAVY}`}>{isAr ? 'عن الشركة' : 'About the company'}</h2>
+              <h2 className={`text-lg font-semibold ${NAVY}`}>{isAr ? 'عن الشركة' : 'About the company'}</h2>
               <p className="whitespace-pre-line text-base leading-relaxed text-ink">{about}</p>
             </section>
           ) : null}
 
           {s.photos.length > 0 ? (
             <section className="space-y-3">
-              <h2 className={`text-lg font-extrabold ${NAVY}`}>{isAr ? 'صور' : 'Photos'}</h2>
+              <h2 className={`text-lg font-semibold ${NAVY}`}>{isAr ? 'صور' : 'Photos'}</h2>
               <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {s.photos.map((src) => (
                   <li key={src} className="aspect-[4/3] overflow-hidden rounded-xl bg-white">
@@ -662,7 +662,7 @@ export function SupplierProfilePage({
 
         <aside className="space-y-4 lg:col-span-4 lg:pt-12">
           <div className="space-y-3 rounded-2xl border border-hair bg-white p-6 lg:sticky lg:top-28">
-            <p className={`text-lg font-extrabold ${NAVY}`}>{isAr ? 'اطلب عبر فريقنا في جوانزو' : 'Order through our Guangzhou team'}</p>
+            <p className={`text-lg font-semibold ${NAVY}`}>{isAr ? 'اطلب عبر فريقنا في جوانزو' : 'Order through our Guangzhou team'}</p>
             <p className="text-base leading-relaxed text-ink">
               {isAr
                 ? 'نتواصل مع المورد بالصينية، نفاوض على السعر، ونفحص البضاعة قبل الشحن.'
@@ -673,7 +673,7 @@ export function SupplierProfilePage({
               target="_blank"
               rel="noopener noreferrer"
               data-wa-location="page"
-              className="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-action px-4 font-bold text-on-action transition-colors hover:bg-action-hover"
+              className="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-action px-4 font-semibold text-on-action transition-colors hover:bg-action-hover"
             >
               <MessageCircle className="h-5 w-5" aria-hidden />
               {isAr ? 'اطلب عرض سعر من هذا المورد' : 'Request a quote from this supplier'}
@@ -683,7 +683,7 @@ export function SupplierProfilePage({
               target="_blank"
               rel="noopener noreferrer"
               data-wa-location="page"
-              className="flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-navy px-4 font-bold text-navy transition-colors hover:bg-fog"
+              className="flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-navy px-4 font-semibold text-navy transition-colors hover:bg-fog"
             >
               <ShieldCheck className="h-5 w-5" aria-hidden />
               {isAr ? 'اطلب فحصاً ميدانياً للمورد' : 'Request a site check'}
@@ -693,7 +693,7 @@ export function SupplierProfilePage({
 
         {s.related.length > 0 ? (
           <section className="space-y-4 lg:col-span-12">
-            <h2 className={`text-xl font-extrabold ${NAVY}`}>
+            <h2 className={`text-xl font-bold ${NAVY}`}>
               {isAr ? `موردون آخرون${s.category ? ` في ${s.category.ar}` : ''}` : `Other suppliers${s.category ? ` in ${s.category.en}` : ''}`}
             </h2>
             <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">

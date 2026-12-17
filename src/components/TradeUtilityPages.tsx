@@ -85,7 +85,7 @@ export const IndustrialHubsPage: React.FC<TradeUtilityProps> = ({ lang, onNaviga
                 </span>
               </div>
 
-              <h1 className="text-[30px] sm:text-4xl xl:text-[44px] font-black text-navy leading-[1.16] text-balance">
+              <h1 className="text-[30px] sm:text-4xl xl:text-[44px] font-bold text-navy leading-[1.16] text-balance">
                 {isRtl ? (
                   <>
                     خريطة المدن الصناعية الصينية{' '}
@@ -135,7 +135,7 @@ export const IndustrialHubsPage: React.FC<TradeUtilityProps> = ({ lang, onNaviga
                   key={hub.id}
                   type="button"
                   onClick={() => setActiveHubId(hub.id)}
-                  className={`min-h-[44px] px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold transition-all cursor-pointer border ${
+                  className={`min-h-[44px] px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer border ${
                     active
                       ? 'bg-navy text-white border-navy shadow-sm'
                       : 'bg-white text-navy border-edge hover:border-navy'
@@ -152,14 +152,14 @@ export const IndustrialHubsPage: React.FC<TradeUtilityProps> = ({ lang, onNaviga
             <div className="xl:col-span-7 p-6 sm:p-8 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-hair">
                 <div>
-                  <p className="text-xs font-extrabold text-accent">
+                  <p className="text-xs font-semibold text-accent">
                     {activeHub.province[lang]} · <span dir="ltr">{activeHub.chineseName}</span>
                   </p>
-                  <h2 className="text-2xl sm:text-3xl font-black text-navy mt-1">
+                  <h2 className="text-2xl sm:text-3xl font-bold text-navy mt-1">
                     {activeHub.city[lang]}
                   </h2>
                 </div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-navy bg-accent-tint px-3.5 py-1.5 rounded-full">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy bg-accent-tint px-3.5 py-1.5 rounded-full">
                   <MapPin className="w-3.5 h-3.5 text-accent" />
                   <span>{activeHub.distanceFromGz[lang]}</span>
                 </span>
@@ -171,7 +171,7 @@ export const IndustrialHubsPage: React.FC<TradeUtilityProps> = ({ lang, onNaviga
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="rounded-2xl bg-fog border border-hair p-4 space-y-2.5">
-                  <p className="text-xs font-extrabold text-navy">
+                  <p className="text-xs font-semibold text-navy">
                     {isRtl ? 'أبرز الأسواق والمناطق الصناعية' : 'Key Wholesale Markets & Zones'}
                   </p>
                   <ul className="space-y-2">
@@ -185,7 +185,7 @@ export const IndustrialHubsPage: React.FC<TradeUtilityProps> = ({ lang, onNaviga
                 </div>
 
                 <div className="rounded-2xl bg-fog border border-hair p-4 space-y-2.5">
-                  <p className="text-xs font-extrabold text-navy">
+                  <p className="text-xs font-semibold text-navy">
                     {isRtl ? 'أهم خطوط المنتجات المتخصصة' : 'Flagship Product Families'}
                   </p>
                   <ul className="space-y-2">
@@ -204,17 +204,17 @@ export const IndustrialHubsPage: React.FC<TradeUtilityProps> = ({ lang, onNaviga
             <div className="xl:col-span-5 bg-navy text-white p-6 sm:p-8 flex flex-col justify-between gap-6">
               <div className="space-y-5">
                 <div className="space-y-1.5">
-                  <p className="text-xs font-bold text-mint">
+                  <p className="text-xs font-semibold text-mint">
                     {isRtl ? 'أقرب ميناء بحري للتصدير' : 'Primary Export Seaport'}
                   </p>
-                  <p className="text-base font-black flex items-center gap-2">
+                  <p className="text-base font-semibold flex items-center gap-2">
                     <Anchor className="w-4 h-4 text-mint shrink-0" />
                     <span>{activeHub.nearestPort[lang]}</span>
                   </p>
                 </div>
 
                 <div className="space-y-1.5 pt-4 border-t border-white/12">
-                  <p className="text-xs font-bold text-mint">
+                  <p className="text-xs font-semibold text-mint">
                     {isRtl ? 'لمن تناسب هذه المدينة؟' : 'Best Suited For'}
                   </p>
                   <p className="text-base sm:text-sm text-white/80 leading-relaxed">
@@ -223,10 +223,10 @@ export const IndustrialHubsPage: React.FC<TradeUtilityProps> = ({ lang, onNaviga
                 </div>
 
                 <div className="space-y-2 pt-4 border-t border-white/12">
-                  <p className="text-xs font-bold text-mint">
+                  <p className="text-xs font-semibold text-mint">
                     {isRtl ? 'الشهادات والمعايير الشائعة هنا' : 'Typical Compliance Standards'}
                   </p>
-                  <p className="font-latin text-xs font-bold text-white" dir="ltr">
+                  <p className="font-latin text-xs font-semibold text-white" dir="ltr">
                     {activeHub.complianceFocus.join(' · ')}
                   </p>
                 </div>
@@ -237,7 +237,7 @@ export const IndustrialHubsPage: React.FC<TradeUtilityProps> = ({ lang, onNaviga
                   href={hubWaHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-extrabold transition-colors text-center"
+                  className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-semibold transition-colors text-center"
                 >
                   <MessageCircle className="w-4 h-4 shrink-0" />
                   <span>
@@ -246,7 +246,7 @@ export const IndustrialHubsPage: React.FC<TradeUtilityProps> = ({ lang, onNaviga
                       : `Source Factories in ${activeHub.city.en.split(' ')[0]}`}
                   </span>
                 </a>
-                <p className="text-center text-[11px] text-white/70">
+                <p className="text-center text-xs text-white/70">
                   {isRtl
                     ? 'زيارة ميدانية وتدقيق USCC وتجميع في مستودع جوانزو'
                     : 'On-site USCC audit & consolidation at our Guangzhou hub'}
@@ -259,10 +259,10 @@ export const IndustrialHubsPage: React.FC<TradeUtilityProps> = ({ lang, onNaviga
         {/* 6 Sourcing Sector Families */}
         <section className="space-y-6 pt-4">
           <div className="space-y-2 max-w-[760px]">
-            <p className="text-xs font-extrabold text-accent">
+            <p className="text-xs font-semibold text-accent">
               {isRtl ? 'القطاعات الاستراتيجية التي نورّدها للخليج والمنطقة' : 'Core Sourcing Verticals'}
             </p>
-            <h2 className="text-2xl sm:text-3xl font-black text-navy">
+            <h2 className="text-2xl sm:text-3xl font-bold text-navy">
               {isRtl
                 ? '6 قطاعات تصنيع رئيسية نربطك بمصانعها المباشرة'
                 : '6 High-Demand Manufacturing Sectors We Audit & Ship'}
@@ -277,8 +277,8 @@ export const IndustrialHubsPage: React.FC<TradeUtilityProps> = ({ lang, onNaviga
               >
                 <div className="space-y-3.5">
                   <div className="space-y-1">
-                    <p className="text-xs font-extrabold text-accent">{sec.hubs[lang]}</p>
-                    <h3 className="text-lg font-black text-navy leading-snug">
+                    <p className="text-xs font-semibold text-accent">{sec.hubs[lang]}</p>
+                    <h3 className="text-lg font-semibold text-navy leading-snug">
                       {sec.title[lang]}
                     </h3>
                   </div>
@@ -292,7 +292,7 @@ export const IndustrialHubsPage: React.FC<TradeUtilityProps> = ({ lang, onNaviga
                     ))}
                   </ul>
 
-                  <p className="text-[11px] font-bold text-meta font-latin pt-1" dir="ltr">
+                  <p className="text-xs font-semibold text-meta font-latin pt-1" dir="ltr">
                     {sec.standards.join(' · ')}
                   </p>
                 </div>
@@ -307,7 +307,7 @@ export const IndustrialHubsPage: React.FC<TradeUtilityProps> = ({ lang, onNaviga
                     e.preventDefault();
                     onNavigate(`/services/${sec.serviceSlug}`);
                   }}
-                  className="inline-flex items-center justify-between gap-2 px-4 py-2.5 rounded-full bg-fog hover:bg-navy text-navy hover:text-white text-xs font-extrabold transition-colors"
+                  className="inline-flex items-center justify-between gap-2 px-4 py-2.5 rounded-full bg-fog hover:bg-navy text-navy hover:text-white text-xs font-semibold transition-colors"
                 >
                   <span>{isRtl ? 'استكشف الخدمة المطابقة' : 'Explore Matching Service'}</span>
                   <ForwardIcon className="w-4 h-4 shrink-0" />
@@ -553,7 +553,7 @@ export const ShippingCbmPage: React.FC<TradeUtilityProps> = ({ lang, onNavigate 
                 </span>
               </div>
 
-              <h1 className="text-[30px] sm:text-4xl xl:text-[44px] font-black text-navy leading-[1.16] text-balance">
+              <h1 className="text-[30px] sm:text-4xl xl:text-[44px] font-bold text-navy leading-[1.16] text-balance">
                 {isRtl ? (
                   <>
                     حاسبة الحجم <span className="font-latin text-accent">CBM</span>{' '}
@@ -599,7 +599,7 @@ export const ShippingCbmPage: React.FC<TradeUtilityProps> = ({ lang, onNavigate 
           <div className="xl:col-span-7 rounded-[28px] bg-white border border-hair card-shadow p-5 sm:p-6 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-lg sm:text-xl font-black text-navy">
+                <h2 className="text-lg sm:text-xl font-bold text-navy">
                   {isRtl ? 'أبعاد الكراتين والأصناف' : 'Carton Dimensions & Quantities'}
                 </h2>
                 <p className="text-xs text-meta">
@@ -611,7 +611,7 @@ export const ShippingCbmPage: React.FC<TradeUtilityProps> = ({ lang, onNavigate 
               <button
                 type="button"
                 onClick={addEmptyRow}
-                className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-xs font-extrabold transition-colors cursor-pointer"
+                className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-xs font-semibold transition-colors cursor-pointer"
               >
                 <Plus className="w-4 h-4 shrink-0" />
                 <span>{isRtl ? 'أضف سطراً جديداً' : 'Add Cargo Row'}</span>
@@ -620,7 +620,7 @@ export const ShippingCbmPage: React.FC<TradeUtilityProps> = ({ lang, onNavigate 
 
             {/* Quick Presets */}
             <div className="flex flex-wrap items-center gap-2 pb-3 border-b border-hair">
-              <span className="text-[11px] font-extrabold text-meta">
+              <span className="text-xs font-semibold text-meta">
                 {isRtl ? 'إضافة سريعة:' : 'Quick Add:'}
               </span>
               {PRESET_ROWS.map((p) => (
@@ -628,7 +628,7 @@ export const ShippingCbmPage: React.FC<TradeUtilityProps> = ({ lang, onNavigate 
                   key={p.id}
                   type="button"
                   onClick={() => addPresetRow(p)}
-                  className="px-3 py-1.5 rounded-full bg-fog hover:bg-hair hover:border-navy text-navy border border-hair text-xs font-bold transition-colors cursor-pointer"
+                  className="px-3 py-1.5 rounded-full bg-fog hover:bg-hair hover:border-navy text-navy border border-hair text-xs font-semibold transition-colors cursor-pointer"
                 >
                   {p[lang]}
                 </button>
@@ -656,9 +656,9 @@ export const ShippingCbmPage: React.FC<TradeUtilityProps> = ({ lang, onNavigate 
                         value={row.label}
                         onChange={(e) => updateRow(row.id, 'label', e.target.value)}
                         aria-label={isRtl ? `اسم الصنف ${index + 1}` : `SKU ${index + 1} label`}
-                        className="flex-1 min-w-0 bg-white rounded-xl px-3 py-2 text-xs sm:text-sm font-extrabold text-navy border border-hair focus:border-navy focus:ring-2 focus:ring-navy/15 focus:outline-none"
+                        className="flex-1 min-w-0 bg-white rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-navy border border-hair focus:border-navy focus:ring-2 focus:ring-navy/15 focus:outline-none"
                       />
-                      <span className="font-latin text-xs font-black text-accent bg-white px-3 py-2 rounded-xl border border-hair tabular-nums shrink-0">
+                      <span className="font-latin text-xs font-semibold text-accent bg-white px-3 py-2 rounded-xl border border-hair tabular-nums shrink-0">
                         {rowCbm.toFixed(2)} CBM
                       </span>
                       {rows.length > 1 && (
@@ -684,7 +684,7 @@ export const ShippingCbmPage: React.FC<TradeUtilityProps> = ({ lang, onNavigate 
                         ] as const
                       ).map((field) => (
                         <label key={field.key} className="space-y-1 block">
-                          <span className="text-[11px] font-bold text-meta block">
+                          <span className="text-xs font-semibold text-meta block">
                             {field[lang]}
                           </span>
                           <input
@@ -694,7 +694,7 @@ export const ShippingCbmPage: React.FC<TradeUtilityProps> = ({ lang, onNavigate 
                             onChange={(e) =>
                               updateRow(row.id, field.key, Math.max(0, Number(e.target.value)))
                             }
-                            className="w-full min-h-[40px] rounded-xl bg-white px-3 py-1.5 text-sm font-bold text-navy border border-hair focus:border-navy focus:ring-2 focus:ring-navy/15 focus:outline-none font-latin tabular-nums"
+                            className="w-full min-h-[40px] rounded-xl bg-white px-3 py-1.5 text-sm font-semibold text-navy border border-hair focus:border-navy focus:ring-2 focus:ring-navy/15 focus:outline-none font-latin tabular-nums"
                             dir="ltr"
                           />
                         </label>
@@ -709,43 +709,43 @@ export const ShippingCbmPage: React.FC<TradeUtilityProps> = ({ lang, onNavigate 
           {/* Right: Live Container Recommendation Dashboard */}
           <div className="xl:col-span-5 rounded-[28px] bg-navy text-white card-shadow p-5 sm:p-7 space-y-6">
             <div className="space-y-1 pb-4 border-b border-white/12">
-              <p className="text-xs font-bold text-mint">
+              <p className="text-xs font-semibold text-mint">
                 {isRtl ? 'النتيجة الفورية للشحنة والحاوية' : 'Live Volume & Container Load Analysis'}
               </p>
-              <h2 className="text-2xl font-black text-white">{recommendationLabel}</h2>
+              <h2 className="text-2xl font-bold text-white">{recommendationLabel}</h2>
             </div>
 
             {/* KPI Summary Tiles */}
             <div className="grid grid-cols-2 gap-3">
               <div className="rounded-2xl bg-white/[0.08] border border-white/12 p-4 space-y-1">
-                <p className="text-[11px] font-bold text-white/70">
+                <p className="text-xs font-semibold text-white/70">
                   {isRtl ? 'إجمالي الحجم (CBM)' : 'Total Volume (CBM)'}
                 </p>
-                <p className="font-latin text-2xl font-black text-mint tabular-nums" dir="ltr">
+                <p className="font-latin text-2xl font-bold text-mint tabular-nums" dir="ltr">
                   {metrics.totalCbm.toFixed(2)} m³
                 </p>
               </div>
               <div className="rounded-2xl bg-white/[0.08] border border-white/12 p-4 space-y-1">
-                <p className="text-[11px] font-bold text-white/70">
+                <p className="text-xs font-semibold text-white/70">
                   {isRtl ? 'الوزن القائم الإجمالي' : 'Total Gross Weight'}
                 </p>
-                <p className="font-latin text-2xl font-black text-white tabular-nums" dir="ltr">
+                <p className="font-latin text-2xl font-bold text-white tabular-nums" dir="ltr">
                   {Math.round(metrics.totalWeightKg).toLocaleString()} kg
                 </p>
               </div>
               <div className="rounded-2xl bg-white/[0.08] border border-white/12 p-4 space-y-1">
-                <p className="text-[11px] font-bold text-white/70">
+                <p className="text-xs font-semibold text-white/70">
                   {isRtl ? 'الوزن الحجمي الجوي (×167)' : 'Air Volumetric Weight'}
                 </p>
-                <p className="font-latin text-lg font-extrabold text-white tabular-nums" dir="ltr">
+                <p className="font-latin text-lg font-semibold text-white tabular-nums" dir="ltr">
                   {Math.round(metrics.airVolumetricKg).toLocaleString()} kg
                 </p>
               </div>
               <div className="rounded-2xl bg-white/[0.08] border border-white/12 p-4 space-y-1">
-                <p className="text-[11px] font-bold text-white/70">
+                <p className="text-xs font-semibold text-white/70">
                   {isRtl ? 'إجمالي الكراتين' : 'Total Cartons'}
                 </p>
-                <p className="font-latin text-lg font-extrabold text-white tabular-nums" dir="ltr">
+                <p className="font-latin text-lg font-semibold text-white tabular-nums" dir="ltr">
                   {metrics.totalCartons.toLocaleString()}
                 </p>
               </div>
@@ -753,7 +753,7 @@ export const ShippingCbmPage: React.FC<TradeUtilityProps> = ({ lang, onNavigate 
 
             {/* Visual Container Fill Gauge */}
             <div className="rounded-2xl bg-midnight/80 border border-white/12 p-4 space-y-2.5">
-              <div className="flex items-center justify-between text-xs font-bold">
+              <div className="flex items-center justify-between text-xs font-semibold">
                 <span className="text-white/80">
                   {isRtl ? 'نسبة امتلاء الحاوية المقترحة' : 'Estimated Container Utilization'}
                 </span>
@@ -763,11 +763,11 @@ export const ShippingCbmPage: React.FC<TradeUtilityProps> = ({ lang, onNavigate 
               </div>
               <div className="w-full h-3 rounded-full bg-white/12 overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-mint transition-all duration-300"
+                  className="h-full rounded-full bg-mint transition-[width] duration-300"
                   style={{ width: `${Math.max(4, metrics.fillPercent)}%` }}
                 />
               </div>
-              <p className="text-[11.5px] text-white/70 font-latin" dir="ltr">
+              <p className="text-xs text-white/70 font-latin" dir="ltr">
                 {metrics.recommendedSpec.dims} · Max ~{metrics.recommendedSpec.maxCbm} CBM /{' '}
                 {(metrics.recommendedSpec.maxKg / 1000).toFixed(1)}t
               </p>
@@ -793,7 +793,7 @@ export const ShippingCbmPage: React.FC<TradeUtilityProps> = ({ lang, onNavigate 
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full min-h-[50px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-extrabold transition-colors text-center shadow-lg"
+              className="w-full min-h-[50px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-semibold transition-colors text-center shadow-lg"
             >
               <MessageCircle className="w-5 h-5 shrink-0" />
               <span>
@@ -810,18 +810,18 @@ export const ShippingCbmPage: React.FC<TradeUtilityProps> = ({ lang, onNavigate 
         <section className="space-y-6 pt-2">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-1.5">
-              <p className="text-xs font-extrabold text-accent">
+              <p className="text-xs font-semibold text-accent">
                 {isRtl
                   ? 'مؤشر المسارات البحرية والجوية من موانئ الصين'
                   : 'China-to-GCC & North Africa Maritime Lanes'}
               </p>
-              <h2 className="text-2xl sm:text-3xl font-black text-navy">
+              <h2 className="text-2xl sm:text-3xl font-bold text-navy">
                 {isRtl
                   ? 'مسارات الشحن الرئيسية وأزمنة الإبحار التقديرية'
                   : 'Active Freight Corridors & Port Transit Guide'}
               </h2>
             </div>
-            <p className="text-xs font-bold text-meta">
+            <p className="text-xs font-semibold text-meta">
               {isRtl
                 ? 'أسعار الشحن تتغير أسبوعياً حسب الخط الملاحي — نرسل عرض السعر الحي عبر واتساب'
                 : 'Ocean rates adjust weekly by carrier — request live sailing quotes via WhatsApp'}
@@ -835,7 +835,7 @@ export const ShippingCbmPage: React.FC<TradeUtilityProps> = ({ lang, onNavigate 
                 className="rounded-[24px] bg-white border border-hair card-shadow p-5 sm:p-6 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
                     <span className="inline-flex items-center gap-1.5 text-accent bg-accent-tint px-3 py-1 rounded-full">
                       <span className="w-2 h-2 rounded-full bg-accent" />
                       <span>{lane.statusLabel[lang]}</span>
@@ -848,8 +848,8 @@ export const ShippingCbmPage: React.FC<TradeUtilityProps> = ({ lang, onNavigate 
                   </div>
 
                   <div className="space-y-1">
-                    <p className="text-xs font-bold text-meta">{lane.origin[lang]}</p>
-                    <h3 className="text-lg font-black text-navy">{lane.destination[lang]}</h3>
+                    <p className="text-xs font-semibold text-meta">{lane.origin[lang]}</p>
+                    <h3 className="text-lg font-semibold text-navy">{lane.destination[lang]}</h3>
                   </div>
 
                   <p className="text-xs sm:text-sm font-semibold text-ink">
@@ -875,7 +875,7 @@ export const ShippingCbmPage: React.FC<TradeUtilityProps> = ({ lang, onNavigate 
                       e.preventDefault();
                       onNavigate(`/markets/${lane.countrySlug}`);
                     }}
-                    className="text-xs font-extrabold text-navy underline-offset-4 hover:underline inline-flex items-center gap-1"
+                    className="text-xs font-semibold text-navy underline-offset-4 hover:underline inline-flex items-center gap-1"
                   >
                     <span>{isRtl ? 'دليل موانئ وشهادات السوق' : 'Market Customs Guide'}</span>
                     <ForwardIcon className="w-3.5 h-3.5" />
@@ -893,7 +893,7 @@ export const ShippingCbmPage: React.FC<TradeUtilityProps> = ({ lang, onNavigate 
                     })}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs font-extrabold text-navy underline-offset-4 hover:underline inline-flex items-center gap-1.5"
+                    className="text-xs font-semibold text-navy underline-offset-4 hover:underline inline-flex items-center gap-1.5"
                   >
                     <MessageCircle className="w-3.5 h-3.5" />
                     <span>{isRtl ? 'اطلب السعر الأسبوعي الحي' : 'Get Live Weekly Rate'}</span>
@@ -1048,7 +1048,7 @@ export const ChinaTripPlannerPage: React.FC<TradeUtilityProps> = ({ lang, onNavi
                 </span>
               </div>
 
-              <h1 className="text-[30px] sm:text-4xl xl:text-[44px] font-black text-navy leading-[1.16] text-balance">
+              <h1 className="text-[30px] sm:text-4xl xl:text-[44px] font-bold text-navy leading-[1.16] text-balance">
                 {isRtl ? (
                   <>
                     نظّم رحلة عملك إلى الصين{' '}
@@ -1094,7 +1094,7 @@ export const ChinaTripPlannerPage: React.FC<TradeUtilityProps> = ({ lang, onNavi
           <div className="xl:col-span-7 rounded-[28px] bg-white border border-hair card-shadow p-5 sm:p-7 space-y-6">
             {/* Step 1: Goal */}
             <div className="space-y-3">
-              <p className="text-xs sm:text-sm font-extrabold text-navy">
+              <p className="text-xs sm:text-sm font-semibold text-navy">
                 <span className="font-latin text-accent me-1.5">01.</span>
                 {isRtl ? 'الهدف الرئيسي من زيارتك للصين' : 'Primary Purpose of Your Visit'}
               </p>
@@ -1106,7 +1106,7 @@ export const ChinaTripPlannerPage: React.FC<TradeUtilityProps> = ({ lang, onNavi
                       key={g.id}
                       type="button"
                       onClick={() => setGoalId(g.id)}
-                      className={`min-h-[46px] px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold text-start transition-all cursor-pointer border ${
+                      className={`min-h-[46px] px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-start transition-colors cursor-pointer border ${
                         active
                           ? 'bg-navy text-white border-navy'
                           : 'bg-fog text-ink border-hair hover:border-navy'
@@ -1122,7 +1122,7 @@ export const ChinaTripPlannerPage: React.FC<TradeUtilityProps> = ({ lang, onNavi
             {/* Step 2: Duration & Timing */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-hair">
               <div className="space-y-2.5">
-                <p className="text-xs sm:text-sm font-extrabold text-navy">
+                <p className="text-xs sm:text-sm font-semibold text-navy">
                   <span className="font-latin text-accent me-1.5">02.</span>
                   {isRtl ? 'مدة الرحلة المتوقعة' : 'Expected Duration'}
                 </p>
@@ -1132,7 +1132,7 @@ export const ChinaTripPlannerPage: React.FC<TradeUtilityProps> = ({ lang, onNavi
                       key={d.id}
                       type="button"
                       onClick={() => setDurationId(d.id)}
-                      className={`min-h-[40px] px-4 py-2 rounded-full text-xs font-extrabold transition-colors cursor-pointer border ${
+                      className={`min-h-[40px] px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer border ${
                         durationId === d.id
                           ? 'bg-navy text-white border-navy'
                           : 'bg-fog text-ink border-hair hover:border-navy'
@@ -1145,7 +1145,7 @@ export const ChinaTripPlannerPage: React.FC<TradeUtilityProps> = ({ lang, onNavi
               </div>
 
               <label className="space-y-2.5 block">
-                <span className="text-xs sm:text-sm font-extrabold text-navy block">
+                <span className="text-xs sm:text-sm font-semibold text-navy block">
                   <span className="font-latin text-accent me-1.5">03.</span>
                   {isRtl ? 'الشهر أو الموعد المتوقع' : 'Expected Travel Month'}
                 </span>
@@ -1153,14 +1153,14 @@ export const ChinaTripPlannerPage: React.FC<TradeUtilityProps> = ({ lang, onNavi
                   type="text"
                   value={travelMonth}
                   onChange={(e) => setTravelMonth(e.target.value)}
-                  className="w-full min-h-[42px] px-4 py-2 rounded-full bg-fog border border-hair focus:border-navy focus:ring-2 focus:ring-navy/15 focus:bg-white focus:outline-none text-sm font-bold text-navy"
+                  className="w-full min-h-[42px] px-4 py-2 rounded-full bg-fog border border-hair focus:border-navy focus:ring-2 focus:ring-navy/15 focus:bg-white focus:outline-none text-sm font-semibold text-navy"
                 />
               </label>
             </div>
 
             {/* Step 4: Selectable Field Support Modules */}
             <div className="space-y-3 pt-4 border-t border-hair">
-              <p className="text-xs sm:text-sm font-extrabold text-navy">
+              <p className="text-xs sm:text-sm font-semibold text-navy">
                 <span className="font-latin text-accent me-1.5">04.</span>
                 {isRtl ? 'اختر خدمات المرافقة واللوجستيات المطلوبة' : 'Select Field Support Modules'}
               </p>
@@ -1173,14 +1173,14 @@ export const ChinaTripPlannerPage: React.FC<TradeUtilityProps> = ({ lang, onNavi
                       key={mod.id}
                       type="button"
                       onClick={() => toggleModule(mod.id)}
-                      className={`p-4 rounded-2xl text-start transition-all cursor-pointer border space-y-1.5 ${
+                      className={`p-4 rounded-2xl text-start transition-colors cursor-pointer border space-y-1.5 ${
                         active
                           ? 'bg-white border-navy/40'
                           : 'bg-fog/75 border-hair hover:border-navy/40'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-navy leading-snug">
+                        <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-navy leading-snug">
                           <Icon className="w-4 h-4 text-accent shrink-0" />
                           <span>{mod[lang]}</span>
                         </span>
@@ -1194,7 +1194,7 @@ export const ChinaTripPlannerPage: React.FC<TradeUtilityProps> = ({ lang, onNavi
                           {active && <Check className="w-3 h-3" />}
                         </span>
                       </div>
-                      <p className="text-[11.5px] text-ink leading-relaxed">
+                      <p className="text-xs text-ink leading-relaxed">
                         {isRtl ? mod.descAr : mod.descEn}
                       </p>
                     </button>
@@ -1208,10 +1208,10 @@ export const ChinaTripPlannerPage: React.FC<TradeUtilityProps> = ({ lang, onNavi
           <div className="xl:col-span-5 space-y-5">
             <div className="rounded-[28px] bg-navy text-white card-shadow p-6 sm:p-7 space-y-5">
               <div className="space-y-1 pb-4 border-b border-white/12">
-                <p className="text-xs font-bold text-mint">
+                <p className="text-xs font-semibold text-mint">
                   {isRtl ? 'ملخّص خطة زيارتك الميدانية' : 'Your Configured China Trip Brief'}
                 </p>
-                <h2 className="text-xl font-black">{goalObj[lang]}</h2>
+                <h2 className="text-xl font-bold">{goalObj[lang]}</h2>
                 <p className="text-xs text-white/80 flex items-center gap-2 pt-1">
                   <Clock className="w-3.5 h-3.5 text-mint" />
                   <span>
@@ -1221,7 +1221,7 @@ export const ChinaTripPlannerPage: React.FC<TradeUtilityProps> = ({ lang, onNavi
               </div>
 
               <div className="space-y-2.5">
-                <p className="text-xs font-bold text-mint">
+                <p className="text-xs font-semibold text-mint">
                   {isRtl
                     ? `الخدمات المختارة (${activeModules.length}):`
                     : `Selected Support Modules (${activeModules.length}):`}
@@ -1247,7 +1247,7 @@ export const ChinaTripPlannerPage: React.FC<TradeUtilityProps> = ({ lang, onNavi
                   href={tripWaHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full min-h-[50px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-extrabold transition-colors text-center shadow-lg"
+                  className="w-full min-h-[50px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-semibold transition-colors text-center shadow-lg"
                 >
                   <MessageCircle className="w-5 h-5 shrink-0" />
                   <span>
@@ -1257,7 +1257,7 @@ export const ChinaTripPlannerPage: React.FC<TradeUtilityProps> = ({ lang, onNavi
                   </span>
                   <ForwardIcon className="w-4 h-4 shrink-0" />
                 </a>
-                <p className="flex items-center justify-center gap-1.5 text-[11px] text-white/70">
+                <p className="flex items-center justify-center gap-1.5 text-xs text-white/70">
                   <Lock className="w-3.5 h-3.5 text-mint shrink-0" />
                   <span>
                     {isRtl
@@ -1270,7 +1270,7 @@ export const ChinaTripPlannerPage: React.FC<TradeUtilityProps> = ({ lang, onNavi
 
             {/* Recommended Hotel Districts Card */}
             <div className="rounded-[24px] bg-white border border-hair card-shadow p-5 sm:p-6 space-y-4">
-              <div className="flex items-center gap-2 text-sm font-black text-navy">
+              <div className="flex items-center gap-2 text-sm font-semibold text-navy">
                 <Hotel className="w-4 h-4 text-accent shrink-0" />
                 <span>
                   {isRtl ? 'أفضل أحياء السكن الموصى بها للتجار' : 'Recommended Hotel Districts'}
@@ -1282,7 +1282,7 @@ export const ChinaTripPlannerPage: React.FC<TradeUtilityProps> = ({ lang, onNavi
                     key={i}
                     className="rounded-xl bg-fog border border-hair p-3.5 space-y-1"
                   >
-                    <p className="text-xs sm:text-sm font-extrabold text-navy">
+                    <p className="text-xs sm:text-sm font-semibold text-navy">
                       {hz.zone[lang]}
                     </p>
                     <p className="text-xs text-ink leading-relaxed">{hz.best[lang]}</p>
@@ -1295,7 +1295,7 @@ export const ChinaTripPlannerPage: React.FC<TradeUtilityProps> = ({ lang, onNavi
                   e.preventDefault();
                   onNavigate('/tools/china-exhibitions');
                 }}
-                className="inline-flex items-center gap-1.5 text-xs font-extrabold text-navy underline-offset-4 hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy underline-offset-4 hover:underline"
               >
                 <ShieldCheck className="w-4 h-4 shrink-0" />
                 <span>

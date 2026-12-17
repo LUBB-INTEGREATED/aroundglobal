@@ -90,10 +90,10 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({
         {/* Top Navy Accent Strip */}
         <div className="bg-gradient-to-l from-navy to-midnight px-6 sm:px-8 py-6 text-white flex items-start justify-between gap-4">
           <div className="space-y-1.5">
-            <p className="text-xs font-bold text-mint font-latin" dir="ltr">
+            <p className="text-xs font-semibold text-mint font-latin" dir="ltr">
               Guangzhou Deal Desk · {CONTACT.phoneDisplay}
             </p>
-            <h3 id="wa-modal-title" className="text-xl sm:text-2xl font-extrabold leading-snug">
+            <h3 id="wa-modal-title" className="text-xl sm:text-2xl font-bold leading-snug">
               {copy.title}
             </h3>
             <p className="text-base sm:text-sm text-white/80 leading-relaxed">{copy.sub}</p>
@@ -112,7 +112,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({
         <div className="p-6 sm:p-8 space-y-5">
           {/* Project Type */}
           <div className="space-y-2">
-            <label className="block text-sm font-bold text-navy">{copy.projectLabel}</label>
+            <label className="block text-sm font-semibold text-navy">{copy.projectLabel}</label>
             <div className="flex flex-wrap gap-2">
               {PROJECT_TYPES.map((item) => {
                 const active = item.id === projectId;
@@ -124,7 +124,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({
                       setProjectId(item.id);
                       setError('');
                     }}
-                    className={`px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all duration-150 cursor-pointer border ${
+                    className={`px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors duration-150 cursor-pointer border ${
                       active
                         ? 'bg-navy text-white border-navy shadow-sm'
                         : 'bg-fog text-ink border-hair hover:border-navy/40 hover:text-navy'
@@ -139,7 +139,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({
 
           {/* Destination */}
           <div className="space-y-2">
-            <label htmlFor="modal-dest" className="block text-sm font-bold text-navy">
+            <label htmlFor="modal-dest" className="block text-sm font-semibold text-navy">
               {copy.destLabel}
             </label>
             <select
@@ -161,7 +161,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({
 
           {/* Notes */}
           <div className="space-y-2">
-            <label htmlFor="modal-notes" className="block text-sm font-bold text-navy">
+            <label htmlFor="modal-notes" className="block text-sm font-semibold text-navy">
               {copy.notesLabel}
             </label>
             <textarea
@@ -174,7 +174,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({
             />
           </div>
 
-          {error && <p className="text-xs font-bold text-risk">{error}</p>}
+          {error && <p className="text-xs font-semibold text-risk">{error}</p>}
 
           {/* Actions */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
@@ -182,7 +182,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-action hover:bg-action-hover text-on-action font-extrabold text-sm transition-colors shadow-sm"
+              className="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-action hover:bg-action-hover text-on-action font-semibold text-sm transition-colors shadow-sm"
             >
               <MessageCircle className="w-4 h-4 shrink-0" />
               <span>{copy.submitBtn}</span>
@@ -191,7 +191,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-fog hover:bg-hair text-navy font-bold text-sm border border-hair transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-fog hover:bg-hair text-navy font-semibold text-sm border border-hair transition-colors cursor-pointer"
             >
               {copied ? <Check className="w-4 h-4 text-verified" /> : <Copy className="w-4 h-4 text-meta" />}
               <span>{copied ? copy.copied : copy.copyBtn}</span>

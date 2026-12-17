@@ -85,15 +85,15 @@ export const GuidesAndFaqSection: React.FC<GuidesAndFaqSectionProps> = ({
               {PILLAR_GUIDES.slice(0, 3).map((guide) => (
                 <article
                   key={guide.slug}
-                  className="group rounded-[22px] xl:rounded-[24px] bg-white border border-hair p-5 sm:p-6 transition-all duration-200 hover:border-navy/40 hover:shadow-lg"
+                  className="group rounded-[22px] xl:rounded-[24px] bg-white border border-hair p-5 sm:p-6 transition-[border-color,box-shadow] duration-200 hover:border-navy/40 hover:shadow-lg"
                 >
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-meta mb-2">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-meta mb-2">
                     <span className="text-accent">{guide.categoryLabel[lang]}</span>
                     <span aria-hidden="true">·</span>
                     <span>{guide.readTime[lang]}</span>
                   </div>
 
-                  <h3 className="text-base sm:text-lg font-extrabold text-navy leading-snug mb-2 underline-offset-4 group-hover:underline">
+                  <h3 className="text-base sm:text-lg font-semibold text-navy leading-snug mb-2 underline-offset-4 group-hover:underline">
                     <a
                       href={
                         lang === 'en' ? `/en/guides/${guide.slug}` : `/guides/${guide.slug}`
@@ -118,7 +118,7 @@ export const GuidesAndFaqSection: React.FC<GuidesAndFaqSectionProps> = ({
                       e.preventDefault();
                       onOpenGuide(guide.slug);
                     }}
-                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-navy underline-offset-4 hover:underline py-1"
+                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-navy underline-offset-4 hover:underline py-1"
                   >
                     <BookOpen className="w-4 h-4 shrink-0" />
                     <span>{copy.readGuide}</span>
@@ -136,7 +136,7 @@ export const GuidesAndFaqSection: React.FC<GuidesAndFaqSectionProps> = ({
                     e.preventDefault();
                     onOpenGuidesHub();
                   }}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-xs sm:text-sm font-bold transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-xs sm:text-sm font-semibold transition-colors"
                 >
                   <span>
                     {isRtl ? 'تصفّح جميع الأدلة الميدانية (8)' : 'Browse All 8 Field Guides'}
@@ -172,7 +172,7 @@ export const GuidesAndFaqSection: React.FC<GuidesAndFaqSectionProps> = ({
                       aria-expanded={isOpen}
                       className="w-full text-start px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-3 sm:gap-4 cursor-pointer"
                     >
-                      <span className="text-base font-extrabold text-navy leading-snug">
+                      <span className="text-base font-semibold text-navy leading-snug">
                         {item.q[lang]}
                       </span>
                       <span
@@ -203,12 +203,12 @@ export const GuidesAndFaqSection: React.FC<GuidesAndFaqSectionProps> = ({
           <div className="rounded-[28px] bg-white border border-hair card-shadow p-5 sm:p-7 space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-hair">
               <div className="space-y-1">
-                <p className="text-xs font-extrabold text-accent">
+                <p className="text-xs font-semibold text-accent">
                   {isRtl
                     ? 'أدوات وقواعد بيانات التاجر المجانية'
                     : 'Free China Trade Directories & Calculators'}
                 </p>
-                <h3 className="text-lg sm:text-xl font-black text-navy">
+                <h3 className="text-lg sm:text-xl font-bold text-navy">
                   {isRtl
                     ? 'استكشف دليل المعارض ومصانع كانتون وحاسبة الحاويات CBM'
                     : 'Explore Exhibitions, Canton Fair Factories, Industrial Hubs & CBM Tools'}
@@ -221,7 +221,7 @@ export const GuidesAndFaqSection: React.FC<GuidesAndFaqSectionProps> = ({
                   e.preventDefault();
                   onNavigate('/tools');
                 }}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-xs font-extrabold transition-colors shrink-0 self-start sm:self-auto"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-xs font-semibold transition-colors shrink-0 self-start sm:self-auto"
               >
                 <span>{isRtl ? 'كل الأدوات (6)' : 'All 6 Trade Tools'}</span>
                 <ArrowIcon className="w-3.5 h-3.5 shrink-0" />
@@ -239,18 +239,18 @@ export const GuidesAndFaqSection: React.FC<GuidesAndFaqSectionProps> = ({
                       e.preventDefault();
                       onNavigate(t.path);
                     }}
-                    className="group rounded-2xl bg-fog hover:bg-hair border border-hair hover:border-navy/40 p-4 flex flex-col justify-between gap-3 transition-all"
+                    className="group rounded-2xl bg-fog hover:bg-hair border border-hair hover:border-navy/40 p-4 flex flex-col justify-between gap-3 transition-colors"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="w-9 h-9 rounded-xl bg-white border border-hair text-accent flex items-center justify-center shrink-0">
                         <Icon className="w-4 h-4" />
                       </div>
-                      <span className="text-xs font-bold text-meta">
+                      <span className="text-xs font-semibold text-meta">
                         {isRtl ? t.metaAr : t.metaEn}
                       </span>
                     </div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs sm:text-sm font-extrabold text-navy underline-offset-4 group-hover:underline leading-snug">
+                      <span className="text-xs sm:text-sm font-semibold text-navy underline-offset-4 group-hover:underline leading-snug">
                         {t[lang]}
                       </span>
                       <ArrowIcon className="w-4 h-4 text-navy shrink-0" />

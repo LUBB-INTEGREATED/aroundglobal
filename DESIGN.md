@@ -31,20 +31,40 @@ typography:
   display:
     fontFamily: "Cairo, system-ui, sans-serif"
     fontSize: "2.75rem"
-    fontWeight: 900
+    fontWeight: 700
     lineHeight: 1.16
     letterSpacing: "0em"
   headline:
     fontFamily: "Cairo, system-ui, sans-serif"
     fontSize: "2.25rem"
-    fontWeight: 900
+    fontWeight: 700
     lineHeight: 1.18
     letterSpacing: "0em"
   title:
     fontFamily: "Cairo, system-ui, sans-serif"
     fontSize: "1.25rem"
-    fontWeight: 800
+    fontWeight: 700
     lineHeight: 1.35
+  subtitle:
+    fontFamily: "Cairo, system-ui, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 600
+    lineHeight: 1.4
+  lead:
+    fontFamily: "Cairo, system-ui, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.8
+  small:
+    fontFamily: "Cairo, system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 400
+    lineHeight: 1.7
+  caption:
+    fontFamily: "Cairo, system-ui, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 600
+    lineHeight: 1.4
   body:
     fontFamily: "Cairo, system-ui, sans-serif"
     fontSize: "1rem"
@@ -53,7 +73,7 @@ typography:
   label:
     fontFamily: "Cairo, system-ui, sans-serif"
     fontSize: "0.75rem"
-    fontWeight: 700
+    fontWeight: 600
     lineHeight: 1.3
   latin:
     fontFamily: "Poppins, Cairo, system-ui, sans-serif"
@@ -127,7 +147,7 @@ components:
 
 The site behaves like the desk a trader would sit at in the Guangzhou office: calm navy structure, paperwork laid out plainly, and a few marks that mean something. A green-teal stamp means our team checked it. A red note means money is at risk. One warm saffron button means "start the conversation". Nothing else competes for the eye.
 
-The system is Arabic first (RTL, Cairo) and mirrors into English (LTR, Poppins). Pages are content-dense but unhurried: generous line height for Arabic body text, large black-weight headings, white and fog surfaces, and full-bleed hero bands that tell the visitor which part of the site they are in before they read a word. Isometric 3D renders appear on inner pages; real photography is pending and must not be faked.
+The system is Arabic first (RTL, Cairo) and mirrors into English (LTR, Poppins). Pages are content-dense but unhurried: generous line height for Arabic body text, bold headings that never go above 700, white and fog surfaces, and full-bleed hero bands that tell the visitor which part of the site they are in before they read a word. Isometric 3D renders appear on inner pages; real photography is pending and must not be faked.
 
 **Key Characteristics:**
 - One action color, one verification color, one risk color; everything else is navy and neutral.
@@ -168,20 +188,22 @@ A cool navy and neutral world, warmed by one saffron action and two warm paper t
 
 ## Typography
 
-**Display Font:** Cairo (system-ui fallback), weights 400 to 900
+**Display Font:** Cairo (system-ui fallback), weights 400 to 700
 **Body Font:** Cairo for Arabic; Poppins for English and Latin numerals
 **Label/Mono Font:** Poppins with tabular numerals (`.font-latin`) for codes, prices, times and measurements
 
-**Character:** Cairo's black weights carry Arabic headlines with authority; Poppins keeps Latin numerals and English copy geometric and clean beside it.
+**Character:** Cairo at 700 carries Arabic headlines with authority without shouting; Poppins keeps Latin numerals and English copy geometric and clean beside it.
 
 ### Hierarchy
-- **Display** (900, 30px mobile to 44px desktop, 1.16): page H1 in hero bands.
-- **Headline** (900, 28px to 44px via `.section-title`, 1.18): section titles; balanced wrapping.
-- **Title** (800, 17px to 20px, 1.35): card and step titles.
-- **Body** (400, 16px to 17px, 1.8): Arabic reading text; keep lines near 65 to 75 characters.
-- **Label** (700, 12px to 13px, 1.3): pills, metadata, form labels. Never below 11px.
+- **Display** (700, 30px mobile to 44px desktop, 1.16): page H1 in hero bands.
+- **Headline** (700, 28px to 44px via `.section-title`, 1.18): section titles; balanced wrapping.
+- **Title** (700 from 20px up, 600 at 17px to 18px, 1.35): card and step titles.
+- **Body** (400 to 500, 15px to 17px, 1.8): Arabic reading text; keep lines near 65 to 75 characters.
+- **Label** (600, 12px to 13px, 1.3): pills, metadata, form labels, buttons. Arabic text never goes below 12px.
 
 ### Named Rules
+**The Weight Ceiling Rule.** Nothing is heavier than 700. Large headings take 700; small headings, labels and buttons take 600; body text stays at 400 to 500.
+
 **The Zero Tracking Rule.** Arabic text never takes letter-spacing; emphasis comes from weight and size, not color.
 
 ## Layout
@@ -237,6 +259,8 @@ A teal-tint pill with a shield or check glyph and verified-deep text. It is the 
 - **Do** start every inner page with its section's hero band and pass `tone="dark"` to breadcrumbs on navy or midnight.
 - **Do** keep small grey text at meta or darker, and white text on dark surfaces at 70% opacity or more.
 - **Do** use risk red for warnings, losses and errors.
+- **Do** answer hover with a color or shadow step, and transition only the property that changes (`transition-colors`, `transition-[border-color,box-shadow]`).
+- **Do** fill progress and score bars with one solid color.
 
 ### Don't:
 - **Don't** use navy or teal as a filled call-to-action, or switch a button's color on hover to another role.
@@ -245,3 +269,6 @@ A teal-tint pill with a shield or check glyph and verified-deep text. It is the 
 - **Don't** add a new accent hue per page; sections differ by surface, not by accent.
 - **Don't** write raw hex in components; use the theme tokens in `src/index.css`.
 - **Don't** use colored side stripes (border-start above 1px) on callouts or cards.
+- **Don't** grow or lift elements on hover (`hover:scale-*`, `hover:-translate-y-*`), use `transition-all`, or animate status dots with ping.
+- **Don't** decorate labels with stars or sparkles; a flagship service gets the quiet sand badge.
+- **Don't** use half-pixel or sub-12px text sizes.

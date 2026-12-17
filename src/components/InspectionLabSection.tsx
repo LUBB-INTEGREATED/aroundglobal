@@ -55,11 +55,11 @@ export const InspectionLabSection: React.FC<InspectionLabSectionProps> = ({
                 <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/10 text-mint flex items-center justify-center shrink-0">
                   <ClipboardCheck className="w-5 h-5" />
                 </div>
-                <p className="text-base font-extrabold leading-snug">
+                <p className="text-base font-semibold leading-snug">
                   {copy.widgetTitle}
                 </p>
               </div>
-              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-verified text-white text-xs font-bold self-start sm:self-auto shrink-0">
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-verified text-white text-xs font-semibold self-start sm:self-auto shrink-0">
                 <CheckCircle2 className="w-3.5 h-3.5 text-mint shrink-0" />
                 <span>{activeTab.status[lang]}</span>
               </div>
@@ -77,7 +77,7 @@ export const InspectionLabSection: React.FC<InspectionLabSectionProps> = ({
                       role="tab"
                       aria-selected={active}
                       onClick={() => handleSelectTab(idx)}
-                      className={`px-3 sm:px-3.5 py-2.5 sm:py-2 rounded-xl sm:rounded-full text-xs sm:text-[13px] font-bold transition-all duration-150 text-center cursor-pointer ${
+                      className={`px-3 sm:px-3.5 py-2.5 sm:py-2 rounded-xl sm:rounded-full text-xs sm:text-[13px] font-semibold transition-colors duration-150 text-center cursor-pointer ${
                         active
                           ? 'bg-navy text-white shadow-sm'
                           : 'bg-white text-navy border border-edge hover:border-navy'
@@ -95,11 +95,11 @@ export const InspectionLabSection: React.FC<InspectionLabSectionProps> = ({
               {activeTab.metrics.map((metric, idx) => (
                 <div key={`${activeTab.id}-${idx}`} className="space-y-2">
                   <div className="flex items-baseline justify-between gap-3">
-                    <span className="text-[13px] sm:text-[15px] font-bold text-navy leading-snug">
+                    <span className="text-[13px] sm:text-[15px] font-semibold text-navy leading-snug">
                       {metric.label[lang]}
                     </span>
                     <span
-                      className="font-latin text-base font-bold text-verified shrink-0"
+                      className="font-latin text-base font-semibold text-verified shrink-0"
                       dir="ltr"
                     >
                       {metric.value}%
@@ -107,12 +107,11 @@ export const InspectionLabSection: React.FC<InspectionLabSectionProps> = ({
                   </div>
                   <div className="h-2.5 sm:h-3 w-full rounded-full bg-fog overflow-hidden border border-hair/70">
                     <div
-                      className="h-full rounded-full transition-transform duration-700 ease-out"
+                      className="h-full rounded-full bg-verified transition-transform duration-700 ease-out"
                       style={{
                         width: `${metric.value}%`,
                         transform: barReady ? 'scaleX(1)' : 'scaleX(0.05)',
                         transformOrigin: isRtl ? 'right center' : 'left center',
-                        background: 'linear-gradient(90deg, var(--color-verified) 0%, var(--color-mint) 100%)',
                       }}
                     />
                   </div>
@@ -129,7 +128,7 @@ export const InspectionLabSection: React.FC<InspectionLabSectionProps> = ({
               <button
                 type="button"
                 onClick={onBookInspection}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-full bg-action hover:bg-action-hover text-on-action text-xs sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-full bg-action hover:bg-action-hover text-on-action text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>{copy.cta}</span>
                 <ArrowIcon className="w-4 h-4" />
@@ -153,8 +152,8 @@ export const InspectionLabSection: React.FC<InspectionLabSectionProps> = ({
                 />
                 {/* Desktop Overlay Caption */}
                 <div className="hidden xl:flex absolute inset-x-4 bottom-4 rounded-2xl bg-white/92 backdrop-blur-md border border-white px-4 py-3 items-center justify-between gap-3 pill-shadow">
-                  <p className="text-xs font-bold text-navy">{copy.labCaption}</p>
-                  <span className="font-latin text-xs font-bold text-verified shrink-0" dir="ltr">
+                  <p className="text-xs font-semibold text-navy">{copy.labCaption}</p>
+                  <span className="font-latin text-xs font-semibold text-verified shrink-0" dir="ltr">
                     #QC-2048
                   </span>
                 </div>
@@ -162,8 +161,8 @@ export const InspectionLabSection: React.FC<InspectionLabSectionProps> = ({
 
               {/* Mobile & Tablet Clean Bottom Tray */}
               <div className="xl:hidden px-4 py-3 bg-fog border-t border-hair flex items-center justify-between gap-3">
-                <p className="text-xs font-bold text-navy">{copy.labCaption}</p>
-                <span className="font-latin text-xs font-bold text-verified shrink-0" dir="ltr">
+                <p className="text-xs font-semibold text-navy">{copy.labCaption}</p>
+                <span className="font-latin text-xs font-semibold text-verified shrink-0" dir="ltr">
                   #QC-2048
                 </span>
               </div>

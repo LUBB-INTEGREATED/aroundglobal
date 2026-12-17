@@ -190,7 +190,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const isContactActive = currentBasePath === '/contact';
 
   const linkBaseClass = (active: boolean) =>
-    `text-[13px] xl:text-[13.5px] font-bold transition-colors duration-150 whitespace-nowrap shrink-0 py-1 border-b-2 cursor-pointer inline-flex items-center gap-1 ${
+    `text-[13px] xl:text-[13px] font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 py-1 border-b-2 cursor-pointer inline-flex items-center gap-1 ${
       active
         ? 'text-navy border-accent'
         : 'text-ink border-transparent hover:text-navy hover:border-edge'
@@ -354,18 +354,15 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 type="button"
                 onClick={onToggleLang}
-                className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-fog hover:bg-hair text-navy border border-hair transition-colors duration-150 text-[11px] sm:text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-fog hover:bg-hair text-navy border border-hair transition-colors duration-150 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
                 title={
                   isRtl
                     ? `Switch to English · توقيت جوانزو ${gzTime}`
                     : `التبديل إلى العربية · Guangzhou Time ${gzTime}`
                 }
               >
-                <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-whatsapp opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-whatsapp" />
-                </span>
-                <span className="font-latin font-bold text-navy">
+                <span className="inline-flex rounded-full h-2 w-2 shrink-0 bg-whatsapp" aria-hidden="true" />
+                <span className="font-latin font-semibold text-navy">
                   {isRtl ? 'EN' : 'عربي'}
                 </span>
                 <span className="text-line" aria-hidden="true">·</span>
@@ -382,7 +379,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   setOpenDropdown(null);
                   onOpenModal({ source: 'navbar_cta' });
                 }}
-                className="hidden lg:inline-flex items-center gap-2 px-4 xl:px-5 py-2.5 rounded-full bg-action hover:bg-action-hover text-on-action text-xs xl:text-sm font-extrabold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+                className="hidden lg:inline-flex items-center gap-2 px-4 xl:px-5 py-2.5 rounded-full bg-action hover:bg-action-hover text-on-action text-xs xl:text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>{isRtl ? 'ابدأ صفقتك الآن' : 'Start Your Deal'}</span>
                 <ArrowIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -408,7 +405,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <div className="p-6 grid grid-cols-12 gap-6">
                   {/* Col 1 — Core Sourcing & Supply (5 services) */}
                   <div className="col-span-6 space-y-2.5">
-                    <p className="text-[11px] font-extrabold text-meta px-2">
+                    <p className="text-xs font-semibold text-meta px-2">
                       {isRtl ? 'خدمات الاستيراد الأساسية' : 'Core Sourcing & Supply'}
                     </p>
                     <div className="space-y-1.5">
@@ -424,21 +421,21 @@ export const Navbar: React.FC<NavbarProps> = ({
                               e.preventDefault();
                               goTo(`/services/${svc.slug}`);
                             }}
-                            className={`group flex items-start justify-between gap-3 rounded-2xl px-3.5 py-2.5 border transition-all duration-150 ${
+                            className={`group flex items-start justify-between gap-3 rounded-2xl px-3.5 py-2.5 border transition-colors duration-150 ${
                               active
                                 ? 'bg-fog border-navy/30'
                                 : 'bg-transparent border-transparent hover:bg-fog hover:border-hair'
                             }`}
                           >
                             <div className="min-w-0 space-y-0.5">
-                              <p className="text-[13.5px] font-extrabold text-navy group-hover:text-navy-deep transition-colors leading-snug">
+                              <p className="text-[13px] font-semibold text-navy group-hover:text-navy-deep transition-colors leading-snug">
                                 {SERVICE_NAV_LABELS[svc.slug]?.[lang] || svc.title[lang]}
                               </p>
-                              <p className="text-[11.5px] text-meta line-clamp-1">
+                              <p className="text-xs text-meta line-clamp-1">
                                 {svc.subtitle[lang]}
                               </p>
                             </div>
-                            <span className="font-latin text-[11px] font-bold text-meta shrink-0 pt-0.5">
+                            <span className="font-latin text-xs font-semibold text-meta shrink-0 pt-0.5">
                               {svc.code}
                             </span>
                           </a>
@@ -449,7 +446,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
                   {/* Col 2 — Flagship & Specialized (4 services, Villa highlighted in Mint #E3F3F2) */}
                   <div className="col-span-6 space-y-2.5">
-                    <p className="text-[11px] font-extrabold text-meta px-2">
+                    <p className="text-xs font-semibold text-meta px-2">
                       {isRtl ? 'خدمات مميزة ومتخصصة' : 'Flagship & Specialized'}
                     </p>
                     <div className="space-y-2">
@@ -466,7 +463,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                               e.preventDefault();
                               goTo(`/services/${svc.slug}`);
                             }}
-                            className={`group block rounded-2xl px-4 py-3 border transition-all duration-150 ${
+                            className={`group block rounded-2xl px-4 py-3 border transition-colors duration-150 ${
                               isVilla
                                 ? 'bg-sand border-sand-deep hover:border-clay/40'
                                 : active
@@ -475,18 +472,16 @@ export const Navbar: React.FC<NavbarProps> = ({
                             }`}
                           >
                             <div className="flex items-center justify-between gap-2 mb-0.5">
-                              <p className="text-[13.5px] font-extrabold text-navy group-hover:text-navy-deep transition-colors leading-snug">
-                                {isVilla ? '★ ' : ''}
+                              <p className="text-[13px] font-semibold text-navy group-hover:text-navy-deep transition-colors leading-snug">
                                 {SERVICE_NAV_LABELS[svc.slug]?.[lang] || svc.title[lang]}
                               </p>
                               {svc.badge && (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sand text-[10.5px] font-extrabold text-clay border border-sand-deep shrink-0">
-                                  <Sparkles className="w-2.5 h-2.5" />
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sand text-xs font-semibold text-clay border border-sand-deep shrink-0">
                                   <span>{svc.badge[lang]}</span>
                                 </span>
                               )}
                             </div>
-                            <p className="text-[11.5px] text-ink line-clamp-1">
+                            <p className="text-xs text-ink line-clamp-1">
                               {svc.subtitle[lang]}
                             </p>
                           </a>
@@ -504,7 +499,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       e.preventDefault();
                       goTo('/services');
                     }}
-                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-navy underline-offset-4 hover:underline transition-colors"
+                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-navy underline-offset-4 hover:underline transition-colors"
                   >
                     <span>{isRtl ? 'عرض جميع الخدمات' : 'View All Services'}</span>
                     <ArrowIcon className="w-4 h-4 shrink-0" />
@@ -520,7 +515,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       e.preventDefault();
                       goTo('/tools/import-readiness-calculator');
                     }}
-                    className="group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-navy text-navy hover:text-white border border-hair text-xs font-extrabold transition-colors"
+                    className="group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-navy text-navy hover:text-white border border-hair text-xs font-semibold transition-colors"
                   >
                     <Calculator className="w-3.5 h-3.5 text-navy group-hover:text-white shrink-0" />
                     <span>{isRtl ? 'حاسبة جاهزية الشحنة' : 'Import Readiness Calculator'}</span>
@@ -537,7 +532,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <div className="max-w-[560px] mx-auto bg-white/98 backdrop-blur-xl rounded-[26px] border border-hair card-shadow p-5 space-y-3.5">
                 <div className="flex items-center gap-2.5 pb-2.5 border-b border-hair">
                   <MapPin className="w-4 h-4 text-navy shrink-0" />
-                  <p className="text-xs font-extrabold text-navy">
+                  <p className="text-xs font-semibold text-navy">
                     {isRtl
                       ? 'الأسواق والموانئ المخدومة من جوانزو'
                       : 'Target Markets & Customs Lanes from Guangzhou'}
@@ -555,21 +550,21 @@ export const Navbar: React.FC<NavbarProps> = ({
                           e.preventDefault();
                           goTo(`/markets/${m.slug}`);
                         }}
-                        className={`group rounded-2xl p-3.5 border transition-all duration-150 space-y-1 ${
+                        className={`group rounded-2xl p-3.5 border transition-colors duration-150 space-y-1 ${
                           active
                             ? 'bg-fog border-navy/30'
                             : 'bg-fog/75 border-transparent hover:bg-white hover:border-navy/30'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-sm font-extrabold text-navy group-hover:text-navy-deep transition-colors">
+                          <span className="text-sm font-semibold text-navy group-hover:text-navy-deep transition-colors">
                             {m.shortName[lang]}
                           </span>
-                          <span className="font-latin text-[11px] font-bold text-meta">
+                          <span className="font-latin text-xs font-semibold text-meta">
                             {m.countryCode}
                           </span>
                         </div>
-                        <p className="text-[11px] text-meta line-clamp-1">{m.title[lang]}</p>
+                        <p className="text-xs text-meta line-clamp-1">{m.title[lang]}</p>
                       </a>
                     );
                   })}
@@ -586,7 +581,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <div className="flex items-center justify-between gap-4 pb-3 border-b border-hair">
                     <div className="flex items-center gap-2">
                       <Sparkles className="w-4 h-4 text-navy shrink-0" />
-                      <p className="text-xs font-extrabold text-navy">
+                      <p className="text-xs font-semibold text-navy">
                         {isRtl
                           ? 'أدوات وأدلة التاجر التفاعلية (مجاناً)'
                           : 'Interactive China Trade Directories & Calculators'}
@@ -598,7 +593,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         e.preventDefault();
                         goTo('/tools');
                       }}
-                      className="text-xs font-extrabold text-navy underline-offset-4 hover:underline inline-flex items-center gap-1"
+                      className="text-xs font-semibold text-navy underline-offset-4 hover:underline inline-flex items-center gap-1"
                     >
                       <span>{isRtl ? 'عرض مركز الأدوات' : 'Open Tools Hub'}</span>
                       <ArrowIcon className="w-3.5 h-3.5" />
@@ -617,7 +612,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                             e.preventDefault();
                             goTo(item.path);
                           }}
-                          className={`group flex items-start gap-3 rounded-2xl p-3.5 border transition-all duration-150 ${
+                          className={`group flex items-start gap-3 rounded-2xl p-3.5 border transition-colors duration-150 ${
                             active
                               ? 'bg-fog border-navy/30'
                               : 'bg-fog/75 border-transparent hover:bg-white hover:border-navy/30'
@@ -627,10 +622,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                             <Icon className="w-4 h-4" />
                           </div>
                           <div className="min-w-0 space-y-0.5">
-                            <p className="text-[13px] font-extrabold text-navy group-hover:text-navy-deep transition-colors leading-snug">
+                            <p className="text-[13px] font-semibold text-navy group-hover:text-navy-deep transition-colors leading-snug">
                               {item[lang]}
                             </p>
-                            <p className="text-[11px] text-meta line-clamp-1">
+                            <p className="text-xs text-meta line-clamp-1">
                               {isRtl ? item.subAr : item.subEn}
                             </p>
                           </div>
@@ -661,14 +656,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                       onToggleLang();
                       setMobileOpen(false);
                     }}
-                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-fog text-xs font-bold text-navy cursor-pointer"
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-fog text-xs font-semibold text-navy cursor-pointer"
                   >
                     <Globe className="w-3.5 h-3.5 text-navy" />
                     <span className="font-latin">
                       {isRtl ? 'Switch to English' : 'التبديل إلى العربية'}
                     </span>
                   </button>
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-meta font-latin tabular-nums" dir="ltr">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-meta font-latin tabular-nums" dir="ltr">
                     <span className="w-2 h-2 rounded-full bg-whatsapp" />
                     Guangzhou {gzTime}
                   </span>
@@ -680,7 +675,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     type="button"
                     onClick={() => setMobileServicesOpen((v) => !v)}
                     aria-expanded={mobileServicesOpen}
-                    className="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-sm font-extrabold text-navy cursor-pointer"
+                    className="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-sm font-semibold text-navy cursor-pointer"
                   >
                     <span>{isRtl ? 'الخدمات' : 'Services'}</span>
                     <ChevronDown
@@ -697,7 +692,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           e.preventDefault();
                           goTo('/services');
                         }}
-                        className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-navy text-white text-xs font-extrabold"
+                        className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-navy text-white text-xs font-semibold"
                       >
                         <span>{isRtl ? 'عرض جميع الخدمات' : 'All Services'}</span>
                         <ArrowIcon className="w-3.5 h-3.5 shrink-0" />
@@ -712,20 +707,16 @@ export const Navbar: React.FC<NavbarProps> = ({
                             e.preventDefault();
                             goTo(`/services/${svc.slug}`);
                           }}
-                          className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-bold transition-colors ${
+                          className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors ${
                             svc.slug === 'build-your-home-from-china'
                               ? 'bg-sand text-navy border border-sand-deep'
                               : 'bg-white text-navy hover:bg-fog'
                           }`}
                         >
                           <span className="truncate">
-                            {svc.slug === 'build-your-home-from-china' ||
-                            svc.slug === 'government-tenders'
-                              ? '★ '
-                              : ''}
                             {SERVICE_NAV_LABELS[svc.slug]?.[lang] || svc.title[lang]}
                           </span>
-                          <span className="font-latin text-[10.5px] font-bold text-meta shrink-0">
+                          <span className="font-latin text-xs font-semibold text-meta shrink-0">
                             {svc.code}
                           </span>
                         </a>
@@ -740,7 +731,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     type="button"
                     onClick={() => setMobileMarketsOpen((v) => !v)}
                     aria-expanded={mobileMarketsOpen}
-                    className="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-sm font-extrabold text-navy cursor-pointer"
+                    className="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-sm font-semibold text-navy cursor-pointer"
                   >
                     <span>{isRtl ? 'الدول' : 'Countries'}</span>
                     <ChevronDown
@@ -759,7 +750,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                             e.preventDefault();
                             goTo(`/markets/${m.slug}`);
                           }}
-                          className="px-3 py-2.5 rounded-xl bg-white hover:bg-fog text-xs font-bold text-navy transition-colors"
+                          className="px-3 py-2.5 rounded-xl bg-white hover:bg-fog text-xs font-semibold text-navy transition-colors"
                         >
                           {m.shortName[lang]}
                         </a>
@@ -774,7 +765,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     type="button"
                     onClick={() => setMobileToolsOpen((v) => !v)}
                     aria-expanded={mobileToolsOpen}
-                    className="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-sm font-extrabold text-navy cursor-pointer"
+                    className="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-sm font-semibold text-navy cursor-pointer"
                   >
                     <span>{isRtl ? 'أدوات وأدلة التاجر (6)' : 'Trade Tools & Directories (6)'}</span>
                     <ChevronDown
@@ -791,7 +782,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           e.preventDefault();
                           goTo('/tools');
                         }}
-                        className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-navy text-white text-xs font-extrabold"
+                        className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-navy text-white text-xs font-semibold"
                       >
                         <span>{isRtl ? 'مركز أدوات التاجر بالكامل' : 'All Trade Tools Hub'}</span>
                         <ArrowIcon className="w-3.5 h-3.5 shrink-0" />
@@ -804,7 +795,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                             e.preventDefault();
                             goTo(item.path);
                           }}
-                          className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-bold transition-colors ${
+                          className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors ${
                             currentBasePath === item.path
                               ? 'bg-navy text-white border border-navy'
                               : 'bg-white text-navy hover:bg-fog'
@@ -830,7 +821,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           e.preventDefault();
                           goTo(item.path);
                         }}
-                        className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold transition-colors ${
+                        className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition-colors ${
                           active
                             ? 'bg-navy text-white border border-navy'
                             : 'bg-fog/75 hover:bg-hair text-navy'
@@ -852,7 +843,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     setMobileOpen(false);
                     onOpenModal({ source: 'mobile_drawer_bottom_cta' });
                   }}
-                  className="w-full min-h-[50px] inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-extrabold transition-colors cursor-pointer"
+                  className="w-full min-h-[50px] inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-semibold transition-colors cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4 shrink-0" />
                   <span>
@@ -860,7 +851,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </span>
                   <ArrowIcon className="w-4 h-4 shrink-0" />
                 </button>
-                <p className="flex items-center justify-center gap-1.5 text-center text-[11px] font-bold text-verified-deep">
+                <p className="flex items-center justify-center gap-1.5 text-center text-xs font-semibold text-verified-deep">
                   <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>
                     {isRtl

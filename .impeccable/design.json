@@ -280,7 +280,7 @@
       "refersTo": "button-action",
       "description": "The one filled call-to-action per section: saffron with a navy label.",
       "html": "<button class=\"ds-btn-action\">ابدأ صفقتك الآن</button>",
-      "css": ".ds-btn-action{background:#F0B429;color:#0B2D61;font-family:Cairo,system-ui,sans-serif;font-weight:800;font-size:14px;padding:16px 24px;border:0;border-radius:999px;box-shadow:0 22px 55px -16px rgb(11 45 97/.18),0 4px 14px -2px rgb(11 45 97/.06);cursor:pointer;transition:background .15s}.ds-btn-action:hover{background:#E0A11B}.ds-btn-action:focus-visible{outline:2px solid #0B2D61;outline-offset:3px}"
+      "css": ".ds-btn-action{background:#F0B429;color:#0B2D61;font-family:Cairo,system-ui,sans-serif;font-weight:600;font-size:14px;padding:16px 24px;border:0;border-radius:999px;box-shadow:0 22px 55px -16px rgb(11 45 97/.18),0 4px 14px -2px rgb(11 45 97/.06);cursor:pointer;transition:background .15s}.ds-btn-action:hover{background:#E0A11B}.ds-btn-action:focus-visible{outline:2px solid #0B2D61;outline-offset:3px}"
     },
     {
       "name": "Secondary Button",
@@ -288,7 +288,7 @@
       "refersTo": "button-secondary",
       "description": "Outlined alternative action on light surfaces.",
       "html": "<button class=\"ds-btn-secondary\">احسب جاهزية شحنتك</button>",
-      "css": ".ds-btn-secondary{background:#fff;color:#0B2D61;font-family:Cairo,system-ui,sans-serif;font-weight:700;font-size:14px;padding:16px 20px;border:1px solid #D9E0EA;border-radius:999px;cursor:pointer;transition:border-color .15s,background .15s}.ds-btn-secondary:hover{border-color:#0B2D61;background:#F4F6F9}.ds-btn-secondary:focus-visible{outline:2px solid #0B2D61;outline-offset:3px}"
+      "css": ".ds-btn-secondary{background:#fff;color:#0B2D61;font-family:Cairo,system-ui,sans-serif;font-weight:600;font-size:14px;padding:16px 20px;border:1px solid #D9E0EA;border-radius:999px;cursor:pointer;transition:border-color .15s,background .15s}.ds-btn-secondary:hover{border-color:#0B2D61;background:#F4F6F9}.ds-btn-secondary:focus-visible{outline:2px solid #0B2D61;outline-offset:3px}"
     },
     {
       "name": "Filter Chip",
@@ -296,7 +296,7 @@
       "refersTo": "chip-selected",
       "description": "Navy fill marks the selected option; unselected chips are outlined.",
       "html": "<div class=\"ds-chips\"><button class=\"ds-chip ds-chip-on\">السعودية</button><button class=\"ds-chip\">الإمارات</button></div>",
-      "css": ".ds-chips{display:flex;gap:8px;font-family:Cairo,system-ui,sans-serif}.ds-chip{background:#fff;color:#0B2D61;border:1px solid #D9E0EA;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;cursor:pointer}.ds-chip:hover{border-color:#0B2D61}.ds-chip-on{background:#0B2D61;color:#fff;border-color:#0B2D61}"
+      "css": ".ds-chips{display:flex;gap:8px;font-family:Cairo,system-ui,sans-serif}.ds-chip{background:#fff;color:#0B2D61;border:1px solid #D9E0EA;border-radius:999px;padding:8px 14px;font-weight:600;font-size:13px;cursor:pointer}.ds-chip:hover{border-color:#0B2D61}.ds-chip-on{background:#0B2D61;color:#fff;border-color:#0B2D61}"
     },
     {
       "name": "Verified Badge",
@@ -304,7 +304,7 @@
       "refersTo": "badge-verified",
       "description": "The seal: only for things Around Global checked or protects.",
       "html": "<span class=\"ds-verified\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/><path d=\"m9 12 2 2 4-4\"/></svg>زاره فريقنا</span>",
-      "css": ".ds-verified{display:inline-flex;align-items:center;gap:6px;background:#E3F3F2;color:#0A5C6B;border-radius:999px;padding:4px 10px;font-family:Cairo,system-ui,sans-serif;font-weight:700;font-size:12px}"
+      "css": ".ds-verified{display:inline-flex;align-items:center;gap:6px;background:#E3F3F2;color:#0A5C6B;border-radius:999px;padding:4px 10px;font-family:Cairo,system-ui,sans-serif;font-weight:600;font-size:12px}"
     },
     {
       "name": "Risk Notice",
@@ -328,7 +328,7 @@
       "refersTo": "navy",
       "description": "Each section owns its hero surface; the button stays saffron.",
       "html": "<div class=\"ds-bands\"><div class=\"ds-b\" style=\"background:#0B2D61;color:#fff\">الخدمات</div><div class=\"ds-b\" style=\"background:#F6EFE3;color:#9A5B13\">الأسواق</div><div class=\"ds-b\" style=\"background:#FBF8F3;color:#0B2D61\">الأدلة</div><div class=\"ds-b ds-grid\" style=\"color:#0B2D61\">الأدوات</div><div class=\"ds-b\" style=\"background:#061938;color:#8ED1CE\">الثقة</div></div>",
-      "css": ".ds-bands{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;font-family:Cairo,system-ui,sans-serif;font-weight:800;font-size:13px}.ds-b{border-radius:14px;padding:14px;height:64px;border:1px solid #E3E8EE}.ds-grid{background-color:#F4F6F9;background-image:linear-gradient(#E3E8EE 1px,transparent 1px),linear-gradient(90deg,#E3E8EE 1px,transparent 1px);background-size:12px 12px}"
+      "css": ".ds-bands{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;font-family:Cairo,system-ui,sans-serif;font-weight:600;font-size:13px}.ds-b{border-radius:14px;padding:14px;height:64px;border:1px solid #E3E8EE}.ds-grid{background-color:#F4F6F9;background-image:linear-gradient(#E3E8EE 1px,transparent 1px),linear-gradient(90deg,#E3E8EE 1px,transparent 1px);background-size:12px 12px}"
     }
   ],
   "narrative": {
@@ -355,6 +355,10 @@
         "name": "The Section Surface Rule",
         "body": "A visitor knows where they are from the hero band: Services navy, Markets sand, Guides paper, Tools fog grid, trust pages midnight, Suppliers white, Home white with its 3D stage. The closing band before the footer follows the section.",
         "section": "colors"
+      },
+      {
+        "name": "The Weight Ceiling Rule",
+        "body": "Nothing is heavier than 700. Large headings take 700; small headings, labels and buttons take 600; body text stays at 400 to 500."
       },
       {
         "name": "The Zero Tracking Rule",

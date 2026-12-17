@@ -205,7 +205,7 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
                     : 'Execution Methodology · 6 Protected Guangzhou Stages'}
                 </span>
               </div>
-              <h1 className="text-[30px] sm:text-4xl xl:text-[46px] font-black text-white leading-[1.15] text-balance">
+              <h1 className="text-[30px] sm:text-4xl xl:text-[46px] font-bold text-white leading-[1.15] text-balance">
                 {isRtl ? (
                   <>
                     كيف تحمي حول العالم صفقتك{' '}
@@ -227,7 +227,7 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
                 <button
                   type="button"
                   onClick={() => onOpenModal({ source: 'how_we_work_hero' })}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-extrabold transition-colors cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-semibold transition-colors cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4 shrink-0" />
                   <span>{isRtl ? 'ابدأ خطوتك الأولى عبر واتساب' : 'Start Step 01 on WhatsApp'}</span>
@@ -239,7 +239,7 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
                     e.preventDefault();
                     onNavigate('/tools/import-readiness-calculator');
                   }}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full border border-white/25 text-white hover:bg-white/10 text-sm font-bold transition-colors"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full border border-white/25 text-white hover:bg-white/10 text-sm font-semibold transition-colors"
                 >
                   <span>{isRtl ? 'جرّب حاسبة جاهزية الشحنة' : 'Try Readiness Calculator'}</span>
                 </a>
@@ -264,10 +264,10 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
         {/* 6-Step Detailed Journey */}
         <section className="space-y-8">
           <div className="space-y-2 max-w-[740px]">
-            <p className="text-xs font-extrabold text-accent">
+            <p className="text-xs font-semibold text-accent">
               {isRtl ? 'المسار التفصيلي الكامل' : 'DETAILED 6-STAGE EXECUTION'}
             </p>
-            <h2 className="text-2xl sm:text-3xl font-black text-navy">
+            <h2 className="text-2xl sm:text-3xl font-bold text-navy">
               {isRtl ? 'ست محطات واضحة — لكل محطة مستند تستلمه' : 'Six Clear Stages — Every Stage Produces Proof'}
             </h2>
           </div>
@@ -276,19 +276,19 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
             {steps.map((st) => (
               <div
                 key={st.num}
-                className="rounded-[26px] border border-hair bg-white p-6 flex flex-col justify-between gap-4 hover:border-navy/40 hover:shadow-lg transition-all"
+                className="rounded-[26px] border border-hair bg-white p-6 flex flex-col justify-between gap-4 hover:border-navy/40 hover:shadow-lg transition-[border-color,box-shadow]"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-accent-tint text-accent font-latin text-sm font-black">
+                    <span className="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-accent-tint text-accent font-latin text-sm font-semibold">
                       {st.num}
                     </span>
                     <FileCheck2 className="w-4 h-4 text-accent" />
                   </div>
-                  <h3 className="text-lg font-extrabold text-navy">{st.title[lang]}</h3>
+                  <h3 className="text-lg font-semibold text-navy">{st.title[lang]}</h3>
                   <p className="text-base sm:text-sm text-ink leading-relaxed">{st.desc[lang]}</p>
                 </div>
-                <div className="rounded-xl bg-fog border border-hair px-3.5 py-2.5 text-xs font-bold text-navy">
+                <div className="rounded-xl bg-fog border border-hair px-3.5 py-2.5 text-xs font-semibold text-navy">
                   <span className="text-accent me-1">{isRtl ? 'تستلم:' : 'Deliverable:'}</span>
                   <span>{st.deliverable[lang]}</span>
                 </div>
@@ -300,7 +300,7 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
         {/* What You Do vs. What Around Global Does Matrix */}
         <section className="rounded-[28px] xl:rounded-[34px] bg-fog border border-hair p-6 sm:p-8 xl:p-10 space-y-6">
           <div className="space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-black text-navy">
+            <h2 className="text-2xl sm:text-3xl font-bold text-navy">
               {isRtl
                 ? 'مصفوفة المسؤوليات: ماذا تفعل أنت مقابل ماذا يتولى مكتبنا في جوانزو؟'
                 : 'Responsibility Matrix: What You Do vs. What Around Global Handles'}
@@ -319,15 +319,15 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
                 className="grid grid-cols-1 lg:grid-cols-2 gap-2 rounded-2xl bg-white border border-hair p-2 sm:p-2.5"
               >
                 <div className="space-y-1 p-3 sm:p-3.5">
-                  <span className="inline-block text-[11px] font-extrabold text-meta">
+                  <span className="inline-block text-xs font-semibold text-meta">
                     {isRtl ? `الخطوة 0${idx + 1} · دورك أنت` : `Step 0${idx + 1} · Your Role`}
                   </span>
-                  <p className="text-base sm:text-sm font-bold text-navy leading-relaxed">
+                  <p className="text-base sm:text-sm font-semibold text-navy leading-relaxed">
                     {row.youDo[lang]}
                   </p>
                 </div>
                 <div className="space-y-1 rounded-xl bg-verified-tint p-3 sm:p-3.5">
-                  <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-verified-deep">
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-verified-deep">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>{isRtl ? 'يتولاه فريق حول العالم في الصين' : 'Handled by Around Global in China'}</span>
                   </span>
@@ -347,7 +347,7 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>{isRtl ? 'شفافية كاملة · للصفقات والمشاريع الجادة' : 'Full Transparency · Serious Deals & Projects'}</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black leading-snug">
+            <h2 className="text-2xl sm:text-3xl font-bold leading-snug">
               {isRtl
                 ? 'كيف نحتسب أتعاب المكتب بشفافية تامة؟'
                 : 'How We Structure Our Office Fees Transparently'}
@@ -362,7 +362,7 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
             <button
               type="button"
               onClick={() => onOpenModal({ source: 'how_we_work_fees_cta' })}
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-extrabold transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-semibold transition-colors cursor-pointer"
             >
               <MessageCircle className="w-4 h-4 shrink-0" />
               <span>{isRtl ? 'ناقش نطاق صفقتك الآن' : 'Discuss Your Deal Scope'}</span>
@@ -373,7 +373,7 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
                 e.preventDefault();
                 onNavigate('/confidentiality');
               }}
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-white/25 text-white hover:bg-white/10 text-xs font-bold transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-white/25 text-white hover:bg-white/10 text-xs font-semibold transition-colors"
             >
               <Lock className="w-3.5 h-3.5 text-mint shrink-0" />
               <span>{isRtl ? 'اطّلع على ميثاق السرية والأمان المالي' : 'Read Confidentiality & Financial Safety'}</span>
@@ -383,7 +383,7 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
 
         {/* Dedicated FAQ Accordion */}
         <section className="space-y-6 max-w-[880px]">
-          <h2 className="text-2xl sm:text-3xl font-black text-navy">
+          <h2 className="text-2xl sm:text-3xl font-bold text-navy">
             {isRtl ? 'أسئلة متكررة حول آلية العمل' : 'Frequently Asked Questions on Our Process'}
           </h2>
           <div className="space-y-3">
@@ -398,7 +398,7 @@ export const HowWeWorkPage: React.FC<TrustPageProps> = ({ lang, onNavigate, onOp
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? -1 : idx)}
                     aria-expanded={isOpen}
-                    className="w-full px-5 py-4 flex items-center justify-between gap-4 text-start font-extrabold text-base text-navy cursor-pointer"
+                    className="w-full px-5 py-4 flex items-center justify-between gap-4 text-start font-semibold text-base text-navy cursor-pointer"
                   >
                     <span>{item.q[lang]}</span>
                     <ChevronDown
@@ -479,7 +479,7 @@ export const WhoWeServePage: React.FC<TrustPageProps> = ({ lang, onNavigate, onO
         ],
       },
       links: [
-        { path: '/services/build-your-home-from-china', ar: '★ كل مواد بيتك في حاوية واحدة', en: '★ Build Your Home in One Container' },
+        { path: '/services/build-your-home-from-china', ar: 'كل مواد بيتك في حاوية واحدة', en: 'Build Your Home in One Container' },
         { path: '/services/shipping-logistics', ar: 'الشحن والتجميع', en: 'Shipping & Consolidation' },
       ],
       cta: { ar: 'أرسل مخطط مشروعك أو فيلتك', en: 'Send Your Project or Villa Plan' },
@@ -533,7 +533,7 @@ export const WhoWeServePage: React.FC<TrustPageProps> = ({ lang, onNavigate, onO
         ],
       },
       links: [
-        { path: '/services/government-tenders', ar: '★ التوريد الحكومي والمناقصات', en: '★ Government Tenders' },
+        { path: '/services/government-tenders', ar: 'التوريد الحكومي والمناقصات', en: 'Government Tenders' },
         { path: '/services/certificates-customs-payments', ar: 'الشهادات والجمارك', en: 'Certificates & Customs' },
       ],
       cta: { ar: 'أرسل كراسة الشروط للدراسة', en: 'Submit Tender BOQ for Review' },
@@ -561,7 +561,7 @@ export const WhoWeServePage: React.FC<TrustPageProps> = ({ lang, onNavigate, onO
                     : 'Four Dedicated Tracks · Serious Deals & Projects'}
                 </span>
               </div>
-              <h1 className="text-[30px] sm:text-4xl xl:text-[46px] font-black text-white leading-[1.15] text-balance">
+              <h1 className="text-[30px] sm:text-4xl xl:text-[46px] font-bold text-white leading-[1.15] text-balance">
                 {isRtl ? (
                   <>
                     مكتب مشتريات واحد في الصين،{' '}
@@ -607,20 +607,20 @@ export const WhoWeServePage: React.FC<TrustPageProps> = ({ lang, onNavigate, onO
             return (
               <article
                 key={p.code}
-                className="rounded-[28px] border border-hair bg-white p-6 sm:p-8 flex flex-col justify-between gap-6 hover:border-navy/40 hover:shadow-xl transition-all"
+                className="rounded-[28px] border border-hair bg-white p-6 sm:p-8 flex flex-col justify-between gap-6 hover:border-navy/40 hover:shadow-xl transition-[border-color,box-shadow]"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-tint text-accent font-latin text-xs font-extrabold">
+                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-tint text-accent font-latin text-xs font-semibold">
                       <Icon className="w-3.5 h-3.5" />
                       <span>{p.code}</span>
                     </span>
-                    <span className="text-[11px] font-bold text-meta">
+                    <span className="text-xs font-semibold text-meta">
                       {isRtl ? 'ميثاق سرية NDA' : 'Default NDA'}
                     </span>
                   </div>
 
-                  <h2 className="text-xl sm:text-2xl font-black text-navy leading-snug">
+                  <h2 className="text-xl sm:text-2xl font-bold text-navy leading-snug">
                     {p.title[lang]}
                   </h2>
                   <p className="text-base sm:text-sm text-ink leading-relaxed">{p.subtitle[lang]}</p>
@@ -645,7 +645,7 @@ export const WhoWeServePage: React.FC<TrustPageProps> = ({ lang, onNavigate, onO
                           e.preventDefault();
                           onNavigate(lnk.path);
                         }}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-fog hover:bg-hair text-navy text-xs font-bold transition-colors border border-hair hover:border-navy"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-fog hover:bg-hair text-navy text-xs font-semibold transition-colors border border-hair hover:border-navy"
                       >
                         <span>{lnk[lang]}</span>
                         <ForwardIcon className="w-3.5 h-3.5 shrink-0" />
@@ -658,7 +658,7 @@ export const WhoWeServePage: React.FC<TrustPageProps> = ({ lang, onNavigate, onO
                     onClick={() =>
                       onOpenModal({ projectId: p.projectId, source: `who_we_serve_${p.projectId}` })
                     }
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-sm font-extrabold transition-colors cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-sm font-semibold transition-colors cursor-pointer"
                   >
                     <MessageCircle className="w-4 h-4 shrink-0" />
                     <span>{p.cta[lang]}</span>
@@ -793,7 +793,7 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
                 </span>
               </div>
 
-              <h1 className="text-[30px] sm:text-4xl xl:text-[46px] font-black leading-[1.15] text-balance">
+              <h1 className="text-[30px] sm:text-4xl xl:text-[46px] font-bold leading-[1.15] text-balance">
                 {isRtl ? (
                   <>
                     صفقتك ومورّدوك{' '}
@@ -816,7 +816,7 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
               {/* Interactive Animated Redaction Card */}
               <div className="rounded-[24px] bg-white/[0.07] backdrop-blur-md border border-white/15 p-5 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
-                  <span className="inline-flex items-center gap-2 text-xs font-extrabold text-mint">
+                  <span className="inline-flex items-center gap-2 text-xs font-semibold text-mint">
                     <Lock className="w-3.5 h-3.5" />
                     <span>
                       {isRtl
@@ -827,7 +827,7 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setVaultLocked((v) => !v)}
-                    className="px-3 py-1 rounded-full border border-white/25 hover:bg-white/10 text-[11px] font-bold text-white transition-colors cursor-pointer"
+                    className="px-3 py-1 rounded-full border border-white/25 hover:bg-white/10 text-xs font-semibold text-white transition-colors cursor-pointer"
                   >
                     {vaultLocked
                       ? isRtl
@@ -845,9 +845,9 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
                       key={i}
                       className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-midnight/75 border border-white/10 px-4 py-3"
                     >
-                      <span className="text-xs font-bold text-white/80">{row.label[lang]}</span>
+                      <span className="text-xs font-semibold text-white/80">{row.label[lang]}</span>
                       <span
-                        className={`inline-flex items-center justify-center px-3 py-1 rounded-lg text-[11px] font-extrabold transition-all duration-300 ${
+                        className={`inline-flex items-center justify-center px-3 py-1 rounded-lg text-xs font-semibold transition-colors duration-300 ${
                           vaultLocked
                             ? 'bg-mint text-midnight'
                             : 'bg-white/10 text-mint'
@@ -879,10 +879,10 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
       <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 space-y-16">
         <section className="space-y-8">
           <div className="space-y-2 max-w-[760px]">
-            <p className="text-xs font-extrabold text-accent">
+            <p className="text-xs font-semibold text-accent">
               {isRtl ? 'أربع ركائز غير قابلة للتنازل' : 'FOUR IRONCLAD PILLARS'}
             </p>
-            <h2 className="text-2xl sm:text-3xl font-black text-navy">
+            <h2 className="text-2xl sm:text-3xl font-bold text-navy">
               {isRtl
                 ? 'كيف نحمي سرية تجارتك وأموالك عملياً على أرض الصين؟'
                 : 'How We Safeguard Your Commercial Privacy & Funds in Practice'}
@@ -900,7 +900,7 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
                   <div className="w-11 h-11 rounded-2xl bg-verified-tint text-verified flex items-center justify-center">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="text-lg sm:text-xl font-extrabold text-navy">
+                  <h3 className="text-lg sm:text-xl font-bold text-navy">
                     {pillar.title[lang]}
                   </h3>
                   <p className="text-base sm:text-sm text-ink leading-[1.8]">{pillar.desc[lang]}</p>
@@ -913,7 +913,7 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
         {/* FAQ & Privacy Link */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 space-y-4">
-            <h2 className="text-2xl font-black text-navy">
+            <h2 className="text-2xl font-bold text-navy">
               {isRtl ? 'أسئلة شائعة حول السرية والتحويلات' : 'Confidentiality & Payment Safety FAQ'}
             </h2>
             <div className="space-y-3">
@@ -928,7 +928,7 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
                       type="button"
                       onClick={() => setOpenFaq(isOpen ? -1 : idx)}
                       aria-expanded={isOpen}
-                      className="w-full px-5 py-4 flex items-center justify-between gap-4 text-start font-extrabold text-base text-navy cursor-pointer"
+                      className="w-full px-5 py-4 flex items-center justify-between gap-4 text-start font-semibold text-base text-navy cursor-pointer"
                     >
                       <span>{item.q[lang]}</span>
                       <ChevronDown
@@ -949,7 +949,7 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
           </div>
 
           <div className="lg:col-span-5 rounded-[26px] bg-verified-tint border border-mint p-6 sm:p-7 space-y-4">
-            <h3 className="text-lg font-black text-navy">
+            <h3 className="text-lg font-semibold text-navy">
               {isRtl ? 'اطلب مكالمة فيديو مباشرة من مكتب جوانزو' : 'Book a Live Video Call from Guangzhou'}
             </h3>
             <p className="text-base sm:text-sm text-ink leading-relaxed">
@@ -968,7 +968,7 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
                 })}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-extrabold transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-semibold transition-colors"
               >
                 <MessageCircle className="w-4 h-4 shrink-0" />
                 <span>{isRtl ? 'تواصل عبر واتساب الآن' : 'Message on WhatsApp'}</span>
@@ -976,7 +976,7 @@ export const ConfidentialityPage: React.FC<TrustPageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('/privacy-policy')}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-xs font-extrabold transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white border border-edge text-navy hover:border-navy hover:bg-fog text-xs font-semibold transition-colors cursor-pointer"
               >
                 <span>{isRtl ? 'اقرأ سياسة الخصوصية الكاملة' : 'Read Full Privacy Policy'}</span>
                 <ForwardIcon className="w-3.5 h-3.5 shrink-0" />

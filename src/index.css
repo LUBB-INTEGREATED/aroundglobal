@@ -134,7 +134,7 @@ html[lang="ar"] button {
 @layer components {
   .section-title {
     font-size: 28px;
-    font-weight: 900;
+    font-weight: 700;
     line-height: 1.18;
     text-wrap: balance;
   }
@@ -157,7 +157,7 @@ html[lang="ar"] button {
   gap: 0.5rem;
   background-color: var(--section-accent-tint);
   color: var(--section-accent);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.8125rem;
   padding: 0.4375rem 1rem;
   border-radius: 999px;
@@ -171,7 +171,7 @@ html[lang="ar"] button {
   background-color: rgb(142 209 206 / 0.14);
   color: var(--color-mint);
   border: 1px solid rgb(142 209 206 / 0.24);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.8125rem;
   padding: 0.4375rem 1rem;
   border-radius: 999px;
@@ -202,7 +202,7 @@ html[lang="ar"] button {
 
 /* Redaction sweep bar */
 .redaction-bar {
-  background: linear-gradient(90deg, var(--color-mint) 0%, var(--color-verified) 100%);
+  background: var(--color-mint);
   transform-origin: right center;
   transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
 }

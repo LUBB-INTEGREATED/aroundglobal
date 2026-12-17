@@ -107,11 +107,11 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
                 </span>
               </div>
 
-              <h1 className="text-[30px] sm:text-4xl xl:text-[44px] font-black text-white leading-[1.16] text-balance">
+              <h1 className="text-[30px] sm:text-4xl xl:text-[44px] font-bold text-white leading-[1.16] text-balance">
                 {service.title[lang]}
               </h1>
 
-              <p className="text-base sm:text-lg font-bold text-mint leading-snug">
+              <p className="text-base sm:text-lg font-semibold text-mint leading-snug">
                 {service.subtitle[lang]}
               </p>
 
@@ -123,7 +123,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
                 {service.isGovTender ? (
                   <a
                     href="#tender-form"
-                    className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-extrabold transition-colors pill-shadow text-center"
+                    className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-semibold transition-colors pill-shadow text-center"
                   >
                     <Mail className="w-4 h-4 shrink-0" />
                     <span>{isRtl ? 'أرسل كراسة الشروط' : 'Send tender documents'}</span>
@@ -134,7 +134,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
                     href={primaryWhatsAppHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-extrabold transition-colors pill-shadow text-center"
+                    className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-semibold transition-colors pill-shadow text-center"
                   >
                     <MessageCircle className="w-4 h-4 shrink-0" />
                     <span>{service.ctaLabel[lang]}</span>
@@ -147,7 +147,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
                     href={primaryWhatsAppHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-full border border-white/25 text-white hover:bg-white/10 text-sm font-bold transition-colors"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-full border border-white/25 text-white hover:bg-white/10 text-sm font-semibold transition-colors"
                   >
                     <MessageCircle className="w-4 h-4 shrink-0" />
                     <span>{isRtl ? 'أو تواصل عبر واتساب' : 'Or contact us on WhatsApp'}</span>
@@ -156,7 +156,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
                   <button
                     type="button"
                     onClick={() => onNavigate('/tools/import-readiness-calculator')}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-full border border-white/25 text-white hover:bg-white/10 text-sm font-bold transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-full border border-white/25 text-white hover:bg-white/10 text-sm font-semibold transition-colors cursor-pointer"
                   >
                     <span>
                       {isRtl ? 'احسب جاهزية شحنتك' : 'Open Readiness Planner'}
@@ -185,7 +185,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
         {service.isGovTender && (
           <section id="tender-form" className="scroll-mt-28 grid grid-cols-1 xl:grid-cols-12 gap-6 xl:gap-10 rounded-[28px] bg-fog border border-hair p-5 sm:p-8 xl:p-10">
             <div className="xl:col-span-4 space-y-3">
-              <h2 className="text-2xl sm:text-3xl font-black text-navy leading-tight text-balance">
+              <h2 className="text-2xl sm:text-3xl font-bold text-navy leading-tight text-balance">
                 {isRtl ? 'أرسل كراسة الشروط للدراسة والعرض الرسمي' : 'Send your tender documents for a formal offer'}
               </h2>
               <p className="text-base text-ink leading-[1.8]">
@@ -207,8 +207,8 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
               key={idx}
               className="rounded-[24px] bg-fog border border-hair p-6 space-y-2.5"
             >
-              <span className="font-latin text-xs font-bold text-accent">0{idx + 1}</span>
-              <h2 className="text-lg font-extrabold text-navy leading-snug">
+              <span className="font-latin text-xs font-semibold text-accent">0{idx + 1}</span>
+              <h2 className="text-lg font-semibold text-navy leading-snug">
                 {h.title[lang]}
               </h2>
               <p className="text-base sm:text-sm text-ink leading-relaxed">{h.desc[lang]}</p>
@@ -216,7 +216,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
           ))}
         </section>
 
-        {/* ★ SPECIAL MODULE A: Flagship Villa Room & Materials Checklist + In-Person vs Remote Comparison */}
+        {/* SPECIAL MODULE A: Flagship Villa Room & Materials Checklist + In-Person vs Remote Comparison */}
         {service.isVillaFlagship && (
           <section className="space-y-10">
             {/* Interactive Villa Room & Materials Checklist */}
@@ -230,13 +230,13 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
                         : 'Interactive Villa Room & Materials Checklist'}
                     </span>
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-navy">
+                  <h2 className="text-2xl sm:text-3xl font-bold text-navy">
                     {isRtl
                       ? 'حدّد بنود بيتك التي تريد توريدها في الحاوية'
                       : 'Select the Villa Categories for Your Inspected Container'}
                   </h2>
                 </div>
-                <p className="text-xs sm:text-sm font-bold text-accent">
+                <p className="text-xs sm:text-sm font-semibold text-accent">
                   {isRtl
                     ? `تم تحديد ${selectedVillaCats.length} من 5 بنود رئيسية`
                     : `${selectedVillaCats.length} of 5 major categories selected`}
@@ -261,7 +261,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
                         <button
                           type="button"
                           onClick={() => setActiveVillaCat(cat.id)}
-                          className="flex-1 text-start text-sm font-extrabold text-navy cursor-pointer"
+                          className="flex-1 text-start text-sm font-semibold text-navy cursor-pointer"
                         >
                           {cat.title[lang]}
                         </button>
@@ -294,7 +294,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
                       VILLA_CHECKLIST_CATEGORIES[0];
                     return (
                       <>
-                        <h3 className="text-lg sm:text-xl font-extrabold text-navy">
+                        <h3 className="text-lg sm:text-xl font-bold text-navy">
                           {current.title[lang]}
                         </h3>
                         <ul className="space-y-3">
@@ -309,7 +309,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
                           ))}
                         </ul>
                         <div className="pt-4 border-t border-hair flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                          <p className="text-xs font-bold text-meta">
+                          <p className="text-xs font-semibold text-meta">
                             {isRtl
                               ? 'تُضاف البنود المختارة تلقائياً إلى رسالة واتساب عند الإرسال'
                               : 'Selected categories auto-populate into your WhatsApp brief'}
@@ -318,7 +318,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
                             href={primaryWhatsAppHref}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-action hover:bg-action-hover text-on-action text-xs sm:text-sm font-bold transition-colors shrink-0"
+                            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-action hover:bg-action-hover text-on-action text-xs sm:text-sm font-semibold transition-colors shrink-0"
                           >
                             <span>{service.ctaLabel[lang]}</span>
                             <ForwardIcon className="w-4 h-4" />
@@ -337,7 +337,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
                 <div className="w-11 h-11 rounded-2xl bg-accent-tint text-accent flex items-center justify-center">
                   <Plane className="w-5 h-5" />
                 </div>
-                <h3 className="text-xl font-black text-navy">
+                <h3 className="text-xl font-bold text-navy">
                   {isRtl
                     ? 'الخيار الأول: زيارتك الشخصية لمصانع فوشان وجوانزو'
                     : 'Option 1: In-Person Visit to Foshan & Guangzhou Factories'}
@@ -363,7 +363,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
                 <div className="w-11 h-11 rounded-2xl bg-navy text-white flex items-center justify-center">
                   <Building2 className="w-5 h-5" />
                 </div>
-                <h3 className="text-xl font-black text-navy">
+                <h3 className="text-xl font-bold text-navy">
                   {isRtl
                     ? 'الخيار الثاني: التوريد الكامل عن بُعد من مخططات AutoCAD / PDF'
                     : 'Option 2: 100% Remote Sourcing from Your AutoCAD / PDF Plans'}
@@ -388,7 +388,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
           </section>
         )}
 
-        {/* ★ SPECIAL MODULE B: Formal B2G 6-Point Commitments Grid for Government Tenders */}
+        {/* SPECIAL MODULE B: Formal B2G 6-Point Commitments Grid for Government Tenders */}
         {service.isGovTender && (
           <section className="rounded-[28px] xl:rounded-[36px] bg-navy text-white p-6 sm:p-10 space-y-8">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
@@ -401,7 +401,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
                       : 'Institutional & Government Tender Commitments (B2G)'}
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-black leading-snug">
+                <h2 className="text-2xl sm:text-3xl font-bold leading-snug">
                   {isRtl
                     ? 'ستة التزامات رسمية تحمي المقاول والجهة المالكة في كل مناقصة'
                     : 'Six Binding Commitments Protecting Prime Contractors & Public Entities'}
@@ -409,7 +409,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
               </div>
               <a
                 href={`mailto:${CONTACT.email}`}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/18 text-xs sm:text-sm font-latin font-bold text-mint self-start lg:self-end"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/18 text-xs sm:text-sm font-latin font-semibold text-mint self-start lg:self-end"
                 dir="ltr"
               >
                 <Mail className="w-4 h-4 shrink-0" />
@@ -423,8 +423,8 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
                   key={item.code}
                   className="rounded-2xl bg-white/[0.06] border border-white/12 p-5 space-y-2"
                 >
-                  <span className="font-latin text-xs font-bold text-mint">{item.code}</span>
-                  <h3 className="text-base font-extrabold text-white">{item.title[lang]}</h3>
+                  <span className="font-latin text-xs font-semibold text-mint">{item.code}</span>
+                  <h3 className="text-base font-semibold text-white">{item.title[lang]}</h3>
                   <p className="text-base sm:text-sm text-white/80 leading-relaxed">{item.desc[lang]}</p>
                 </div>
               ))}
@@ -435,7 +435,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
         {/* Execution Steps + What You Receive */}
         <section className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
           <div className="xl:col-span-7 space-y-5">
-            <h2 className="text-2xl sm:text-3xl font-black text-navy">
+            <h2 className="text-2xl sm:text-3xl font-bold text-navy">
               {isRtl ? 'آلية العمل خطوة بخطوة في جوانزو' : 'Step-by-Step Execution in Guangzhou'}
             </h2>
             <div className="space-y-3.5">
@@ -444,11 +444,11 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
                   key={step.code}
                   className="rounded-2xl border border-hair bg-white p-5 flex items-start gap-4"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-accent-tint text-accent font-latin text-sm font-bold flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-accent-tint text-accent font-latin text-sm font-semibold flex items-center justify-center shrink-0">
                     {step.code}
                   </div>
                   <div className="space-y-1">
-                    <h3 className="text-base font-extrabold text-navy">{step.title[lang]}</h3>
+                    <h3 className="text-base font-semibold text-navy">{step.title[lang]}</h3>
                     <p className="text-base sm:text-sm text-ink leading-relaxed">{step.desc[lang]}</p>
                   </div>
                 </div>
@@ -458,17 +458,17 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
 
           <div className="xl:col-span-5 rounded-[28px] bg-fog border border-hair p-6 sm:p-8 space-y-6">
             <div className="space-y-2">
-              <p className="text-xs font-extrabold text-accent">
+              <p className="text-xs font-semibold text-accent">
                 {isRtl ? 'المخرجات والوثائق الرسمية' : 'Official Deliverables'}
               </p>
-              <h2 className="text-xl sm:text-2xl font-black text-navy">
+              <h2 className="text-xl sm:text-2xl font-bold text-navy">
                 {isRtl ? 'ماذا تستلم بيدك في هذه الخدمة؟' : 'What You Receive in Hand'}
               </h2>
             </div>
 
             <ul className="space-y-3.5">
               {service.deliverables[lang].map((d, i) => (
-                <li key={i} className="flex items-start gap-2.5 text-sm font-bold text-navy">
+                <li key={i} className="flex items-start gap-2.5 text-sm font-semibold text-navy">
                   <CheckCircle2 className="w-5 h-5 text-verified shrink-0 mt-0.5" />
                   <span>{d}</span>
                 </li>
@@ -485,7 +485,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
                     source: `service_deliverables_${service.slug}`,
                   })
                 }
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-bold transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-action hover:bg-action-hover text-on-action text-sm font-semibold transition-colors cursor-pointer"
               >
                 <span>{service.ctaLabel[lang]}</span>
                 <ForwardIcon className="w-4 h-4" />
@@ -505,11 +505,11 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
             {/* Confidentiality Vault Internal Link */}
             <div className="lg:col-span-5 rounded-[26px] bg-gradient-to-br from-navy to-midnight text-white p-6 sm:p-7 flex flex-col justify-between gap-5">
               <div className="space-y-3">
-                <div className="inline-flex items-center gap-2 text-xs font-bold text-mint">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold text-mint">
                   <Lock className="w-4 h-4" />
                   <span>{isRtl ? 'ميثاق السرية والأمان المالي' : 'Confidentiality & Financial Safety Vault'}</span>
                 </div>
-                <h3 className="text-xl font-black leading-snug">
+                <h3 className="text-xl font-bold leading-snug">
                   {isRtl
                     ? 'صفقتك ومورّدوك محميون تلقائياً بميثاق NDA'
                     : 'Your Deal & Factories Stay Protected Under Default NDA'}
@@ -526,7 +526,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
                   e.preventDefault();
                   onNavigate('/confidentiality');
                 }}
-                className="inline-flex items-center gap-2 text-sm font-extrabold text-white underline-offset-4 hover:underline"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-white underline-offset-4 hover:underline"
               >
                 <span>{isRtl ? 'اقرأ ميثاق السرية والأمان المالي' : 'Read Our Confidentiality Charter'}</span>
                 <ForwardIcon className="w-4 h-4" />
@@ -545,13 +545,13 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
               </div>
               <div className="sm:col-span-7 p-6 flex flex-col justify-between gap-4">
                 <div className="space-y-2">
-                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-verified-deep">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-verified-deep">
                     <FolderLock className="w-3.5 h-3.5" />
                     <span>
                       {relatedDossier.tag[lang]} · {relatedDossier.status[lang]}
                     </span>
                   </div>
-                  <h3 className="text-lg font-extrabold text-navy">
+                  <h3 className="text-lg font-semibold text-navy">
                     {relatedDossier.title[lang]}
                   </h3>
                   <p className="text-base sm:text-sm text-ink leading-relaxed">
@@ -564,7 +564,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
                     e.preventDefault();
                     onNavigate('/case-studies');
                   }}
-                  className="inline-flex items-center gap-2 text-sm font-extrabold text-navy underline-offset-4 hover:underline"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-navy underline-offset-4 hover:underline"
                 >
                   <span>{isRtl ? 'استعراض جميع ملفات الشحن المفتوحة' : 'View All Open Shipping Dossiers'}</span>
                   <ForwardIcon className="w-4 h-4" />
@@ -575,7 +575,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
 
           {/* 3 Relevant Field Guides */}
           <div className="space-y-4">
-            <h3 className="text-xl font-black text-navy">
+            <h3 className="text-xl font-bold text-navy">
               {isRtl ? 'أدلة ميدانية مرتبطة بهذه الخدمة' : 'Relevant Field Guides from Guangzhou'}
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -587,17 +587,17 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
                     e.preventDefault();
                     onNavigate(`/guides/${g.slug}`);
                   }}
-                  className="group rounded-2xl border border-hair bg-white p-5 flex flex-col justify-between gap-3 hover:border-navy/40 hover:shadow-md transition-all"
+                  className="group rounded-2xl border border-hair bg-white p-5 flex flex-col justify-between gap-3 hover:border-navy/40 hover:shadow-md transition-[border-color,box-shadow]"
                 >
                   <div className="space-y-2">
-                    <p className="text-xs font-bold text-accent">
+                    <p className="text-xs font-semibold text-accent">
                       {g.categoryLabel[lang]} · {g.readTime[lang]}
                     </p>
-                    <h4 className="text-base font-extrabold text-navy underline-offset-4 group-hover:underline leading-snug">
+                    <h4 className="text-base font-semibold text-navy underline-offset-4 group-hover:underline leading-snug">
                       {g.title[lang]}
                     </h4>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-navy">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy">
                     <BookOpen className="w-3.5 h-3.5 text-accent" />
                     <span>{isRtl ? 'اقرأ الدليل' : 'Read Guide'}</span>
                     <ForwardIcon className="w-3.5 h-3.5" />
@@ -611,7 +611,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('/services')}
-              className="inline-flex items-center gap-2 text-sm font-bold text-navy underline-offset-4 hover:underline cursor-pointer"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-navy underline-offset-4 hover:underline cursor-pointer"
             >
               <BackIcon className="w-4 h-4" />
               <span>{isRtl ? 'العودة إلى مركز الخدمات (9 خدمات)' : 'Back to All 9 Services'}</span>
